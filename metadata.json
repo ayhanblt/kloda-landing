@@ -1,0 +1,6 @@
+{
+  "name": "Kloda — Local-First Backup",
+  "description": "Open-source, local-first backup for your memories and files. Back up directly to your computer, NAS device, external drive, or chosen cloud.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

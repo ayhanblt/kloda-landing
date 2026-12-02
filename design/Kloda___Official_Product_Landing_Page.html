@@ -1,0 +1,1391 @@
+<!DOCTYPE html><html lang="tr" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kloda — Anıların ve dosyaların güvende, kontrol sende.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="abbc6fd2c8061e99===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'synced': '#5FA374',
+        'syncing': '#D99B52',
+        'pending': '#9C9288',
+        'danger': '#D6655A',
+        'light-background': '#F7F5F2',
+        'light-on-background': '#1A1612',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1A1612',
+        'light-surface-secondary': '#EFEBE6',
+        'light-on-surface-secondary': '#5C544C',
+        'light-border': '#E5DFD8',
+        'light-border-strong': '#CFC6BC',
+        'light-primary': '#9A6640',
+        'light-on-primary': '#FFFFFF',
+        'light-muted': '#7D736A',
+        'dark-background': '#121110',
+        'dark-on-background': '#F2EDE7',
+        'dark-surface': '#1B1A18',
+        'dark-on-surface': '#F2EDE7',
+        'dark-surface-secondary': '#252321',
+        'dark-on-surface-secondary': '#ADA59C',
+        'dark-border': '#2E2B28',
+        'dark-border-strong': '#3E3A36',
+        'dark-primary': '#E8C3A1',
+        'dark-on-primary': '#1A1612',
+        'dark-muted': '#8E867D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-lg': '112px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.68px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-1.1px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.36px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.36px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.18px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '-0.08px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.24px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.44px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '320ms',
+        'logo-ring-draw': '950ms',
+        'transfer-pulse': '2400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'logo-ring-draw': '100ms',
+        'transfer-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'logo-ring-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'transfer-pulse': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @keyframes klodaRingDraw {
+      0% { stroke-dashoffset: 122; opacity: 0.4; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+
+    @keyframes klodaDotIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes transferFlow {
+      0% { stroke-dashoffset: 24; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .kloda-ring-anim {
+      animation: klodaRingDraw 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .kloda-dot-anim {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: klodaDotIn 500ms 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .transfer-path-anim {
+      stroke-dasharray: 6 6;
+      animation: transferFlow 1.6s linear infinite;
+    }
+
+    @keyframes ambientDriftOne {
+      0% { transform: translate3d(-4%, -3%, 0) scale(1); }
+      50% { transform: translate3d(5%, 4%, 0) scale(1.06); }
+      100% { transform: translate3d(-2%, 6%, 0) scale(0.98); }
+    }
+
+    @keyframes ambientDriftTwo {
+      0% { transform: translate3d(4%, 3%, 0) scale(1); }
+      50% { transform: translate3d(-5%, -4%, 0) scale(1.08); }
+      100% { transform: translate3d(3%, -2%, 0) scale(1); }
+    }
+
+    @keyframes ringOrbitSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .ambient-drift-1 {
+      animation: ambientDriftOne 22s ease-in-out infinite alternate;
+    }
+
+    .ambient-drift-2 {
+      animation: ambientDriftTwo 26s ease-in-out infinite alternate;
+    }
+
+    .ring-orbit-slow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ringOrbitSlow 72s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .kloda-ring-anim,
+      .kloda-dot-anim,
+      .transfer-path-anim,
+      .ambient-drift-1,
+      .ambient-drift-2,
+      .ring-orbit-slow {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      * {
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary relative">
+
+  <!-- Animated Warm Editorial Background Layer -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute inset-0 opacity-35" style="background-image: radial-gradient(#2E2B28 1px, transparent 1px); background-size: 28px 28px;"></div>
+    <div class="ambient-drift-1 absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full" style="background: radial-gradient(circle, rgba(232, 195, 161, 0.075) 0%, rgba(18, 17, 16, 0) 70%);"></div>
+    <div class="ambient-drift-2 absolute top-1/3 -right-32 w-[600px] h-[600px] rounded-full" style="background: radial-gradient(circle, rgba(154, 102, 64, 0.08) 0%, rgba(18, 17, 16, 0) 70%);"></div>
+    <svg viewBox="0 0 400 400" fill="none" class="ring-orbit-slow absolute -top-24 right-8 w-[420px] h-[420px] opacity-25">
+      <circle cx="200" cy="200" r="150" stroke="#2E2B28" stroke-width="1.5" stroke-dasharray="280 90" stroke-linecap="round"></circle>
+      <circle cx="200" cy="200" r="110" stroke="#3E3A36" stroke-width="1" stroke-dasharray="160 70" stroke-linecap="round"></circle>
+    </svg>
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 border-b border-light-border dark:border-dark-border bg-light-background/90 dark:bg-dark-background/90 backdrop-blur-sm">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-gutter-sm text-light-on-background dark:text-dark-on-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-dark-surface border border-dark-border">
+          <svg viewBox="0 0 120 120" fill="none" class="w-6 h-6 text-dark-on-background" aria-hidden="true">
+            <circle cx="60" cy="60" r="26" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="122 41" transform="rotate(-90 60 60)" class="kloda-ring-anim"></circle>
+            <circle cx="60" cy="60" r="7" fill="#E8C3A1" class="kloda-dot-anim"></circle>
+          </svg>
+        </span>
+        <span class="font-headline text-headline-sm tracking-tight" data-design-text-token="headline-sm">Kloda</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Ana gezinme">
+        <a href="#features" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-on-background dark:hover:text-dark-on-background transition-colors duration-state-change" data-i18n="nav_features" data-design-text-token="label-lg">Özellikler</a>
+        <a href="#how-it-works" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-on-background dark:hover:text-dark-on-background transition-colors duration-state-change" data-i18n="nav_how" data-design-text-token="label-lg">Nasıl çalışır?</a>
+        <a href="#privacy" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-on-background dark:hover:text-dark-on-background transition-colors duration-state-change" data-i18n="nav_privacy" data-design-text-token="label-lg">Gizlilik</a>
+        <a href="#open-source" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-on-background dark:hover:text-dark-on-background transition-colors duration-state-change" data-design-text-token="label-lg">GitHub</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-gutter-sm">
+        <!-- Language Toggle -->
+        <div class="inline-flex items-center rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border p-0.5" role="group" aria-label="Dil seçimi">
+          <button type="button" onclick="setLang(&#39;tr&#39;)" id="lang-tr-btn" class="px-2.5 py-1 rounded-full font-label text-label-md bg-dark-surface-secondary text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-md">TR</button>
+          <button type="button" onclick="setLang(&#39;en&#39;)" id="lang-en-btn" class="px-2.5 py-1 rounded-full font-label text-label-md text-dark-muted hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-md">EN</button>
+        </div>
+
+        <!-- Primary Nav CTA -->
+        <a href="#download" data-component-id="button-primary-sm" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90">
+          <span data-i18n="nav_cta" data-design-text-token="label-lg">Kloda&#39;yı indir</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" id="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Menüyü aç" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-dark-surface border border-dark-border text-dark-on-surface">
+          <span class="material-symbols-outlined text-headline-sm">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-dark-border bg-dark-surface px-5 py-4">
+      <nav class="flex flex-col gap-gutter-md">
+        <a href="#features" onclick="toggleMobileMenu()" class="font-label text-label-lg text-dark-on-surface" data-i18n="nav_features" data-design-text-token="label-lg">Özellikler</a>
+        <a href="#how-it-works" onclick="toggleMobileMenu()" class="font-label text-label-lg text-dark-on-surface" data-i18n="nav_how" data-design-text-token="label-lg">Nasıl çalışır?</a>
+        <a href="#privacy" onclick="toggleMobileMenu()" class="font-label text-label-lg text-dark-on-surface" data-i18n="nav_privacy" data-design-text-token="label-lg">Gizlilik</a>
+        <a href="#open-source" onclick="toggleMobileMenu()" class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">GitHub</a>
+        <a href="#download" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center px-4 py-2.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg" data-i18n="nav_cta" data-design-text-token="label-lg">Kloda&#39;yı indir</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- 1. Hero Section -->
+    <section class="pt-14 pb-20 md:pt-20 md:pb-28 border-b border-dark-border overflow-hidden">
+      <div class="max-w-[1200px] mx-auto px-5 md:px-gutter-lg">
+        <!-- Editorial Hero Copy -->
+        <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-gutter-lg mb-14 md:mb-20">
+          <div class="inline-flex items-center gap-gutter-sm px-3.5 py-1.5 rounded-full bg-dark-surface border border-dark-border text-dark-on-surface-secondary">
+            <span class="w-2 h-2 rounded-full bg-dark-primary"></span>
+            <span class="font-label text-label-md" data-i18n="hero_eyebrow" data-design-text-token="label-md">Açık kaynaklı, yerel öncelikli yedekleme</span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" data-i18n="hero_title" class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-background text-balance">Anıların ve dosyaların güvende, kontrol sende.</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" data-i18n="hero_subtitle" class="font-body text-body-lg text-dark-on-surface-secondary max-w-2xl text-pretty">Fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına veya seçtiğin buluta yedekle. Verilerin doğrudan seçtiğin depolama alanına aktarılır.</p>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-2">
+            <a href="#download" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">download</span>
+              <span data-i18n="hero_cta_primary" data-design-text-token="label-lg">Kloda&#39;yı indir</span>
+            </a>
+
+            <a href="#open-source" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-dark-surface text-dark-on-surface border border-dark-border-strong font-label text-label-lg transition-colors duration-state-change hover:bg-dark-surface-secondary">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">code</span>
+              <span data-i18n="hero_cta_secondary" data-design-text-token="label-lg">GitHub&#39;da incele</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Visual Composition: Mobile App + Animated Transfer Paths + Desktop App + Warm Memories + Storage Destinations -->
+        <div class="relative rounded-xl bg-dark-surface/90 border border-dark-border p-4 md:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+
+            <!-- Mobile App Frame (left, 4 cols) -->
+            <div class="lg:col-span-4 flex justify-center">
+              <div class="w-full max-w-[300px] rounded-xl bg-dark-background border border-dark-border-strong p-3 flex flex-col gap-gutter-md">
+                <!-- Phone Top Bar -->
+                <div class="flex items-center justify-between px-2 pt-1">
+                  <span class="font-label text-label-md text-dark-muted tabular-nums" data-design-text-token="label-md">09:41</span>
+                  <div class="flex items-center gap-1.5 text-dark-muted">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">wifi</span>
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">battery_full</span>
+                  </div>
+                </div>
+
+                <!-- Warm Memory Photo Header inside Mobile App -->
+                <div class="relative rounded-lg overflow-hidden border border-dark-border h-36">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4V7VPtXzLulQEvhMkAmk6LYaX1SOSRrsZ13bs_YoBCnU2deyDKbCNAnnHCDnumor1BwZeROKydmLH6ErI8B9iEP6IopL1QtJ1MJ7CHJasewLPdRSh6OzvNR8BLhH3vEaCg4vw9GtKLrE7HaSupKPz6_V2fZO--GGJ3BPrNYg1-f35hfA_p6VpvMPORzemT8LN5sJIvyGPjDdyOs0NldTf_O3VM7wqSghXPUNPEt-p9gsGF29o" alt="Masada sıcak ışık altında basılı aile fotoğrafları" class="w-full h-full object-cover" data-stitch-original-src="558ee605a3607ebb===../../images/hero_memories.jpg">
+                  <div class="absolute inset-0 bg-gradient-to-t from-dark-background via-dark-background/40 to-transparent"></div>
+                  <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between">
+                    <div>
+                      <p class="font-label text-label-md text-dark-on-background" data-i18n="mock_mobile_album" data-design-text-token="label-md">Kamera Rulosu</p>
+                      <p class="font-body text-body-sm text-dark-on-surface-secondary tabular-nums" data-i18n="mock_mobile_count" data-design-text-token="body-sm">1.428 öğe · Güncel</p>
+                    </div>
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-dark-surface border border-dark-border">
+                      <svg viewBox="0 0 120 120" fill="none" class="w-5 h-5 text-dark-on-background" aria-hidden="true">
+                        <circle cx="60" cy="60" r="26" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="122 41" transform="rotate(-90 60 60)"></circle>
+                        <circle cx="60" cy="60" r="7" fill="#E8C3A1"></circle>
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Mobile Sync Targets -->
+                <div class="flex flex-col gap-gutter-sm px-1 pb-1">
+                  <div class="rounded-md bg-dark-surface border border-dark-border px-3 py-2.5 flex items-center justify-between">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="material-symbols-outlined text-body-lg text-dark-primary" aria-hidden="true">laptop_mac</span>
+                      <div>
+                        <p class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">MacBook Pro</p>
+                        <p class="font-body text-body-sm text-dark-muted" data-i18n="mock_local_wifi" data-design-text-token="body-sm">Yerel ağ · Doğrudan</p>
+                      </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1 font-label text-label-md text-synced" data-design-text-token="label-md">
+                      <span class="w-1.5 h-1.5 rounded-full bg-synced"></span>
+                      <span data-i18n="status_synced">Eşitlendi</span>
+                    </span>
+                  </div>
+
+                  <div class="rounded-md bg-dark-surface border border-dark-border px-3 py-2.5 flex items-center justify-between">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="material-symbols-outlined text-body-lg text-dark-on-surface-secondary" aria-hidden="true">dns</span>
+                      <div>
+                        <p class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Ev NAS (SMB)</p>
+                        <p class="font-body text-body-sm text-dark-muted tabular-nums" data-design-text-token="body-sm">12 / 14 fotoğraf</p>
+                      </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1 font-label text-label-md text-syncing" data-design-text-token="label-md">
+                      <span class="w-1.5 h-1.5 rounded-full bg-syncing"></span>
+                      <span data-i18n="status_syncing">Aktarılıyor</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Animated Transfer Path Connector (center, 1 col) -->
+            <div class="lg:col-span-1 flex items-center justify-center py-2 lg:py-0">
+              <svg viewBox="0 0 80 40" fill="none" class="hidden lg:block w-16 h-8 text-dark-primary" aria-hidden="true">
+                <path d="M4 20 H72" stroke="#3E3A36" stroke-width="2"></path>
+                <path d="M4 20 H72" stroke="#E8C3A1" stroke-width="2" stroke-linecap="round" class="transfer-path-anim"></path>
+                <circle cx="72" cy="20" r="4" fill="#E8C3A1"></circle>
+              </svg>
+              <svg viewBox="0 0 28 48" fill="none" class="lg:hidden w-7 h-12 text-dark-primary" aria-hidden="true">
+                <path d="M14 4 V44" stroke="#3E3A36" stroke-width="2"></path>
+                <path d="M14 4 V44" stroke="#E8C3A1" stroke-width="2" stroke-linecap="round" class="transfer-path-anim"></path>
+                <circle cx="14" cy="42" r="4" fill="#E8C3A1"></circle>
+              </svg>
+            </div>
+
+            <!-- Desktop App Window + Storage Destinations (right, 7 cols) -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <div class="rounded-lg bg-dark-background border border-dark-border-strong overflow-hidden">
+                <!-- Window Chrome -->
+                <div class="px-4 py-2.5 border-b border-dark-border bg-dark-surface flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-dark-border-strong"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-dark-border-strong"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-dark-border-strong"></span>
+                  </div>
+                  <span class="font-label text-label-md text-dark-muted" data-i18n="mock_desktop_title" data-design-text-token="label-md">Kloda Masaüstü — Alıcı</span>
+                  <span class="font-mono text-mono-sm text-dark-muted" data-design-text-token="mono-sm">v0.4</span>
+                </div>
+
+                <!-- Desktop App Interior (Faithful to /d) -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 min-h-[290px]">
+                  <!-- Sidebar -->
+                  <div class="sm:col-span-4 border-b sm:border-b-0 sm:border-r border-dark-border p-3 bg-dark-surface flex flex-col justify-between gap-gutter-md">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <div class="flex items-center gap-2 px-2 py-1.5 mb-1">
+                        <svg viewBox="0 0 120 120" fill="none" class="w-4 h-4 text-dark-on-background" aria-hidden="true">
+                          <circle cx="60" cy="60" r="26" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="122 41" transform="rotate(-90 60 60)"></circle>
+                          <circle cx="60" cy="60" r="7" fill="#E8C3A1"></circle>
+                        </svg>
+                        <span class="font-headline text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Kloda</span>
+                      </div>
+
+                      <span class="px-2 pt-1 font-label text-label-sm text-dark-muted uppercase" data-i18n="mock_nav_receiver" data-design-text-token="label-sm">Alıcı</span>
+                      <div class="px-2.5 py-1.5 rounded-md bg-dark-surface-secondary text-dark-on-surface flex items-center gap-2">
+                        <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">home</span>
+                        <span class="font-label text-label-md" data-i18n="mock_nav_home" data-design-text-token="label-md">Ana sayfa</span>
+                      </div>
+                      <div class="px-2.5 py-1.5 rounded-md text-dark-on-surface-secondary flex items-center gap-2">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">qr_code_2</span>
+                        <span class="font-label text-label-md" data-i18n="mock_nav_pair" data-design-text-token="label-md">Telefon eşleştir</span>
+                      </div>
+                      <div class="px-2.5 py-1.5 rounded-md text-dark-on-surface-secondary flex items-center gap-2">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+                        <span class="font-label text-label-md" data-i18n="mock_nav_incoming" data-design-text-token="label-md">Gelen aktarımlar</span>
+                      </div>
+                      <div class="px-2.5 py-1.5 rounded-md text-dark-on-surface-secondary flex items-center gap-2">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">folder_open</span>
+                        <span class="font-label text-label-md" data-i18n="mock_nav_backups" data-design-text-token="label-md">Yedekler</span>
+                      </div>
+                    </div>
+
+                    <div class="rounded bg-dark-background border border-dark-border px-2.5 py-2 flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-synced"></span>
+                      <span class="font-label text-label-md text-dark-on-surface-secondary" data-i18n="mock_receiver_ready" data-design-text-token="label-md">Alıcı hazır</span>
+                    </div>
+                  </div>
+
+                  <!-- Main Content Area -->
+                  <div class="sm:col-span-8 p-4 md:p-5 flex flex-col justify-between gap-gutter-md">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <h2 class="font-headline text-headline-sm text-dark-on-surface" data-i18n="mock_desktop_heading" data-design-text-token="headline-sm">Ana sayfa</h2>
+                      <p class="font-body text-body-sm text-dark-on-surface-secondary" data-i18n="mock_desktop_sub" data-design-text-token="body-sm">Telefonlarından gelen yedekler burada, seçtiğin klasörde saklanır.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                      <div class="rounded-md bg-dark-surface border border-dark-border p-3 flex flex-col gap-1">
+                        <span class="material-symbols-outlined text-body-lg text-dark-primary" aria-hidden="true">folder</span>
+                        <p class="font-label text-label-md text-dark-on-surface" data-i18n="mock_folder_label" data-design-text-token="label-md">Yedek klasörü</p>
+                        <p class="font-mono text-mono-sm text-dark-muted truncate" data-design-text-token="mono-sm">~/Pictures/Kloda</p>
+                      </div>
+                      <div class="rounded-md bg-dark-surface border border-dark-border p-3 flex flex-col gap-1">
+                        <span class="material-symbols-outlined text-body-lg text-synced" aria-hidden="true">smartphone</span>
+                        <p class="font-label text-label-md text-dark-on-surface" data-i18n="mock_paired_device" data-design-text-token="label-md">Eşleşen telefon</p>
+                        <p class="font-body text-body-sm text-dark-on-surface-secondary" data-i18n="mock_paired_status" data-design-text-token="body-sm">Deniz&#39;in Telefonu · Bağlı</p>
+                      </div>
+                    </div>
+
+                    <!-- Recent Memories Strip -->
+                    <div class="rounded-md bg-dark-surface border border-dark-border p-3 flex items-center justify-between gap-gutter-md">
+                      <div class="flex items-center gap-gutter-sm">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCoCRjEV83Y7cf3JD0iUa71eUoZOqFQ1-x2Bz-_FWUQhR2QTgc4KryFJ5FfEzP7nkRFJQyziVGYpG1AUvEEwH-K7cMt9BwCAXW8u7EO15XB2KhvIDGe4_HssVVUqc0aQZ9c3grkkD6VCLxJHKY1WwYnQ6-y0HW94a-5LUQ8vOe75HwIyjZCotgYgoI5z7Cm54fTgsLscBHICou3wjBY9_so-vggUWytCvNx79wK6Eyk2_EYAyDz" alt="Sahil yürüyüşü anısı" class="w-10 h-10 rounded object-cover border border-dark-border" data-stitch-original-src="ddd860c5b555a03a===../../images/memory_coastal.jpg">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3DicvXGdfHmJQQQeqFz6ersnwBDuyI4mPzKPiSGrHhEWxTpzNO243okWfpQMFCSl9bJawYktGU8tpNuIKAnUcZ4G791yMwQEzsydqv8ESravfSOZE3XRxJC93fOQkZwF7jjPw_htvip0jW1Cv1WAYT4ereK7jciU0bvrwbxZL3DgN7KCNOCMqHaBs1fROirGHkmufEdtRND23bz_YYFWqckd0zrh807yfbI0AWgoFI1vRysZDdizy" alt="Dağ manzarası anısı" class="w-10 h-10 rounded object-cover border border-dark-border" data-stitch-original-src="106d14fa522f26ec===../../images/memory_mountain.jpg">
+                        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1FXZQhNf7bk8DGjdhVjjnDwcSlITzLnEa1YrbTax5hEBNBQhfMvF3JA8_MSWew-USXYMt8aaBOnj2qwfkQSiqMCHvH2wQElcibC7yTAH8_NtQKajsJQkoAa7rM-p3TBMYok12DGZMfE1IO86R9JpAQaIEqjmMBQfPBr21wi2jjQkZDa8v7H75gS8QxYQ1n3yVObqw-rFbH8YGDgOjPZgmHbhLQXBL8u5avl9WN6odwWIjsA" alt="Ev çalışma masası anısı" class="w-10 h-10 rounded object-cover border border-dark-border" data-stitch-original-src="0894ff66097022fb===../../images/memory_home.jpg">
+                      </div>
+                      <div class="text-right">
+                        <p class="font-label text-label-md text-dark-on-surface tabular-nums" data-i18n="mock_recent_count" data-design-text-token="label-md">+14 yeni fotoğraf</p>
+                        <p class="font-body text-body-sm text-dark-muted" data-i18n="mock_recent_time" data-design-text-token="body-sm">Az önce yerel ağdan</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Destination Pills below Desktop -->
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-1">
+                <span class="font-label text-label-md text-dark-muted" data-i18n="hero_direct_note" data-design-text-token="label-md">Doğrudan aktarım hedefleri:</span>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-dark-on-surface-secondary" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-sm text-dark-primary" aria-hidden="true">computer</span>
+                    <span data-i18n="dest_pc_short">Bilgisayar</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-dark-on-surface-secondary" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-sm text-dark-primary" aria-hidden="true">dns</span>
+                    <span>NAS</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-dark-on-surface-secondary" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-sm text-dark-primary" aria-hidden="true">hard_drive</span>
+                    <span data-i18n="dest_ext_short">Harici Disk</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-dark-on-surface-secondary" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-body-sm text-dark-primary" aria-hidden="true">cloud_queue</span>
+                    <span data-i18n="dest_cloud_short">Kendi Bulutun</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Storage Freedom Section -->
+    <section id="storage" class="py-20 md:py-28 border-b border-dark-border">
+      <div class="max-w-[1200px] mx-auto px-5 md:px-gutter-lg">
+        <div class="max-w-2xl mb-12">
+          <h2 data-design-text-token="display-md" data-i18n="storage_title" class="font-display text-display-md-mobile md:text-display-md text-dark-on-background mb-4 text-balance">Depolama alanını sen seç.</h2>
+          <p data-design-text-token="body-lg" data-i18n="storage_subtitle" class="font-body text-body-lg text-dark-on-surface-secondary text-pretty">Kloda seni tek bir bulut aboneliğine kilitlemez. İster evdeki bilgisayarına, ister NAS cihazına, ister kendi sunucuna veya mevcut bulut hesabına yedekle.</p>
+        </div>
+
+        <!-- Interactive Destination Switcher -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Left: Destination Selector List (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm" role="tablist" aria-label="Depolama hedefleri">
+            <button type="button" role="tab" aria-selected="true" onclick="selectDestination(&#39;pc&#39;)" id="dest-tab-pc" class="dest-tab text-left rounded-md bg-dark-surface-secondary border border-dark-primary p-4 flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-10 h-10 rounded bg-dark-background border border-dark-border flex items-center justify-center text-dark-primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">laptop_mac</span>
+                </span>
+                <div>
+                  <h3 class="font-headline text-headline-sm text-dark-on-surface" data-i18n="dest_pc_title" data-design-text-token="headline-sm">Kişisel bilgisayar</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-secondary" data-i18n="dest_pc_desc" data-design-text-token="body-sm">macOS, Windows veya Linux klasörüne</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" onclick="selectDestination(&#39;nas&#39;)" id="dest-tab-nas" class="dest-tab text-left rounded-md bg-dark-surface border border-dark-border p-4 flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:border-dark-border-strong">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-10 h-10 rounded bg-dark-background border border-dark-border flex items-center justify-center text-dark-on-surface-secondary">
+                  <span class="material-symbols-outlined" aria-hidden="true">dns</span>
+                </span>
+                <div>
+                  <h3 class="font-headline text-headline-sm text-dark-on-surface" data-i18n="dest_nas_title" data-design-text-token="headline-sm">NAS cihazı</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-secondary" data-i18n="dest_nas_desc" data-design-text-token="body-sm">SMB, WebDAV, SFTP ve FTP ile ev ağı</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-dark-muted" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" onclick="selectDestination(&#39;external&#39;)" id="dest-tab-external" class="dest-tab text-left rounded-md bg-dark-surface border border-dark-border p-4 flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:border-dark-border-strong">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-10 h-10 rounded bg-dark-background border border-dark-border flex items-center justify-center text-dark-on-surface-secondary">
+                  <span class="material-symbols-outlined" aria-hidden="true">hard_drive</span>
+                </span>
+                <div>
+                  <h3 class="font-headline text-headline-sm text-dark-on-surface" data-i18n="dest_ext_title" data-design-text-token="headline-sm">Harici depolama</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-secondary" data-i18n="dest_ext_desc" data-design-text-token="body-sm">USB disk ve SSD arşivlerine doğrudan</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-dark-muted" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" onclick="selectDestination(&#39;cloud&#39;)" id="dest-tab-cloud" class="dest-tab text-left rounded-md bg-dark-surface border border-dark-border p-4 flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:border-dark-border-strong">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-10 h-10 rounded bg-dark-background border border-dark-border flex items-center justify-center text-dark-on-surface-secondary">
+                  <span class="material-symbols-outlined" aria-hidden="true">cloud_queue</span>
+                </span>
+                <div>
+                  <h3 class="font-headline text-headline-sm text-dark-on-surface" data-i18n="dest_cloud_title" data-design-text-token="headline-sm">Kendi sunucun ve bulut</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-secondary" data-i18n="dest_cloud_desc" data-design-text-token="body-sm">Nextcloud, S3 uyumlu, Drive, Dropbox ve daha fazlası</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-dark-muted" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+
+          <!-- Right: Interactive Connection Path Diagram (7 cols) -->
+          <div class="lg:col-span-7 rounded-lg bg-dark-surface border border-dark-border p-6 md:p-8 flex flex-col justify-between gap-gutter-xl">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span id="dest-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-secondary border border-dark-border font-label text-label-md text-dark-primary" data-design-text-token="label-md">Yerel Ağ · Eşleştirilmiş Cihaz</span>
+              <span id="dest-protocol" class="font-mono text-mono-sm text-dark-muted" data-design-text-token="mono-sm">kloda-lan://macbook</span>
+            </div>
+
+            <!-- Live Animated Path Visual -->
+            <div class="py-6 flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+              <!-- Source Node -->
+              <div class="w-full sm:w-44 rounded-md bg-dark-background border border-dark-border p-4 flex flex-col items-center text-center gap-gutter-sm">
+                <span class="w-11 h-11 rounded-full bg-dark-surface border border-dark-border flex items-center justify-center text-dark-on-surface">
+                  <span class="material-symbols-outlined" aria-hidden="true">smartphone</span>
+                </span>
+                <div>
+                  <p class="font-label text-label-lg text-dark-on-surface" data-i18n="diagram_source_title" data-design-text-token="label-lg">Cihazın</p>
+                  <p class="font-body text-body-sm text-dark-muted" data-i18n="diagram_source_sub" data-design-text-token="body-sm">Fotoğraflar ve dosyalar</p>
+                </div>
+              </div>
+
+              <!-- Animated Path -->
+              <div class="sm:flex-1 flex flex-col items-center gap-1.5 w-full sm:w-auto shrink-0">
+                <svg viewBox="0 0 180 28" fill="none" class="hidden sm:block w-full max-w-[180px] h-7" aria-hidden="true">
+                  <path d="M6 14 H174" stroke="#2E2B28" stroke-width="2"></path>
+                  <path d="M6 14 H174" stroke="#E8C3A1" stroke-width="2" stroke-linecap="round" class="transfer-path-anim"></path>
+                  <circle cx="90" cy="14" r="4" fill="#E8C3A1"></circle>
+                </svg>
+                <svg viewBox="0 0 28 48" fill="none" class="sm:hidden w-7 h-12" aria-hidden="true">
+                  <path d="M14 4 V44" stroke="#2E2B28" stroke-width="2"></path>
+                  <path d="M14 4 V44" stroke="#E8C3A1" stroke-width="2" stroke-linecap="round" class="transfer-path-anim"></path>
+                  <circle cx="14" cy="24" r="4" fill="#E8C3A1"></circle>
+                </svg>
+                <span id="dest-route-label" class="font-mono text-mono-sm text-dark-on-surface-secondary" data-design-text-token="mono-sm">Doğrudan aktarım</span>
+              </div>
+
+              <!-- Target Node -->
+              <div class="w-full sm:w-48 rounded-md bg-dark-background border border-dark-primary p-4 flex flex-col items-center text-center gap-gutter-sm">
+                <span class="w-11 h-11 rounded-full bg-dark-surface border border-dark-border flex items-center justify-center text-dark-primary">
+                  <span id="dest-target-icon" class="material-symbols-outlined" aria-hidden="true">laptop_mac</span>
+                </span>
+                <div>
+                  <p id="dest-target-title" class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">MacBook Pro</p>
+                  <p id="dest-target-path" class="font-mono text-mono-sm text-dark-muted truncate max-w-[160px]" data-design-text-token="mono-sm">~/Pictures/Kloda</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Destination Details & Supported List -->
+            <div class="pt-4 border-t border-dark-border flex flex-col gap-gutter-sm">
+              <p id="dest-explanation" class="font-body text-body-md text-dark-on-surface-secondary" data-design-text-token="body-md">
+                Telefonun ve bilgisayarın aynı ağdayken fotoğrafların doğrudan seçtiğin klasöre aktarılır. Aracı sunucu veya ek abonelik gerekmez.
+              </p>
+              <div id="dest-chips" class="flex flex-wrap items-center gap-gutter-xs pt-1">
+                <span class="px-2.5 py-1 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-dark-on-surface-secondary" data-design-text-token="label-md">macOS</span>
+                <span class="px-2.5 py-1 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-dark-on-surface-secondary" data-design-text-token="label-md">Windows</span>
+                <span class="px-2.5 py-1 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-dark-on-surface-secondary" data-design-text-token="label-md">Linux</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Product Experience Section (Alternating Editorial Layouts) -->
+    <section id="features" class="py-20 md:py-28 border-b border-dark-border">
+      <div class="max-w-[1200px] mx-auto px-5 md:px-gutter-lg flex flex-col gap-20 md:gap-28">
+        <div class="max-w-2xl">
+          <h2 data-design-text-token="display-md" data-i18n="exp_title" class="font-display text-display-md-mobile md:text-display-md text-dark-on-background mb-4 text-balance">Yedekleme, olması gerektiği kadar kolay.</h2>
+          <p data-design-text-token="body-lg" data-i18n="exp_subtitle" class="font-body text-body-lg text-dark-on-surface-secondary text-pretty">Karmaşık ayarlarla uğraşmadan neyin, nereye ve ne zaman yedekleneceğini belirle. Süreci sade bir arayüzden takip et.</p>
+        </div>
+
+        <!-- Editorial Row 1: Automatic Backup & Photo/File Selection -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-dark-primary" data-i18n="exp1_tag" data-design-text-token="label-md">Kaynak seçimi ve programlama</span>
+            <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-background text-balance" data-i18n="exp1_title" data-design-text-token="headline-lg">Hangi klasörlerin yedekleneceğine sen karar ver.</h3>
+            <p class="font-body text-body-md text-dark-on-surface-secondary text-pretty" data-i18n="exp1_body" data-design-text-token="body-md">
+              Kamera rulosunu, belirli albümleri veya önemli belge klasörlerini seç. Yalnızca Wi-Fi bağlantısında ve şarjdayken otomatik yedekleme kuralları tanımla.
+            </p>
+            <ul class="flex flex-col gap-gutter-sm pt-2">
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-dark-on-surface">
+                <span class="material-symbols-outlined text-body-lg text-dark-primary" aria-hidden="true">check_circle</span>
+                <span data-i18n="exp1_b1" data-design-text-token="body-md">Fotoğraf, video ve belge klasörleri</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-dark-on-surface">
+                <span class="material-symbols-outlined text-body-lg text-dark-primary" aria-hidden="true">check_circle</span>
+                <span data-i18n="exp1_b2" data-design-text-token="body-md">Wi-Fi ve pil durumuna göre esnek programlama</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7 rounded-xl bg-dark-surface/90 border border-dark-border p-5 md:p-8">
+            <div class="rounded-lg bg-dark-background border border-dark-border-strong p-5 flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-dark-border pb-3">
+                <span class="font-headline text-headline-sm text-dark-on-surface" data-i18n="mock_sources_title" data-design-text-token="headline-sm">Kaynaklar ve program</span>
+                <span class="px-2.5 py-1 rounded-full bg-dark-surface-secondary font-label text-label-md text-synced" data-i18n="mock_auto_on" data-design-text-token="label-md">Otomatik açık</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <div class="rounded-md bg-dark-surface border border-dark-border p-3.5 flex items-center justify-between">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCoCRjEV83Y7cf3JD0iUa71eUoZOqFQ1-x2Bz-_FWUQhR2QTgc4KryFJ5FfEzP7nkRFJQyziVGYpG1AUvEEwH-K7cMt9BwCAXW8u7EO15XB2KhvIDGe4_HssVVUqc0aQZ9c3grkkD6VCLxJHKY1WwYnQ6-y0HW94a-5LUQ8vOe75HwIyjZCotgYgoI5z7Cm54fTgsLscBHICou3wjBY9_so-vggUWytCvNx79wK6Eyk2_EYAyDz" alt="Kamera rulosu önizleme" class="w-10 h-10 rounded object-cover" data-stitch-original-src="ddd860c5b555a03a===../../images/memory_coastal.jpg">
+                    <div>
+                      <p class="font-label text-label-md text-dark-on-surface" data-i18n="mock_src_camera" data-design-text-token="label-md">Kamera Rulosu</p>
+                      <p class="font-body text-body-sm text-dark-muted tabular-nums" data-design-text-token="body-sm">18,4 GB</p>
+                    </div>
+                  </div>
+                  <span class="w-9 h-5 rounded-full bg-dark-primary flex items-center justify-end p-0.5"><span class="w-4 h-4 rounded-full bg-dark-on-primary"></span></span>
+                </div>
+
+                <div class="rounded-md bg-dark-surface border border-dark-border p-3.5 flex items-center justify-between">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-10 h-10 rounded bg-dark-surface-secondary flex items-center justify-center text-dark-primary">
+                      <span class="material-symbols-outlined" aria-hidden="true">description</span>
+                    </span>
+                    <div>
+                      <p class="font-label text-label-md text-dark-on-surface" data-i18n="mock_src_docs" data-design-text-token="label-md">Belgelerim</p>
+                      <p class="font-body text-body-sm text-dark-muted tabular-nums" data-design-text-token="body-sm">2,1 GB</p>
+                    </div>
+                  </div>
+                  <span class="w-9 h-5 rounded-full bg-dark-primary flex items-center justify-end p-0.5"><span class="w-4 h-4 rounded-full bg-dark-on-primary"></span></span>
+                </div>
+              </div>
+
+              <div class="rounded-md bg-dark-surface border border-dark-border p-3.5 flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm text-dark-on-surface-secondary">
+                  <span class="material-symbols-outlined text-body-lg text-dark-primary" aria-hidden="true">schedule</span>
+                  <span class="font-body text-body-sm" data-i18n="mock_schedule_rule" data-design-text-token="body-sm">Yalnızca Wi-Fi bağlıyken · Her gün 23:00</span>
+                </div>
+                <span class="font-label text-label-md text-dark-primary" data-i18n="mock_edit" data-design-text-token="label-md">Düzenle</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Row 2: Device Pairing & Local Network Transfers -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 order-2 lg:order-1 rounded-xl bg-dark-surface/90 border border-dark-border p-5 md:p-8">
+            <div class="rounded-lg bg-dark-background border border-dark-border-strong p-5 grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center">
+              <!-- QR Code Card -->
+              <div class="sm:col-span-5 rounded-md bg-dark-surface border border-dark-border p-4 flex flex-col items-center text-center gap-gutter-sm">
+                <div class="w-28 h-28 rounded bg-light-surface p-2.5 flex items-center justify-center">
+                  <!-- Clean minimalist geometric QR representation -->
+                  <svg viewBox="0 0 64 64" fill="none" class="w-full h-full text-light-on-background" aria-hidden="true">
+                    <rect x="4" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="4"></rect>
+                    <rect x="10" y="10" width="6" height="6" fill="currentColor"></rect>
+                    <rect x="42" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="4"></rect>
+                    <rect x="48" y="10" width="6" height="6" fill="currentColor"></rect>
+                    <rect x="4" y="42" width="18" height="18" rx="2" stroke="currentColor" stroke-width="4"></rect>
+                    <rect x="10" y="48" width="6" height="6" fill="currentColor"></rect>
+                    <rect x="28" y="8" width="6" height="6" fill="currentColor"></rect>
+                    <rect x="28" y="20" width="6" height="6" fill="currentColor"></rect>
+                    <rect x="8" y="28" width="6" height="6" fill="currentColor"></rect>
+                    <rect x="20" y="28" width="14" height="6" fill="currentColor"></rect>
+                    <rect x="40" y="28" width="6" height="6" fill="currentColor"></rect>
+                    <rect x="52" y="28" width="8" height="6" fill="currentColor"></rect>
+                    <rect x="28" y="40" width="6" height="10" fill="currentColor"></rect>
+                    <rect x="40" y="42" width="10" height="6" fill="currentColor"></rect>
+                    <rect x="48" y="52" width="12" height="8" fill="currentColor"></rect>
+                  </svg>
+                </div>
+                <span class="font-label text-label-md text-dark-on-surface" data-i18n="mock_qr_caption" data-design-text-token="label-md">QR kod ile eşleştir</span>
+              </div>
+
+              <!-- Paired Devices List -->
+              <div class="sm:col-span-7 flex flex-col gap-gutter-sm">
+                <p class="font-label text-label-md text-dark-muted" data-i18n="mock_lan_devices" data-design-text-token="label-md">Aynı ağdaki cihazlar</p>
+                <div class="rounded-md bg-dark-surface border border-dark-border p-3 flex items-center justify-between">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">smartphone</span>
+                    <div>
+                      <p class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Deniz&#39;in Telefonu</p>
+                      <p class="font-mono text-mono-sm text-dark-muted" data-design-text-token="mono-sm">192.168.1.24</p>
+                    </div>
+                  </div>
+                  <span class="font-label text-label-md text-synced" data-i18n="mock_paired_badge" data-design-text-token="label-md">Eşleşti</span>
+                </div>
+                <div class="rounded-md bg-dark-surface border border-dark-border p-3 flex items-center justify-between">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-dark-on-surface-secondary" aria-hidden="true">tablet_mac</span>
+                    <div>
+                      <p class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Çalışma Tableti</p>
+                      <p class="font-mono text-mono-sm text-dark-muted" data-design-text-token="mono-sm">192.168.1.31</p>
+                    </div>
+                  </div>
+                  <span class="font-label text-label-md text-dark-muted" data-i18n="mock_ready_badge" data-design-text-token="label-md">Hazır</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 order-1 lg:order-2 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-dark-primary" data-i18n="exp2_tag" data-design-text-token="label-md">Cihaz eşleştirme ve yerel aktarım</span>
+            <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-background text-balance" data-i18n="exp2_title" data-design-text-token="headline-lg">Telefonun ve bilgisayarın doğrudan konuşsun.</h3>
+            <p class="font-body text-body-md text-dark-on-surface-secondary text-pretty" data-i18n="exp2_body" data-design-text-token="body-md">
+              Masaüstü uygulamasındaki QR kodu telefonunla okut. Verilerin internet kotanı tüketmeden veya harici sunuculara uğramadan yerel Wi-Fi ağın üzerinden aktarılsın.
+            </p>
+          </div>
+        </div>
+
+        <!-- Editorial Row 3: Multiple Destinations & Backup Activity -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-dark-primary" data-i18n="exp3_tag" data-design-text-token="label-md">Çoklu hedef ve canlı aktivite</span>
+            <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-background text-balance" data-i18n="exp3_title" data-design-text-token="headline-lg">Her dosya için net durum ve tam şeffaflık.</h3>
+            <p class="font-body text-body-md text-dark-on-surface-secondary text-pretty" data-i18n="exp3_body" data-design-text-token="body-md">
+              Aynı anda hem bilgisayarına hem de NAS cihazına veya bulutuna yedekleme hedefleri ekle. Hangi dosyanın aktarıldığını, hangisinin beklediğini anlık olarak gör.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 rounded-xl bg-dark-surface/90 border border-dark-border p-5 md:p-8">
+            <div class="rounded-lg bg-dark-background border border-dark-border-strong p-5 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between pb-2 border-b border-dark-border">
+                <span class="font-headline text-headline-sm text-dark-on-surface" data-i18n="mock_activity_title" data-design-text-token="headline-sm">Aktarım aktivitesi</span>
+                <span class="font-mono text-mono-sm text-dark-muted tabular-nums" data-design-text-token="mono-sm">42,8 MB/sn</span>
+              </div>
+
+              <div class="rounded-md bg-dark-surface border border-dark-border p-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3DicvXGdfHmJQQQeqFz6ersnwBDuyI4mPzKPiSGrHhEWxTpzNO243okWfpQMFCSl9bJawYktGU8tpNuIKAnUcZ4G791yMwQEzsydqv8ESravfSOZE3XRxJC93fOQkZwF7jjPw_htvip0jW1Cv1WAYT4ereK7jciU0bvrwbxZL3DgN7KCNOCMqHaBs1fROirGHkmufEdtRND23bz_YYFWqckd0zrh807yfbI0AWgoFI1vRysZDdizy" alt="IMG_4821.HEIC" class="w-9 h-9 rounded object-cover shrink-0" data-stitch-original-src="106d14fa522f26ec===../../images/memory_mountain.jpg">
+                  <div class="min-w-0">
+                    <p class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">IMG_4821.HEIC</p>
+                    <p class="font-body text-body-sm text-dark-muted truncate" data-design-text-token="body-sm">MacBook Pro · ~/Pictures/Kloda</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-synced shrink-0" data-i18n="status_synced" data-design-text-token="label-md">Eşitlendi</span>
+              </div>
+
+              <div class="rounded-md bg-dark-surface border border-dark-border p-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1FXZQhNf7bk8DGjdhVjjnDwcSlITzLnEa1YrbTax5hEBNBQhfMvF3JA8_MSWew-USXYMt8aaBOnj2qwfkQSiqMCHvH2wQElcibC7yTAH8_NtQKajsJQkoAa7rM-p3TBMYok12DGZMfE1IO86R9JpAQaIEqjmMBQfPBr21wi2jjQkZDa8v7H75gS8QxYQ1n3yVObqw-rFbH8YGDgOjPZgmHbhLQXBL8u5avl9WN6odwWIjsA" alt="Belge_Arsiv.pdf" class="w-9 h-9 rounded object-cover shrink-0" data-stitch-original-src="0894ff66097022fb===../../images/memory_home.jpg">
+                  <div class="min-w-0">
+                    <p class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">Yaz_Tatili_2026.mov</p>
+                    <p class="font-body text-body-sm text-dark-muted truncate" data-design-text-token="body-sm">Ev NAS (SMB) · smb://nas.local/foto</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-syncing shrink-0" data-i18n="status_syncing" data-design-text-token="label-md">Aktarılıyor</span>
+              </div>
+
+              <div class="rounded-md bg-dark-surface border border-dark-border p-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-9 h-9 rounded bg-dark-surface-secondary flex items-center justify-center text-dark-muted shrink-0">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">folder_zip</span>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-mono text-mono-sm text-dark-on-surface truncate" data-design-text-token="mono-sm">Vergi_Belgeleri_2025.zip</p>
+                    <p class="font-body text-body-sm text-dark-muted truncate" data-design-text-token="body-sm">Nextcloud · WebDAV</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-pending shrink-0" data-i18n="status_pending" data-design-text-token="label-md">Sırada</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How It Works Section -->
+    <section id="how-it-works" class="py-20 md:py-28 border-b border-dark-border bg-dark-surface/40">
+      <div class="max-w-[1200px] mx-auto px-5 md:px-gutter-lg">
+        <div class="max-w-2xl mb-12">
+          <h2 data-design-text-token="display-md" data-i18n="how_title" class="font-display text-display-md-mobile md:text-display-md text-dark-on-background mb-4 text-balance">Üç adımda kontrol sende.</h2>
+          <p data-design-text-token="body-lg" data-i18n="how_subtitle" class="font-body text-body-lg text-dark-on-surface-secondary text-pretty">Teknik bilgi gerektirmeyen kurulum ile birkaç dakika içinde ilk yedeğini almaya başla.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-dark-surface border border-dark-border p-6 flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-dark-background border border-dark-border-strong flex items-center justify-center font-label text-label-lg text-dark-primary tabular-nums" data-design-text-token="label-lg">1</div>
+              <h3 class="font-headline text-headline-sm text-dark-on-surface" data-i18n="step1_title" data-design-text-token="headline-sm">Dosyalarını seç.</h3>
+              <p class="font-body text-body-md text-dark-on-surface-secondary" data-i18n="step1_desc" data-design-text-token="body-md">Telefonundan veya bilgisayarından yedeklemek istediğin fotoğraf albümlerini ve dosya klasörlerini işaretle.</p>
+            </div>
+            <div class="rounded-md bg-dark-background border border-dark-border p-3 flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">photo_library</span>
+              <span class="font-label text-label-md text-dark-on-surface-secondary" data-i18n="step1_visual" data-design-text-token="label-md">Fotoğraflar + Belgeler</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-dark-surface border border-dark-border p-6 flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-dark-background border border-dark-border-strong flex items-center justify-center font-label text-label-lg text-dark-primary tabular-nums" data-design-text-token="label-lg">2</div>
+              <h3 class="font-headline text-headline-sm text-dark-on-surface" data-i18n="step2_title" data-design-text-token="headline-sm">Depolama alanını bağla.</h3>
+              <p class="font-body text-body-md text-dark-on-surface-secondary" data-i18n="step2_desc" data-design-text-token="body-md">Bilgisayarını QR kodla eşleştir ya da NAS cihazını, harici diskini veya kendi bulut hesabını ekle.</p>
+            </div>
+            <div class="rounded-md bg-dark-background border border-dark-border p-3 flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">link</span>
+              <span class="font-label text-label-md text-dark-on-surface-secondary" data-i18n="step2_visual" data-design-text-token="label-md">Bilgisayar · NAS · Bulut</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-dark-surface border border-dark-border p-6 flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-dark-background border border-dark-border-strong flex items-center justify-center font-label text-label-lg text-dark-primary tabular-nums" data-design-text-token="label-lg">3</div>
+              <h3 class="font-headline text-headline-sm text-dark-on-surface" data-i18n="step3_title" data-design-text-token="headline-sm">Yedeklemeye başla.</h3>
+              <p class="font-body text-body-md text-dark-on-surface-secondary" data-i18n="step3_desc" data-design-text-token="body-md">Verilerin doğrudan seçtiğin hedefe akar. Arka planda sessizce güncellenir ve her zaman erişilebilir kalır.</p>
+            </div>
+            <div class="rounded-md bg-dark-background border border-dark-border p-3 flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-synced" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-md text-synced" data-i18n="step3_visual" data-design-text-token="label-md">Doğrudan aktarım aktif</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Privacy Section (Architectural Illustration) -->
+    <section id="privacy" class="py-20 md:py-28 border-b border-dark-border">
+      <div class="max-w-[1200px] mx-auto px-5 md:px-gutter-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="display-md" data-i18n="privacy_title" class="font-display text-display-md-mobile md:text-display-md text-dark-on-background text-balance">Verilerin sana ait.</h2>
+            <p class="font-body text-body-lg text-dark-on-surface-secondary text-pretty" data-i18n="privacy_body1" data-design-text-token="body-lg">
+              Kloda, kişisel dosyalarını kendi merkezi sunucularına yüklemez ve kullanmak için zorunlu bir merkezi hesap açmanı istemez.
+            </p>
+            <p class="font-body text-body-md text-dark-on-surface-secondary text-pretty" data-i18n="privacy_body2" data-design-text-token="body-md">
+              Uygulama yalnızca senin cihazların ile senin seçtiğin depolama hedefleri arasında doğrudan bir köprü kurar. Verinin sahibi de yöneticisi de her zaman sensin.
+            </p>
+          </div>
+
+          <!-- Minimal Architectural Illustration -->
+          <div class="lg:col-span-7 rounded-xl bg-dark-surface border border-dark-border p-6 md:p-8 flex flex-col gap-gutter-lg">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-center">
+              <!-- User Devices -->
+              <div class="rounded-lg bg-dark-background border border-dark-border p-4 text-center flex flex-col items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-dark-on-surface" aria-hidden="true">devices</span>
+                <p class="font-label text-label-lg text-dark-on-surface" data-i18n="arch_devices" data-design-text-token="label-lg">Senin Cihazların</p>
+                <p class="font-body text-body-sm text-dark-muted" data-i18n="arch_devices_sub" data-design-text-token="body-sm">Telefon ve bilgisayar</p>
+              </div>
+
+              <!-- Direct Bridge (No Middleman) -->
+              <div class="flex flex-col items-center gap-gutter-sm text-center">
+                <div class="w-full flex items-center justify-center">
+                  <svg viewBox="0 0 120 24" fill="none" class="hidden sm:block w-28 h-6" aria-hidden="true">
+                    <path d="M4 12 H116" stroke="#E8C3A1" stroke-width="2" stroke-linecap="round" class="transfer-path-anim"></path>
+                    <circle cx="114" cy="12" r="3.5" fill="#E8C3A1"></circle>
+                  </svg>
+                  <svg viewBox="0 0 24 44" fill="none" class="sm:hidden w-6 h-11" aria-hidden="true">
+                    <path d="M12 4 V40" stroke="#E8C3A1" stroke-width="2" stroke-linecap="round" class="transfer-path-anim"></path>
+                    <circle cx="12" cy="38" r="3.5" fill="#E8C3A1"></circle>
+                  </svg>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-dark-primary" data-i18n="arch_direct" data-design-text-token="label-md">Doğrudan aktarım</span>
+              </div>
+
+              <!-- User Storage -->
+              <div class="rounded-lg bg-dark-background border border-dark-primary p-4 text-center flex flex-col items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-dark-primary" aria-hidden="true">folder_managed</span>
+                <p class="font-label text-label-lg text-dark-on-surface" data-i18n="arch_storage" data-design-text-token="label-lg">Senin Depolaman</p>
+                <p class="font-body text-body-sm text-dark-muted text-balance" data-i18n="arch_storage_sub" data-design-text-token="body-sm">PC, NAS veya seçtiğin bulut</p>
+              </div>
+            </div>
+
+            <!-- Absent Central Server Callout -->
+            <div class="rounded-md bg-dark-background border border-dark-border px-4 py-3 flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm text-dark-muted">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">cloud_off</span>
+                <span class="font-body text-body-sm" data-i18n="arch_no_server" data-design-text-token="body-sm">Kloda merkezi dosya depolaması yok · Zorunlu hesap yok</span>
+              </div>
+              <span class="font-label text-label-md text-dark-on-surface-secondary" data-i18n="arch_local_first" data-design-text-token="label-md">Yerel öncelikli mimari</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Open-Source Section -->
+    <section id="open-source" class="py-20 md:py-28 border-b border-dark-border">
+      <div class="max-w-[1200px] mx-auto px-5 md:px-gutter-lg">
+        <div class="rounded-xl bg-dark-surface border border-dark-border p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-dark-primary" data-i18n="oss_tag" data-design-text-token="label-md">Şeffaflık ve topluluk</span>
+            <h2 data-design-text-token="display-md" data-i18n="oss_title" class="font-display text-display-md-mobile md:text-display-md text-dark-on-background text-balance">Açık kaynak. Açık güven.</h2>
+            <p class="font-body text-body-lg text-dark-on-surface-secondary text-pretty" data-i18n="oss_body" data-design-text-token="body-lg">
+              Verilerini emanet ettiğin yazılımın nasıl çalıştığını görebilmelisin. Kloda&#39;nın kaynak kodu herkese açıktır; inceleyebilir, derleyebilir ve gelişimine katkıda bulunabilirsin.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md shrink-0">
+            <a href="https://github.com/kloda-app" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-dark-surface text-dark-on-surface border border-dark-border-strong font-label text-label-lg transition-colors duration-state-change hover:bg-dark-surface-secondary">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">code</span>
+              <span data-i18n="oss_cta" data-design-text-token="label-lg">GitHub&#39;da incele</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Final CTA / Download Section -->
+    <section id="download" class="py-20 md:py-28">
+      <div class="max-w-[1200px] mx-auto px-5 md:px-gutter-lg">
+        <div class="max-w-2xl mx-auto text-center flex flex-col items-center gap-gutter-md mb-12">
+          <h2 data-design-text-token="display-md" data-i18n="dl_title" class="font-display text-display-md-mobile md:text-display-md text-dark-on-background text-balance">Anıların için yer aç. Kontrolü elinde tut.</h2>
+          <p class="font-body text-body-lg text-dark-on-surface-secondary text-pretty" data-i18n="dl_subtitle" data-design-text-token="body-lg">
+            Cihazına uygun Kloda sürümünü indir ve kendi depolama alanına yedeklemeye başla.
+          </p>
+        </div>
+
+        <!-- Platform Download Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg max-w-4xl mx-auto">
+          <!-- Desktop Downloads (Confirmed) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-dark-surface border border-dark-border p-6 flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-headline-md text-dark-primary" aria-hidden="true">desktop_windows</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-synced" data-i18n="dl_available" data-design-text-token="label-md">Kullanıma hazır</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-dark-on-surface" data-i18n="dl_desktop_title" data-design-text-token="headline-md">Kloda Masaüstü</h3>
+              <p class="font-body text-body-md text-dark-on-surface-secondary" data-i18n="dl_desktop_desc" data-design-text-token="body-md">Telefonundan gelen yedekleri al veya bilgisayarındaki klasörleri seçtiğin hedefe gönder.</p>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <button type="button" class="px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-lg">macOS</button>
+              <button type="button" class="px-4 py-2 rounded bg-dark-background text-dark-on-surface border border-dark-border-strong font-label text-label-lg hover:bg-dark-surface-secondary transition-colors duration-state-change" data-design-text-token="label-lg">Windows</button>
+              <button type="button" class="px-4 py-2 rounded bg-dark-background text-dark-on-surface border border-dark-border-strong font-label text-label-lg hover:bg-dark-surface-secondary transition-colors duration-state-change" data-design-text-token="label-lg">Linux</button>
+            </div>
+          </article>
+
+          <!-- Mobile Downloads (Distinguishing available vs upcoming) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-dark-surface border border-dark-border p-6 flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-headline-md text-dark-primary" aria-hidden="true">smartphone</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-dark-on-surface-secondary" data-i18n="dl_mobile_status" data-design-text-token="label-md">Android hazır · iOS yakında</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-dark-on-surface" data-i18n="dl_mobile_title" data-design-text-token="headline-md">Kloda Mobil</h3>
+              <p class="font-body text-body-md text-dark-on-surface-secondary" data-i18n="dl_mobile_desc" data-design-text-token="body-md">Fotoğraflarını ve videolarını arka planda kendi bilgisayarına, NAS&#39;ına veya bulutuna aktar.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" class="px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-lg">Android (APK)</button>
+              <span class="px-4 py-2 rounded bg-dark-background/60 text-dark-muted border border-dark-border font-label text-label-lg" data-i18n="dl_ios_soon" data-design-text-token="label-lg">iOS · Yakında</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-dark-border bg-dark-surface/50 py-12">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <!-- Brand -->
+        <div class="flex items-center gap-gutter-sm">
+          <svg viewBox="0 0 120 120" fill="none" class="w-6 h-6 text-dark-on-background" aria-hidden="true">
+            <circle cx="60" cy="60" r="26" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="122 41" transform="rotate(-90 60 60)"></circle>
+            <circle cx="60" cy="60" r="7" fill="#E8C3A1"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm text-dark-on-background" data-design-text-token="headline-sm">Kloda</span>
+          <span class="font-mono text-mono-sm text-dark-muted ml-2" data-design-text-token="mono-sm">kloda.app</span>
+        </div>
+
+        <!-- Footer Links -->
+        <nav class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm" aria-label="Alt gezinme">
+          <a href="#open-source" class="font-body text-body-sm text-dark-on-surface-secondary hover:text-dark-on-background" data-design-text-token="body-sm">GitHub</a>
+          <a href="#how-it-works" class="font-body text-body-sm text-dark-on-surface-secondary hover:text-dark-on-background" data-i18n="footer_docs" data-design-text-token="body-sm">Dokümantasyon</a>
+          <a href="#download" class="font-body text-body-sm text-dark-on-surface-secondary hover:text-dark-on-background" data-i18n="footer_downloads" data-design-text-token="body-sm">İndirmeler</a>
+          <a href="#privacy" class="font-body text-body-sm text-dark-on-surface-secondary hover:text-dark-on-background" data-i18n="footer_privacy" data-design-text-token="body-sm">Gizlilik politikası</a>
+          <a href="#privacy" class="font-body text-body-sm text-dark-on-surface-secondary hover:text-dark-on-background" data-i18n="footer_terms" data-design-text-token="body-sm">Kullanım koşulları</a>
+          <a href="#open-source" class="font-body text-body-sm text-dark-on-surface-secondary hover:text-dark-on-background" data-i18n="footer_support" data-design-text-token="body-sm">Destek</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-dark-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-dark-muted" data-i18n="footer_copy" data-design-text-token="body-sm">© 2026 Kloda. Açık kaynaklı, yerel öncelikli yedekleme.</p>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-body text-body-sm text-dark-muted" data-i18n="footer_lang_label" data-design-text-token="body-sm">Dil:</span>
+          <button type="button" onclick="setLang(&#39;tr&#39;)" class="font-label text-label-md text-dark-on-surface hover:text-dark-primary" data-design-text-token="label-md">Türkçe</button>
+          <span class="text-dark-border-strong">/</span>
+          <button type="button" onclick="setLang(&#39;en&#39;)" class="font-label text-label-md text-dark-on-surface-secondary hover:text-dark-primary" data-design-text-token="label-md">English</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var currentLang = 'tr';
+    var currentDest = 'pc';
+
+    var i18n = {
+      tr: {
+        nav_features: 'Özellikler',
+        nav_how: 'Nasıl çalışır?',
+        nav_privacy: 'Gizlilik',
+        nav_cta: "Kloda'yı indir",
+        hero_eyebrow: 'Açık kaynaklı, yerel öncelikli yedekleme',
+        hero_title: 'Anıların ve dosyaların güvende, kontrol sende.',
+        hero_subtitle: 'Fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına veya seçtiğin buluta yedekle. Verilerin doğrudan seçtiğin depolama alanına aktarılır.',
+        hero_cta_primary: "Kloda'yı indir",
+        hero_cta_secondary: "GitHub'da incele",
+        mock_mobile_album: 'Kamera Rulosu',
+        mock_mobile_count: '1.428 öğe · Güncel',
+        mock_local_wifi: 'Yerel ağ · Doğrudan',
+        status_synced: 'Eşitlendi',
+        status_syncing: 'Aktarılıyor',
+        status_pending: 'Sırada',
+        mock_desktop_title: 'Kloda Masaüstü — Alıcı',
+        mock_nav_receiver: 'Alıcı',
+        mock_nav_home: 'Ana sayfa',
+        mock_nav_pair: 'Telefon eşleştir',
+        mock_nav_incoming: 'Gelen aktarımlar',
+        mock_nav_backups: 'Yedekler',
+        mock_receiver_ready: 'Alıcı hazır',
+        mock_desktop_heading: 'Ana sayfa',
+        mock_desktop_sub: 'Telefonlarından gelen yedekler burada, seçtiğin klasörde saklanır.',
+        mock_folder_label: 'Yedek klasörü',
+        mock_paired_device: 'Eşleşen telefon',
+        mock_paired_status: "Deniz'in Telefonu · Bağlı",
+        mock_recent_count: '+14 yeni fotoğraf',
+        mock_recent_time: 'Az önce yerel ağdan',
+        hero_direct_note: 'Doğrudan aktarım hedefleri:',
+        dest_pc_short: 'Bilgisayar',
+        dest_ext_short: 'Harici Disk',
+        dest_cloud_short: 'Kendi Bulutun',
+        storage_title: 'Depolama alanını sen seç.',
+        storage_subtitle: 'Kloda seni tek bir bulut aboneliğine kilitlemez. İster evdeki bilgisayarına, ister NAS cihazına, ister kendi sunucuna veya mevcut bulut hesabına yedekle.',
+        dest_pc_title: 'Kişisel bilgisayar',
+        dest_pc_desc: 'macOS, Windows veya Linux klasörüne',
+        dest_nas_title: 'NAS cihazı',
+        dest_nas_desc: 'SMB, WebDAV, SFTP ve FTP ile ev ağı',
+        dest_ext_title: 'Harici depolama',
+        dest_ext_desc: 'USB disk ve SSD arşivlerine doğrudan',
+        dest_cloud_title: 'Kendi sunucun ve bulut',
+        dest_cloud_desc: 'Nextcloud, S3 uyumlu, Drive, Dropbox ve daha fazlası',
+        diagram_source_title: 'Cihazın',
+        diagram_source_sub: 'Fotoğraflar ve dosyalar',
+        exp_title: 'Yedekleme, olması gerektiği kadar kolay.',
+        exp_subtitle: 'Karmaşık ayarlarla uğraşmadan neyin, nereye ve ne zaman yedekleneceğini belirle. Süreci sade bir arayüzden takip et.',
+        exp1_tag: 'Kaynak seçimi ve programlama',
+        exp1_title: 'Hangi klasörlerin yedekleneceğine sen karar ver.',
+        exp1_body: 'Kamera rulosunu, belirli albümleri veya önemli belge klasörlerini seç. Yalnızca Wi-Fi bağlantısında ve şarjdayken otomatik yedekleme kuralları tanımla.',
+        exp1_b1: 'Fotoğraf, video ve belge klasörleri',
+        exp1_b2: 'Wi-Fi ve pil durumuna göre esnek programlama',
+        mock_sources_title: 'Kaynaklar ve program',
+        mock_auto_on: 'Otomatik açık',
+        mock_src_camera: 'Kamera Rulosu',
+        mock_src_docs: 'Belgelerim',
+        mock_schedule_rule: 'Yalnızca Wi-Fi bağlıyken · Her gün 23:00',
+        mock_edit: 'Düzenle',
+        mock_qr_caption: 'QR kod ile eşleştir',
+        mock_lan_devices: 'Aynı ağdaki cihazlar',
+        mock_paired_badge: 'Eşleşti',
+        mock_ready_badge: 'Hazır',
+        exp2_tag: 'Cihaz eşleştirme ve yerel aktarım',
+        exp2_title: 'Telefonun ve bilgisayarın doğrudan konuşsun.',
+        exp2_body: 'Masaüstü uygulamasındaki QR kodu telefonunla okut. Verilerin internet kotanı tüketmeden veya harici sunuculara uğramadan yerel Wi-Fi ağın üzerinden aktarılsın.',
+        exp3_tag: 'Çoklu hedef ve canlı aktivite',
+        exp3_title: 'Her dosya için net durum ve tam şeffaflık.',
+        exp3_body: 'Aynı anda hem bilgisayarına hem de NAS cihazına veya bulutuna yedekleme hedefleri ekle. Hangi dosyanın aktarıldığını, hangisinin beklediğini anlık olarak gör.',
+        mock_activity_title: 'Aktarım aktivitesi',
+        how_title: 'Üç adımda kontrol sende.',
+        how_subtitle: 'Teknik bilgi gerektirmeyen kurulum ile birkaç dakika içinde ilk yedeğini almaya başla.',
+        step1_title: 'Dosyalarını seç.',
+        step1_desc: 'Telefonundan veya bilgisayarından yedeklemek istediğin fotoğraf albümlerini ve dosya klasörlerini işaretle.',
+        step1_visual: 'Fotoğraflar + Belgeler',
+        step2_title: 'Depolama alanını bağla.',
+        step2_desc: 'Bilgisayarını QR kodla eşleştir ya da NAS cihazını, harici diskini veya kendi bulut hesabını ekle.',
+        step2_visual: 'Bilgisayar · NAS · Bulut',
+        step3_title: 'Yedeklemeye başla.',
+        step3_desc: 'Verilerin doğrudan seçtiğin hedefe akar. Arka planda sessizce güncellenir ve her zaman erişilebilir kalır.',
+        step3_visual: 'Doğrudan aktarım aktif',
+        privacy_title: 'Verilerin sana ait.',
+        privacy_body1: 'Kloda, kişisel dosyalarını kendi merkezi sunucularına yüklemez ve kullanmak için zorunlu bir merkezi hesap açmanı istemez.',
+        privacy_body2: 'Uygulama yalnızca senin cihazların ile senin seçtiğin depolama hedefleri arasında doğrudan bir köprü kurar. Verinin sahibi de yöneticisi de her zaman sensin.',
+        arch_devices: 'Senin Cihazların',
+        arch_devices_sub: 'Telefon ve bilgisayar',
+        arch_direct: 'Doğrudan aktarım',
+        arch_storage: 'Senin Depolaman',
+        arch_storage_sub: 'PC, NAS veya seçtiğin bulut',
+        arch_no_server: 'Kloda merkezi dosya depolaması yok · Zorunlu hesap yok',
+        arch_local_first: 'Yerel öncelikli mimari',
+        oss_tag: 'Şeffaflık ve topluluk',
+        oss_title: 'Açık kaynak. Açık güven.',
+        oss_body: "Verilerini emanet ettiğin yazılımın nasıl çalıştığını görebilmelisin. Kloda'nın kaynak kodu herkese açıktır; inceleyebilir, derleyebilir ve gelişimine katkıda bulunabilirsin.",
+        oss_cta: "GitHub'da incele",
+        dl_title: 'Anıların için yer aç. Kontrolü elinde tut.',
+        dl_subtitle: 'Cihazına uygun Kloda sürümünü indir ve kendi depolama alanına yedeklemeye başla.',
+        dl_available: 'Kullanıma hazır',
+        dl_desktop_title: 'Kloda Masaüstü',
+        dl_desktop_desc: 'Telefonundan gelen yedekleri al veya bilgisayarındaki klasörleri seçtiğin hedefe gönder.',
+        dl_mobile_status: 'Android hazır · iOS yakında',
+        dl_mobile_title: 'Kloda Mobil',
+        dl_mobile_desc: "Fotoğraflarını ve videolarını arka planda kendi bilgisayarına, NAS'ına veya bulutuna aktar.",
+        dl_ios_soon: 'iOS · Yakında',
+        footer_docs: 'Dokümantasyon',
+        footer_downloads: 'İndirmeler',
+        footer_privacy: 'Gizlilik politikası',
+        footer_terms: 'Kullanım koşulları',
+        footer_support: 'Destek',
+        footer_copy: '© 2026 Kloda. Açık kaynaklı, yerel öncelikli yedekleme.',
+        footer_lang_label: 'Dil:'
+      },
+      en: {
+        nav_features: 'Features',
+        nav_how: 'How it works',
+        nav_privacy: 'Privacy',
+        nav_cta: 'Download Kloda',
+        hero_eyebrow: 'Open-source, local-first backup',
+        hero_title: 'Your memories and files, safe and in your control.',
+        hero_subtitle: 'Back up your photos and files to your own computer, NAS device, or chosen cloud. Your data transfers directly to the storage destination you pick.',
+        hero_cta_primary: 'Download Kloda',
+        hero_cta_secondary: 'View on GitHub',
+        mock_mobile_album: 'Camera Roll',
+        mock_mobile_count: '1,428 items · Up to date',
+        mock_local_wifi: 'Local network · Direct',
+        status_synced: 'Synced',
+        status_syncing: 'Syncing',
+        status_pending: 'Queued',
+        mock_desktop_title: 'Kloda Desktop — Receiver',
+        mock_nav_receiver: 'Receiver',
+        mock_nav_home: 'Home',
+        mock_nav_pair: 'Pair phone',
+        mock_nav_incoming: 'Incoming',
+        mock_nav_backups: 'Backups',
+        mock_receiver_ready: 'Receiver ready',
+        mock_desktop_heading: 'Home',
+        mock_desktop_sub: 'Backups from your phones are stored here in the folder you choose.',
+        mock_folder_label: 'Backup folder',
+        mock_paired_device: 'Paired phone',
+        mock_paired_status: "Deniz's Phone · Connected",
+        mock_recent_count: '+14 new photos',
+        mock_recent_time: 'Just now via local Wi-Fi',
+        hero_direct_note: 'Direct transfer destinations:',
+        dest_pc_short: 'Computer',
+        dest_ext_short: 'External Drive',
+        dest_cloud_short: 'Your Cloud',
+        storage_title: 'You choose your storage.',
+        storage_subtitle: 'Kloda never locks you into a single cloud subscription. Back up to your home computer, NAS device, self-hosted server, or existing cloud account.',
+        dest_pc_title: 'Personal computer',
+        dest_pc_desc: 'To a macOS, Windows, or Linux folder',
+        dest_nas_title: 'NAS device',
+        dest_nas_desc: 'Home network via SMB, WebDAV, SFTP, or FTP',
+        dest_ext_title: 'External storage',
+        dest_ext_desc: 'Directly to USB drives and SSD archives',
+        dest_cloud_title: 'Self-hosted & cloud',
+        dest_cloud_desc: 'Nextcloud, S3-compatible, Drive, Dropbox & more',
+        diagram_source_title: 'Your device',
+        diagram_source_sub: 'Photos and files',
+        exp_title: 'Backup, as effortless as it should be.',
+        exp_subtitle: 'Decide what gets backed up, where it goes, and when it runs without complex setup. Track every transfer clearly.',
+        exp1_tag: 'Source selection & scheduling',
+        exp1_title: 'Decide exactly which folders to back up.',
+        exp1_body: 'Pick your camera roll, specific albums, or important document folders. Set automatic rules to run only on Wi-Fi and while charging.',
+        exp1_b1: 'Photo, video, and document folders',
+        exp1_b2: 'Flexible Wi-Fi and power scheduling',
+        mock_sources_title: 'Sources & schedule',
+        mock_auto_on: 'Auto on',
+        mock_src_camera: 'Camera Roll',
+        mock_src_docs: 'Documents',
+        mock_schedule_rule: 'Wi-Fi only · Daily at 23:00',
+        mock_edit: 'Edit',
+        mock_qr_caption: 'Pair via QR code',
+        mock_lan_devices: 'Devices on local network',
+        mock_paired_badge: 'Paired',
+        mock_ready_badge: 'Ready',
+        exp2_tag: 'Device pairing & local transfer',
+        exp2_title: 'Let your phone and computer talk directly.',
+        exp2_body: 'Scan the QR code in the desktop app with your phone. Your files transfer over your local Wi-Fi network without touching external servers.',
+        exp3_tag: 'Multiple destinations & live activity',
+        exp3_title: 'Clear status and full transparency for every file.',
+        exp3_body: 'Add multiple backup destinations at once—your computer, your NAS, or your cloud. See what is synced and what is queued in real time.',
+        mock_activity_title: 'Transfer activity',
+        how_title: 'In control in three steps.',
+        how_subtitle: 'Start your first backup in minutes with a setup built for everyone.',
+        step1_title: 'Select your files.',
+        step1_desc: 'Choose the photo albums and document folders you want to keep safe from your phone or computer.',
+        step1_visual: 'Photos + Documents',
+        step2_title: 'Connect your storage.',
+        step2_desc: 'Pair your computer with a QR code, or add your NAS, external drive, or preferred cloud account.',
+        step2_visual: 'Computer · NAS · Cloud',
+        step3_title: 'Start backing up.',
+        step3_desc: 'Your data flows directly to your chosen destination, staying quietly up to date and always accessible.',
+        step3_visual: 'Direct transfer active',
+        privacy_title: 'Your data belongs to you.',
+        privacy_body1: 'Kloda never uploads your personal files to its own centralized servers and does not require a mandatory central account.',
+        privacy_body2: 'The app simply builds a direct bridge between your devices and the storage destinations you control.',
+        arch_devices: 'Your Devices',
+        arch_devices_sub: 'Phone and computer',
+        arch_direct: 'Direct transfer',
+        arch_storage: 'Your Storage',
+        arch_storage_sub: 'PC, NAS, or chosen cloud',
+        arch_no_server: 'No Kloda central file storage · No mandatory account',
+        arch_local_first: 'Local-first architecture',
+        oss_tag: 'Transparency & community',
+        oss_title: 'Open source. Open trust.',
+        oss_body: 'You should be able to see how the software holding your memories works. Kloda is open source—inspect the code, build it yourself, or contribute.',
+        oss_cta: 'View on GitHub',
+        dl_title: 'Make room for your memories. Keep control.',
+        dl_subtitle: 'Download Kloda for your device and start backing up to your own storage.',
+        dl_available: 'Available now',
+        dl_desktop_title: 'Kloda Desktop',
+        dl_desktop_desc: 'Receive backups from your phone or send computer folders to your chosen destination.',
+        dl_mobile_status: 'Android ready · iOS coming soon',
+        dl_mobile_title: 'Kloda Mobile',
+        dl_mobile_desc: 'Back up photos and videos in the background to your computer, NAS, or cloud.',
+        dl_ios_soon: 'iOS · Coming soon',
+        footer_docs: 'Documentation',
+        footer_downloads: 'Downloads',
+        footer_privacy: 'Privacy policy',
+        footer_terms: 'Terms of use',
+        footer_support: 'Support',
+        footer_copy: '© 2026 Kloda. Open-source, local-first backup.',
+        footer_lang_label: 'Language:'
+      }
+    };
+
+    var destData = {
+      pc: {
+        icon: 'laptop_mac',
+        protocol: 'kloda-lan://macbook',
+        targetTitle: 'MacBook Pro',
+        targetPath: '~/Pictures/Kloda',
+        badge: { tr: 'Yerel Ağ · Eşleştirilmiş Cihaz', en: 'Local Network · Paired Device' },
+        routeLabel: { tr: 'Doğrudan aktarım', en: 'Direct transfer' },
+        explanation: {
+          tr: 'Telefonun ve bilgisayarın aynı ağdayken fotoğrafların doğrudan seçtiğin klasöre aktarılır. Aracı sunucu veya ek abonelik gerekmez.',
+          en: 'When your phone and computer share a network, photos transfer directly into your chosen folder without any intermediary server.'
+        },
+        chips: ['macOS', 'Windows', 'Linux']
+      },
+      nas: {
+        icon: 'dns',
+        protocol: 'smb://ev-nas.local',
+        targetTitle: 'Ev NAS (SMB)',
+        targetPath: '/volume1/Kloda/Deniz',
+        badge: { tr: 'Ev Ağı · Protokol Tabanlı', en: 'Home Network · Protocol Based' },
+        routeLabel: { tr: 'SMB / WebDAV', en: 'SMB / WebDAV' },
+        explanation: {
+          tr: 'Synology, TrueNAS veya kendi kurduğun ağ depolama sunucuna SMB, WebDAV, SFTP ya da FTP üzerinden doğrudan yedekle.',
+          en: 'Back up directly to Synology, TrueNAS, or any network-attached storage over SMB, WebDAV, SFTP, or FTP.'
+        },
+        chips: ['SMB', 'WebDAV', 'SFTP', 'FTP']
+      },
+      external: {
+        icon: 'hard_drive',
+        protocol: 'file:///Volumes/Arsiv',
+        targetTitle: 'Harici SSD Arşivi',
+        targetPath: '/Volumes/Arsiv/Kloda',
+        badge: { tr: 'Çevrimdışı · Fiziksel Disk', en: 'Offline · Physical Drive' },
+        routeLabel: { tr: 'Yerel kopyalama', en: 'Local copy' },
+        explanation: {
+          tr: 'İnternet bağlantısına ihtiyaç duymadan harici sabit disklerine veya taşınabilir SSD sürücülerine düzenli klasör yapısı ile arşivle.',
+          en: 'Archive to external hard drives or portable SSDs with a clean folder structure, completely offline.'
+        },
+        chips: ['USB-C SSD', 'Harici HDD', 'exFAT / APFS']
+      },
+      cloud: {
+        icon: 'cloud_queue',
+        protocol: 'https://bulut.senin.app',
+        targetTitle: 'Nextcloud / S3',
+        targetPath: '/Kloda-Yedekler',
+        badge: { tr: 'Kendi Sunucun veya Bulut', en: 'Self-Hosted or Cloud' },
+        routeLabel: { tr: 'WebDAV / S3 API', en: 'WebDAV / S3 API' },
+        explanation: {
+          tr: 'Kendi Nextcloud sunucuna, S3 uyumlu depolamaya veya mevcut bulut hesaplarına doğrudan bağlan. Verin yalnızca seçtiğin sağlayıcıya gider.',
+          en: 'Connect to your own Nextcloud server, S3-compatible bucket, or existing cloud accounts. Your data goes only where you point it.'
+        },
+        chips: ['Nextcloud', 'S3 Uyumlu', 'Google Drive', 'Dropbox', 'OneDrive', 'MEGA', 'Box', 'Yandex Disk']
+      }
+    };
+
+    function selectDestination(key) {
+      currentDest = key;
+      var d = destData[key];
+      if (!d) return;
+
+      document.querySelectorAll('.dest-tab').forEach(function (btn) {
+        var active = btn.id === 'dest-tab-' + key;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (active) {
+          btn.classList.remove('bg-dark-surface', 'border-dark-border');
+          btn.classList.add('bg-dark-surface-secondary', 'border-dark-primary');
+        } else {
+          btn.classList.remove('bg-dark-surface-secondary', 'border-dark-primary');
+          btn.classList.add('bg-dark-surface', 'border-dark-border');
+        }
+      });
+
+      document.getElementById('dest-badge').textContent = d.badge[currentLang];
+      document.getElementById('dest-protocol').textContent = d.protocol;
+      document.getElementById('dest-route-label').textContent = d.routeLabel[currentLang];
+      document.getElementById('dest-target-icon').textContent = d.icon;
+      document.getElementById('dest-target-title').textContent = d.targetTitle;
+      document.getElementById('dest-target-path').textContent = d.targetPath;
+      document.getElementById('dest-explanation').textContent = d.explanation[currentLang];
+
+      var chipsEl = document.getElementById('dest-chips');
+      chipsEl.innerHTML = d.chips.map(function (c) {
+        return '<span class="px-2.5 py-1 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-dark-on-surface-secondary">' + c + '</span>';
+      }).join('');
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      var trBtn = document.getElementById('lang-tr-btn');
+      var enBtn = document.getElementById('lang-en-btn');
+      if (lang === 'tr') {
+        trBtn.classList.add('bg-dark-surface-secondary', 'text-dark-on-surface');
+        trBtn.classList.remove('text-dark-muted');
+        enBtn.classList.remove('bg-dark-surface-secondary', 'text-dark-on-surface');
+        enBtn.classList.add('text-dark-muted');
+      } else {
+        enBtn.classList.add('bg-dark-surface-secondary', 'text-dark-on-surface');
+        enBtn.classList.remove('text-dark-muted');
+        trBtn.classList.remove('bg-dark-surface-secondary', 'text-dark-on-surface');
+        trBtn.classList.add('text-dark-muted');
+      }
+
+      var dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+
+      selectDestination(currentDest);
+    }
+
+    function toggleMobileMenu() {
+      var menu = document.getElementById('mobile-menu');
+      var btn = document.getElementById('mobile-menu-toggle');
+      var isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+  </script>
+
+
+
+</body></html>
