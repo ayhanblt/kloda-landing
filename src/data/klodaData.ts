@@ -2,6 +2,13 @@ import { Lang } from './i18n';
 
 export type DestinationKey = 'pc' | 'nas' | 'external' | 'cloud';
 
+export const GITHUB_REPO_URL = 'https://github.com/ayhanblt/kloda';
+
+export const STORE_LINKS = {
+  googlePlay: '',
+  appStore: '',
+};
+
 export interface DestinationInfo {
   icon: string;
   protocol: string;
@@ -42,7 +49,7 @@ export const destData: Record<DestinationKey, DestinationInfo> = {
       tr: 'Telefonun ve bilgisayarın aynı ağdayken fotoğrafların doğrudan seçtiğin klasöre aktarılır. Aracı sunucu veya ek abonelik gerekmez.',
       en: 'When your phone and computer share a network, photos transfer directly into your chosen folder without any intermediary server.',
     },
-    chips: ['macOS', 'Windows', 'Linux'],
+    chips: ['macOS', 'Windows'],
   },
   nas: {
     icon: 'dns',
@@ -104,13 +111,14 @@ export const destData: Record<DestinationKey, DestinationInfo> = {
 };
 
 export interface ReleaseArtifact {
-  id: 'macos' | 'windows' | 'linux' | 'android';
+  id: 'macos' | 'windows';
   label: string;
   platform: Record<Lang, string>;
   filename: string;
   size: string;
   version: string;
   sha256: string;
+  downloadUrl: string;
   requirements: Record<Lang, string>;
 }
 
@@ -123,6 +131,7 @@ export const RELEASE_ARTIFACTS: Record<ReleaseArtifact['id'], ReleaseArtifact> =
     size: '42.8 MB',
     version: 'v0.4.2',
     sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+    downloadUrl: '',
     requirements: { tr: 'macOS 13 Ventura veya üzeri', en: 'macOS 13 Ventura or later' },
   },
   windows: {
@@ -133,26 +142,7 @@ export const RELEASE_ARTIFACTS: Record<ReleaseArtifact['id'], ReleaseArtifact> =
     size: '38.4 MB',
     version: 'v0.4.2',
     sha256: '8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4',
+    downloadUrl: '',
     requirements: { tr: 'Windows 10 (64-bit) veya üzeri', en: 'Windows 10 (64-bit) or later' },
-  },
-  linux: {
-    id: 'linux',
-    label: 'Linux',
-    platform: { tr: 'Linux AppImage / .deb', en: 'Linux AppImage / .deb' },
-    filename: 'kloda-0.4.2-x86_64.AppImage',
-    size: '46.1 MB',
-    version: 'v0.4.2',
-    sha256: '2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae',
-    requirements: { tr: 'glibc 2.31+ · Wayland & X11', en: 'glibc 2.31+ · Wayland & X11' },
-  },
-  android: {
-    id: 'android',
-    label: 'Android (APK)',
-    platform: { tr: 'Android (Evrensel APK)', en: 'Android (Universal APK)' },
-    filename: 'kloda-mobile-0.4.2-release.apk',
-    size: '24.6 MB',
-    version: 'v0.4.2',
-    sha256: '4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a',
-    requirements: { tr: 'Android 10 (API 29) veya üzeri', en: 'Android 10 (API 29) or later' },
   },
 };

@@ -106,6 +106,8 @@ export interface TranslationDict {
   dl_mobile_title: string;
   dl_mobile_desc: string;
   dl_ios_soon: string;
+  dl_google_play: string;
+  dl_app_store: string;
   footer_docs: string;
   footer_downloads: string;
   footer_privacy: string;
@@ -130,6 +132,9 @@ export interface TranslationDict {
   schedule_wifi_only: string;
   schedule_charging_only: string;
   schedule_time_label: string;
+  legal_back_home: string;
+  legal_toc: string;
+  legal_last_updated: string;
 }
 
 export const i18n: Record<Lang, TranslationDict> = {
@@ -172,7 +177,7 @@ export const i18n: Record<Lang, TranslationDict> = {
     storage_subtitle:
       'Kloda seni tek bir bulut aboneliğine kilitlemez. İster evdeki bilgisayarına, ister NAS cihazına, ister kendi sunucuna veya mevcut bulut hesabına yedekle.',
     dest_pc_title: 'Kişisel bilgisayar',
-    dest_pc_desc: 'macOS, Windows veya Linux klasörüne',
+    dest_pc_desc: 'macOS veya Windows klasörüne',
     dest_nas_title: 'NAS cihazı',
     dest_nas_desc: 'SMB, WebDAV, SFTP ve FTP ile ev ağı',
     dest_ext_title: 'Harici depolama',
@@ -247,10 +252,12 @@ export const i18n: Record<Lang, TranslationDict> = {
     dl_available: 'Kullanıma hazır',
     dl_desktop_title: 'Kloda Masaüstü',
     dl_desktop_desc: 'Telefonundan gelen yedekleri al veya bilgisayarındaki klasörleri seçtiğin hedefe gönder.',
-    dl_mobile_status: 'Android hazır · iOS yakında',
+    dl_mobile_status: 'Kullanıma hazır',
     dl_mobile_title: 'Kloda Mobil',
     dl_mobile_desc: "Fotoğraflarını ve videolarını arka planda kendi bilgisayarına, NAS'ına veya bulutuna aktar.",
     dl_ios_soon: 'iOS · Yakında',
+    dl_google_play: 'Google Play',
+    dl_app_store: 'App Store',
     footer_docs: 'Dokümantasyon',
     footer_downloads: 'İndirmeler',
     footer_privacy: 'Gizlilik politikası',
@@ -274,6 +281,9 @@ export const i18n: Record<Lang, TranslationDict> = {
     schedule_wifi_only: 'Yalnızca Wi-Fi bağlıyken',
     schedule_charging_only: 'Yalnızca şarjdayken',
     schedule_time_label: 'Günlük saat',
+    legal_back_home: 'Ana sayfaya dön',
+    legal_toc: 'İçindekiler',
+    legal_last_updated: 'Son güncelleme',
   },
   en: {
     nav_features: 'Features',
@@ -314,7 +324,7 @@ export const i18n: Record<Lang, TranslationDict> = {
     storage_subtitle:
       'Kloda never locks you into a single cloud subscription. Back up to your home computer, NAS device, self-hosted server, or existing cloud account.',
     dest_pc_title: 'Personal computer',
-    dest_pc_desc: 'To a macOS, Windows, or Linux folder',
+    dest_pc_desc: 'To a macOS or Windows folder',
     dest_nas_title: 'NAS device',
     dest_nas_desc: 'Home network via SMB, WebDAV, SFTP, or FTP',
     dest_ext_title: 'External storage',
@@ -386,10 +396,12 @@ export const i18n: Record<Lang, TranslationDict> = {
     dl_available: 'Available now',
     dl_desktop_title: 'Kloda Desktop',
     dl_desktop_desc: 'Receive backups from your phone or send computer folders to your chosen destination.',
-    dl_mobile_status: 'Android ready · iOS coming soon',
+    dl_mobile_status: 'Available now',
     dl_mobile_title: 'Kloda Mobile',
     dl_mobile_desc: 'Back up photos and videos in the background to your computer, NAS, or cloud.',
     dl_ios_soon: 'iOS · Coming soon',
+    dl_google_play: 'Google Play',
+    dl_app_store: 'App Store',
     footer_docs: 'Documentation',
     footer_downloads: 'Downloads',
     footer_privacy: 'Privacy policy',
@@ -413,5 +425,8 @@ export const i18n: Record<Lang, TranslationDict> = {
     schedule_wifi_only: 'Wi-Fi only',
     schedule_charging_only: 'While charging only',
     schedule_time_label: 'Daily schedule',
+    legal_back_home: 'Back to home',
+    legal_toc: 'Contents',
+    legal_last_updated: 'Last updated',
   },
 };

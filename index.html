@@ -3,12 +3,94 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kloda — Anıların ve dosyaların güvende, kontrol sende.</title>
-    <meta name="description" content="Açık kaynaklı, yerel öncelikli yedekleme. Fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına veya seçtiğin buluta doğrudan yedekle." />
-    <meta property="og:title" content="Kloda — Anıların ve dosyaların güvende, kontrol sende." />
-    <meta property="og:description" content="Açık kaynaklı, yerel öncelikli yedekleme. Fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına veya seçtiğin buluta doğrudan yedekle." />
+    <title>Kloda — Açık Kaynaklı, Yerel Öncelikli Yedekleme</title>
+    <meta
+      name="description"
+      content="Fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına veya seçtiğin buluta doğrudan yedekle. Açık kaynaklı ve yerel öncelikli Kloda ile kontrol sende."
+    />
+    <meta
+      name="keywords"
+      content="Kloda, yerel yedekleme, açık kaynak yedekleme, fotoğraf yedekleme, NAS yedekleme, SMB, WebDAV, Nextcloud, gizlilik odaklı bulut, local-first backup"
+    />
+    <meta name="author" content="Kloda" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#121110" />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23121110'/%3E%3Ccircle cx='60' cy='60' r='26' fill='none' stroke='%23F2EDE7' stroke-width='10' stroke-linecap='round' stroke-dasharray='122 41' transform='rotate(-90 60 60)'/%3E%3Ccircle cx='60' cy='60' r='7' fill='%23E8C3A1'/%3E%3C/svg%3E"
+    />
+
+    <!-- OpenGraph Social Card -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kloda" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Kloda — Açık Kaynaklı, Yerel Öncelikli Yedekleme" />
+    <meta
+      property="og:description"
+      content="Fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına veya seçtiğin buluta doğrudan yedekle. Açık kaynaklı ve yerel öncelikli Kloda ile kontrol sende."
+    />
+    <meta
+      property="og:image"
+      content="https://lh3.googleusercontent.com/aida/ALJJyrC4V7VPtXzLulQEvhMkAmk6LYaX1SOSRrsZ13bs_YoBCnU2deyDKbCNAnnHCDnumor1BwZeROKydmLH6ErI8B9iEP6IopL1QtJ1MJ7CHJasewLPdRSh6OzvNR8BLhH3vEaCg4vw9GtKLrE7HaSupKPz6_V2fZO--GGJ3BPrNYg1-f35hfA_p6VpvMPORzemT8LN5sJIvyGPjDdyOs0NldTf_O3VM7wqSghXPUNPEt-p9gsGF29o"
+    />
+    <meta property="og:image:alt" content="Kloda açık kaynaklı yerel öncelikli fotoğraf ve dosya yedekleme uygulaması" />
+
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kloda — Açık Kaynaklı, Yerel Öncelikli Yedekleme" />
+    <meta
+      name="twitter:description"
+      content="Fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına veya seçtiğin buluta doğrudan yedekle. Açık kaynaklı ve yerel öncelikli Kloda ile kontrol sende."
+    />
+    <meta
+      name="twitter:image"
+      content="https://lh3.googleusercontent.com/aida/ALJJyrC4V7VPtXzLulQEvhMkAmk6LYaX1SOSRrsZ13bs_YoBCnU2deyDKbCNAnnHCDnumor1BwZeROKydmLH6ErI8B9iEP6IopL1QtJ1MJ7CHJasewLPdRSh6OzvNR8BLhH3vEaCg4vw9GtKLrE7HaSupKPz6_V2fZO--GGJ3BPrNYg1-f35hfA_p6VpvMPORzemT8LN5sJIvyGPjDdyOs0NldTf_O3VM7wqSghXPUNPEt-p9gsGF29o"
+    />
+
+    <!-- Structured Data: SoftwareApplication -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Kloda",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS, Windows, Android, iOS",
+        "description": "Fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına veya seçtiğin buluta doğrudan yedekleyen açık kaynaklı, yerel öncelikli yedekleme uygulaması.",
+        "isAccessibleForFree": true,
+        "softwareVersion": "0.4.2",
+        "codeRepository": "https://github.com/ayhanblt/kloda",
+        "sameAs": ["https://github.com/ayhanblt/kloda"],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Yerel Wi-Fi üzerinden doğrudan telefon-bilgisayar yedeklemesi",
+          "SMB, WebDAV, SFTP ve FTP ile NAS desteği",
+          "Harici SSD ve USB sürücülere çevrimdışı arşivleme",
+          "Nextcloud ve S3 uyumlu kendi bulut entegrasyonu",
+          "Merkezi sunucu ve zorunlu hesap olmadan açık kaynak mimari"
+        ]
+      }
+    </script>
+
+    <!-- Structured Data: WebSite -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Kloda",
+        "inLanguage": ["tr", "en"],
+        "description": "Açık kaynaklı, yerel öncelikli fotoğraf ve dosya yedekleme uygulaması.",
+        "sameAs": ["https://github.com/ayhanblt/kloda"]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />

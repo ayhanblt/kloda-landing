@@ -1,21 +1,39 @@
 import React, { useState } from 'react';
 import { Lang, TranslationDict } from '../data/i18n';
-import { RELEASE_ARTIFACTS, ReleaseArtifact } from '../data/klodaData';
+import { GITHUB_REPO_URL, RELEASE_ARTIFACTS, ReleaseArtifact, STORE_LINKS } from '../data/klodaData';
+import { LegalDocType } from '../data/legalContent';
 import { KlodaLogo } from './KlodaPrimitives';
 
 interface WorkflowAndTrustSectionsProps {
   lang: Lang;
   setLang: (lang: Lang) => void;
   t: TranslationDict;
+  onOpenLegal: (doc: LegalDocType) => void;
 }
 
-type InfoDocKey = 'docs' | 'privacy' | 'terms' | 'support' | null;
+type InfoDocKey = 'docs' | 'support' | null;
 
-export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> = ({ lang, setLang, t }) => {
+const GooglePlayIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4 shrink-0' }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.61-1.2V3.014c0-.492.24-.926.61-1.2zm11.24 11.242l2.685 2.684-11.24 6.453 8.555-9.137zm3.673-2.108l2.248 1.29a1.46 1.46 0 0 1 0 2.524l-2.248 1.29-2.852-2.552 2.852-2.552zM6.295 1.807l11.24 6.453-2.685 2.684-8.555-9.137z" />
+  </svg>
+);
+
+const AppStoreIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4 shrink-0' }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z" />
+  </svg>
+);
+
+export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> = ({
+  lang,
+  setLang,
+  t,
+  onOpenLegal,
+}) => {
   const [selectedRelease, setSelectedRelease] = useState<ReleaseArtifact | null>(null);
   const [copiedHash, setCopiedHash] = useState(false);
   const [downloadStarted, setDownloadStarted] = useState(false);
-  const [iosNoticeOpen, setIosNoticeOpen] = useState(false);
   const [infoModal, setInfoModal] = useState<InfoDocKey>(null);
 
   const openRelease = (id: ReleaseArtifact['id']) => {
@@ -35,6 +53,12 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
   };
 
   const handleTriggerDownload = () => {
+    if (selectedRelease?.downloadUrl) {
+      const a = document.createElement('a');
+      a.href = selectedRelease.downloadUrl;
+      a.download = selectedRelease.filename;
+      a.click();
+    }
     setDownloadStarted(true);
   };
 
@@ -46,20 +70,10 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
             title: 'Kloda Dokümantasyon',
             body: 'Kloda Masaüstü uygulamasını bilgisayarınıza kurduktan sonra "Telefon eşleştir" sekmesinden QR kodu tarayarak yerel Wi-Fi köprüsünü başlatabilirsiniz. SMB, WebDAV, SFTP veya Nextcloud hedefleri için Hedefler menüsünden bağlantı bilgilerinizi girmeniz yeterlidir.',
           };
-        case 'privacy':
-          return {
-            title: 'Gizlilik Politikası',
-            body: 'Kloda yerel öncelikli bir yazılımdır. Fotoğraflarınız, videolarınız ve belgeleriniz hiçbir zaman Kloda geliştiricilerine ait merkezi sunuculara gönderilmez. Uygulama içi telemetri veya zorunlu hesap sistemi bulunmaz.',
-          };
-        case 'terms':
-          return {
-            title: 'Kullanım Koşulları',
-            body: 'Kloda açık kaynaklı (Apache-2.0 / MIT lisanslı) bir yazılımdır. Kendi cihazlarınız ve seçtiğiniz depolama hedefleri üzerindeki verilerin yönetimi tamamen sizin kontrolünüzdedir.',
-          };
         case 'support':
           return {
             title: 'Topluluk ve Destek',
-            body: 'Hata bildirimleri, özellik önerileri ve kendi sunucunuza kurulum rehberleri için GitHub deposundaki Tartışmalar (Discussions) ve Sorunlar (Issues) sayfalarını kullanabilirsiniz.',
+            body: 'Hata bildirimleri, özellik önerileri ve kendi sunucunuza kurulum rehberleri için GitHub deposundaki (github.com/ayhanblt/kloda) Tartışmalar ve Sorunlar sayfalarını kullanabilirsiniz.',
           };
       }
     }
@@ -69,20 +83,10 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
           title: 'Kloda Documentation',
           body: 'After installing Kloda Desktop on your computer, scan the QR code from the Pair Phone tab to establish your encrypted local Wi-Fi bridge. For SMB, WebDAV, SFTP, or Nextcloud targets, enter your endpoint credentials directly inside Kloda Mobile or Desktop.',
         };
-      case 'privacy':
-        return {
-          title: 'Privacy Policy',
-          body: 'Kloda is local-first software. Your photos, videos, and documents are never uploaded to centralized servers operated by Kloda. There is no analytics telemetry and no mandatory user account.',
-        };
-      case 'terms':
-        return {
-          title: 'Terms of Use',
-          body: 'Kloda is open-source software. You retain complete ownership and responsibility over your devices, backup rules, and chosen storage destinations.',
-        };
       case 'support':
         return {
           title: 'Community & Support',
-          body: 'For bug reports, feature requests, and self-hosting guides, visit the Discussions and Issues tabs on the official Kloda GitHub repository.',
+          body: 'For bug reports, feature requests, and self-hosting guides, visit the Discussions and Issues tabs on the official Kloda GitHub repository (github.com/ayhanblt/kloda).',
         };
     }
   };
@@ -231,7 +235,7 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md shrink-0">
               <a
-                href="https://github.com/kloda-app"
+                href={GITHUB_REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-dark-surface text-dark-on-surface border border-dark-border-strong font-label text-label-lg transition-colors duration-state-change hover:bg-dark-surface-secondary whitespace-nowrap"
@@ -258,7 +262,7 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
 
           {/* Platform Download Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg max-w-4xl mx-auto">
-            {/* Desktop Downloads (Confirmed) */}
+            {/* Desktop Downloads (macOS & Windows) */}
             <article className="rounded-lg bg-dark-surface border border-dark-border p-6 flex flex-col justify-between gap-gutter-lg">
               <div className="flex flex-col gap-gutter-sm">
                 <div className="flex items-center justify-between">
@@ -287,50 +291,50 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
                 >
                   Windows
                 </button>
-                <button
-                  type="button"
-                  onClick={() => openRelease('linux')}
-                  className="px-4 py-2 rounded bg-dark-background text-dark-on-surface border border-dark-border-strong font-label text-label-lg hover:bg-dark-surface-secondary transition-colors duration-state-change whitespace-nowrap"
-                >
-                  Linux
-                </button>
               </div>
             </article>
 
-            {/* Mobile Downloads (Distinguishing available vs upcoming) */}
+            {/* Mobile Downloads (Google Play & App Store — Both Ready) */}
             <article className="rounded-lg bg-dark-surface border border-dark-border p-6 flex flex-col justify-between gap-gutter-lg">
               <div className="flex flex-col gap-gutter-sm">
                 <div className="flex items-center justify-between">
                   <span className="material-symbols-outlined text-headline-md text-dark-primary" aria-hidden="true">
                     smartphone
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-dark-on-surface-secondary">
+                  <span className="px-2.5 py-0.5 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-synced">
                     {t.dl_mobile_status}
                   </span>
                 </div>
                 <h3 className="font-headline text-headline-md text-dark-on-surface">{t.dl_mobile_title}</h3>
                 <p className="font-body text-body-md text-dark-on-surface-secondary">{t.dl_mobile_desc}</p>
               </div>
-              <div className="flex flex-col gap-gutter-sm">
-                <div className="flex flex-wrap items-center gap-gutter-sm">
-                  <button
-                    type="button"
-                    onClick={() => openRelease('android')}
-                    className="px-4 py-2 rounded bg-dark-background text-dark-on-surface border border-dark-border-strong font-label text-label-lg hover:bg-dark-surface-secondary transition-colors duration-state-change whitespace-nowrap"
-                  >
-                    Android (APK)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setIosNoticeOpen((prev) => !prev)}
-                    className="px-4 py-2 rounded bg-dark-background/60 text-dark-muted hover:text-dark-on-surface border border-dark-border font-label text-label-lg transition-colors whitespace-nowrap"
-                  >
-                    {t.dl_ios_soon}
-                  </button>
-                </div>
-                {iosNoticeOpen && (
-                  <p className="font-body text-body-sm text-dark-on-surface-secondary">{t.dl_modal_ios_note}</p>
-                )}
+              <div className="flex flex-wrap items-center gap-gutter-sm">
+                <a
+                  href={STORE_LINKS.googlePlay || '#download'}
+                  target={STORE_LINKS.googlePlay ? '_blank' : undefined}
+                  rel={STORE_LINKS.googlePlay ? 'noopener noreferrer' : undefined}
+                  onClick={(e) => {
+                    if (!STORE_LINKS.googlePlay) e.preventDefault();
+                  }}
+                  aria-label={t.dl_google_play}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded bg-dark-background text-dark-on-surface border border-dark-border-strong font-label text-label-lg hover:bg-dark-surface-secondary transition-colors duration-state-change whitespace-nowrap"
+                >
+                  <GooglePlayIcon className="w-4 h-4 text-dark-primary shrink-0" />
+                  <span>{t.dl_google_play}</span>
+                </a>
+                <a
+                  href={STORE_LINKS.appStore || '#download'}
+                  target={STORE_LINKS.appStore ? '_blank' : undefined}
+                  rel={STORE_LINKS.appStore ? 'noopener noreferrer' : undefined}
+                  onClick={(e) => {
+                    if (!STORE_LINKS.appStore) e.preventDefault();
+                  }}
+                  aria-label={t.dl_app_store}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded bg-dark-background text-dark-on-surface border border-dark-border-strong font-label text-label-lg hover:bg-dark-surface-secondary transition-colors duration-state-change whitespace-nowrap"
+                >
+                  <AppStoreIcon className="w-4 h-4 text-dark-primary shrink-0" />
+                  <span>{t.dl_app_store}</span>
+                </a>
               </div>
             </article>
           </div>
@@ -354,7 +358,9 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
               aria-label={lang === 'tr' ? 'Alt gezinme' : 'Footer navigation'}
             >
               <a
-                href="#open-source"
+                href={GITHUB_REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-body text-body-sm text-dark-on-surface-secondary hover:text-dark-on-background"
               >
                 GitHub
@@ -372,20 +378,26 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
               >
                 {t.footer_downloads}
               </a>
-              <button
-                type="button"
-                onClick={() => setInfoModal('privacy')}
+              <a
+                href="/gizlilik-politikasi"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenLegal('privacy');
+                }}
                 className="font-body text-body-sm text-dark-on-surface-secondary hover:text-dark-on-background"
               >
                 {t.footer_privacy}
-              </button>
-              <button
-                type="button"
-                onClick={() => setInfoModal('terms')}
+              </a>
+              <a
+                href="/kullanim-kosullari"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenLegal('terms');
+                }}
                 className="font-body text-body-sm text-dark-on-surface-secondary hover:text-dark-on-background"
               >
                 {t.footer_terms}
-              </button>
+              </a>
               <button
                 type="button"
                 onClick={() => setInfoModal('support')}
@@ -511,7 +523,7 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
         </div>
       )}
 
-      {/* Footer Info Modal */}
+      {/* Footer Info Modal (Docs & Support) */}
       {infoModal && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
@@ -541,7 +553,15 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
             <p className="font-body text-body-md text-dark-on-surface-secondary leading-relaxed">
               {getInfoContent(infoModal).body}
             </p>
-            <div className="flex justify-end pt-1">
+            <div className="flex justify-end gap-gutter-sm pt-1">
+              <a
+                href={GITHUB_REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded bg-dark-background border border-dark-border text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-secondary"
+              >
+                GitHub
+              </a>
               <button
                 type="button"
                 onClick={() => setInfoModal(null)}

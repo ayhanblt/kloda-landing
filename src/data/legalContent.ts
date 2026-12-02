@@ -1,0 +1,260 @@
+import { Lang } from './i18n';
+
+export type LegalDocType = 'privacy' | 'terms';
+
+export interface LegalSection {
+  id: string;
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+export interface LegalDocument {
+  title: string;
+  subtitle: string;
+  seoTitle: string;
+  seoDescription: string;
+  updatedDate: string;
+  sections: LegalSection[];
+}
+
+export const LEGAL_DOCUMENTS: Record<LegalDocType, Record<Lang, LegalDocument>> = {
+  privacy: {
+    tr: {
+      title: 'Gizlilik Politikası',
+      subtitle:
+        'Kloda yerel öncelikli bir yedekleme yazılımıdır. Bu sayfa, uygulamayı ve web sitemizi kullanırken verilerinizin nasıl korunduğuna ilişkin çerçeve metni içerir.',
+      seoTitle: 'Gizlilik Politikası — Kloda',
+      seoDescription:
+        'Kloda açık kaynaklı, yerel öncelikli yedekleme uygulamasının gizlilik ilkeleri, veri işleme yaklaşımı ve kullanıcı hakları.',
+      updatedDate: '2 Aralık 2026',
+      sections: [
+        {
+          id: 'genel-bakis',
+          heading: '1. Genel Bakış ve Yerel Öncelikli Yaklaşım',
+          paragraphs: [
+            'Kloda, kullanıcıların kişisel fotoğraflarını, videolarını ve belgelerini üçüncü taraf merkezi sunuculara bağımlı kalmadan kendi kontrol ettikleri cihazlara ve depolama alanlarına yedekleyebilmesi amacıyla tasarlanmıştır.',
+            'Kloda geliştiricileri olarak dosya içeriklerinize, klasör yapılarınıza, cihaz içi fotoğraf arşivinize veya yedeklediğiniz belgelere erişimimiz bulunmamaktadır. Yazılım yalnızca sizin cihazlarınız ile sizin yapılandırdığınız depolama hedefleri arasında doğrudan aktarım gerçekleştirir.',
+          ],
+        },
+        {
+          id: 'toplanmayan-veriler',
+          heading: '2. Toplamadığımız Veriler',
+          paragraphs: [
+            'Gizlilik tasarımın temel bir parçasıdır. Kloda uygulamasını kullanmak için merkezi bir kullanıcı hesabı oluşturmanız gerekmez ve aşağıdaki veriler hiçbir koşulda Kloda sunucularına aktarılmaz:',
+          ],
+          bullets: [
+            'Yedeklediğiniz fotoğraf, video, ses ve belge dosyalarının içerikleri veya üst verileri (EXIF, konum, tarih).',
+            'Yerel ağınızdaki bilgisayar, NAS veya harici disklerin kimlik bilgileri ve parola özetleri.',
+            'Bağladığınız Nextcloud, WebDAV, S3 veya diğer üçüncü taraf bulut hizmetlerinin erişim anahtarları.',
+            'Reklam kimlikleri, davranışsal takip çerezleri veya üçüncü taraf analitik profilleri.',
+          ],
+        },
+        {
+          id: 'cihaz-ici-saklama',
+          heading: '3. Cihaz İçi Yapılandırma ve Güvenlik',
+          paragraphs: [
+            'Eşleştirme anahtarları, seçtiğiniz klasör yolları, zamanlama kuralları ve uzak depolama bağlantı bilgileri yalnızca kendi cihazınızın güvenli yerel depolama alanında (işletim sistemi anahtar zinciri / keystore) saklanır.',
+            'Yerel Wi-Fi ağı üzerinden telefonunuz ve masaüstü alıcınız arasında kurulan bağlantılar, QR kod eşleştirmesi sırasında oluşturulan benzersiz oturum anahtarlarıyla korunur. Uygulamayı cihazınızdan kaldırdığınızda yerel yapılandırma verileri de cihazınızdan silinir.',
+          ],
+        },
+        {
+          id: 'ucuncu-taraf-hedefler',
+          heading: '4. Seçtiğiniz Üçüncü Taraf Depolama Sağlayıcıları',
+          paragraphs: [
+            'Kloda üzerinden isteğe bağlı olarak kendi sunucunuz (Nextcloud, S3 uyumlu depolama, SFTP/WebDAV) veya mevcut bulut hesaplarınız (Google Drive, Dropbox, OneDrive vb.) ile bağlantı kurabilirsiniz.',
+            'Bu tür bir hedef seçtiğinizde verileriniz cihazınızdan doğrudan ilgili sağlayıcıya aktarılır. Bu aktarımlar ve depolama koşulları, doğrudan söz konusu sağlayıcının kendi gizlilik politikasına ve hizmet şartlarına tabidir.',
+          ],
+        },
+        {
+          id: 'acik-kaynak-seffaflik',
+          heading: '5. Açık Kaynak Şeffaflığı ve Denetlenebilirlik',
+          paragraphs: [
+            'Kloda açık kaynaklı bir projedir. Uygulamanın ağ trafiğini, depolama adaptörlerini ve cihaz içi izin kullanımını doğrudan GitHub deposu (github.com/ayhanblt/kloda) üzerinden inceleyebilir, kendi ortamınızda derleyebilir veya güvenlik bildiriminde bulunabilirsiniz.',
+          ],
+        },
+        {
+          id: 'degisiklikler-iletisim',
+          heading: '6. Politika Güncellemeleri ve İletişim',
+          paragraphs: [
+            'Bu gizlilik politikası, yazılımın yeni özelliklerine veya yasal gereksinimlere bağlı olarak güncellenebilir. Önemli değişiklikler bu sayfada yeni güncelleme tarihiyle birlikte yayımlanır.',
+            'Gizlilik uygulamalarımız hakkında sorularınız veya geri bildirimleriniz için GitHub depomuz üzerinden bizimle iletişime geçebilirsiniz.',
+          ],
+        },
+      ],
+    },
+    en: {
+      title: 'Privacy Policy',
+      subtitle:
+        'Kloda is local-first backup software. This page outlines how your privacy and personal files are protected when using the Kloda apps and website.',
+      seoTitle: 'Privacy Policy — Kloda',
+      seoDescription:
+        'Privacy principles, local-first data handling, and transparency practices for the open-source Kloda backup application.',
+      updatedDate: 'December 2, 2026',
+      sections: [
+        {
+          id: 'overview',
+          heading: '1. Overview and Local-First Architecture',
+          paragraphs: [
+            'Kloda is built so you can back up your personal photos, videos, and documents to devices and storage destinations under your direct control without relying on centralized intermediary servers.',
+            'As the developers of Kloda, we do not have access to your file contents, folder structures, photo libraries, or archived documents. The software acts purely as a direct bridge between your devices and the destinations you configure.',
+          ],
+        },
+        {
+          id: 'data-not-collected',
+          heading: '2. Data We Do Not Collect',
+          paragraphs: [
+            'Privacy is foundational to Kloda. You do not need to create a mandatory central account to use Kloda, and we never collect or transmit the following data to Kloda-operated servers:',
+          ],
+          bullets: [
+            'Contents or metadata (EXIF, location, timestamps) of your backed-up photos, videos, or documents.',
+            'Credentials or access tokens for your computer, NAS device, or external storage.',
+            'Authentication keys for self-hosted Nextcloud, WebDAV, S3, or third-party cloud providers.',
+            'Advertising identifiers, behavioral tracking cookies, or third-party analytics profiles.',
+          ],
+        },
+        {
+          id: 'local-storage',
+          heading: '3. On-Device Configuration and Security',
+          paragraphs: [
+            'Pairing keys, selected folder paths, backup schedules, and destination configurations are stored strictly inside your device’s secure local storage (OS keychain / keystore).',
+            'Direct local Wi-Fi connections between Kloda Mobile and Kloda Desktop are protected with unique pairing keys established when scanning the QR code. Uninstalling the app removes local configuration data from your device.',
+          ],
+        },
+        {
+          id: 'third-party-destinations',
+          heading: '4. Third-Party Storage Providers You Choose',
+          paragraphs: [
+            'You may optionally connect Kloda to your own server (Nextcloud, S3-compatible storage, SMB, WebDAV, SFTP) or existing third-party cloud accounts.',
+            'When you configure an external provider, files transfer directly from your device to that provider. Storage and handling on those platforms are governed by the respective provider’s privacy policy and terms.',
+          ],
+        },
+        {
+          id: 'open-source',
+          heading: '5. Open-Source Transparency',
+          paragraphs: [
+            'Kloda is open source. You can inspect network behavior, storage adapters, and device permissions directly in our public GitHub repository (github.com/ayhanblt/kloda), build the app from source, or report security findings.',
+          ],
+        },
+        {
+          id: 'updates-contact',
+          heading: '6. Policy Updates and Contact',
+          paragraphs: [
+            'We may revise this privacy policy as the application evolves or as legal requirements change. Updates will always be published on this page with a revised effective date.',
+            'If you have questions regarding privacy or security, please reach out through our GitHub repository.',
+          ],
+        },
+      ],
+    },
+  },
+  terms: {
+    tr: {
+      title: 'Kullanım Koşulları',
+      subtitle:
+        'Kloda masaüstü, mobil uygulamaları ve web sitesinin kullanımına ilişkin temel şartlar ve sorumluluk çerçevesi aşağıda özetlenmiştir.',
+      seoTitle: 'Kullanım Koşulları — Kloda',
+      seoDescription:
+        'Kloda açık kaynaklı yerel yedekleme yazılımının lisans, kullanım şartları ve sorumluluk esasları.',
+      updatedDate: '2 Aralık 2026',
+      sections: [
+        {
+          id: 'kapsam-kabul',
+          heading: '1. Kapsam ve Koşulların Kabulü',
+          paragraphs: [
+            'Kloda uygulamasını indirerek, kurarak veya web sitemizi ziyaret ederek işbu Kullanım Koşulları’nı kabul etmiş sayılırsınız. Bu metin taslak niteliğindedir ve nihai hukuki metinle güncellenebilir.',
+            'Kloda, kişisel ve ticari olmayan ya da açık kaynak lisansı kapsamında izin verilen her türlü yerel ve bulut yedekleme senaryosu için sunulan bir yazılımdır.',
+          ],
+        },
+        {
+          id: 'acik-kaynak-lisans',
+          heading: '2. Açık Kaynak Lisansı ve Fikri Mülkiyet',
+          paragraphs: [
+            'Kloda’nın kaynak kodu GitHub (github.com/ayhanblt/kloda) üzerinde açık kaynak lisansı altında paylaşılmaktadır. Yazılımı kopyalama, değiştirme ve dağıtma haklarınız ilgili depoda belirtilen lisans hükümlerine tabidir.',
+            'Kloda markası, logosu ve görsel kimlik unsurları proje sahiplerine aittir; açık kaynak lisansı marka adının izinsiz ticari kullanımı hakkını doğurmaz.',
+          ],
+        },
+        {
+          id: 'kullanici-sorumluluklari',
+          heading: '3. Kullanıcının Veri ve Yedekleme Sorumluluğu',
+          paragraphs: [
+            'Kloda yerel öncelikli bir araç olduğu için dosyalarınızın depolanması, yedekleme hedeflerinin erişilebilirliği ve ağ güvenliği doğrudan kullanıcının kontrolündedir:',
+          ],
+          bullets: [
+            'Hedef bilgisayar, NAS cihazı, harici disk veya bulut hesabınızda yeterli depolama alanı ve erişim izni bulundurmak.',
+            'Kritik ve telafisi zor veriler için yedeklerin düzenli olarak doğrulandığından emin olmak.',
+            'Bağladığınız üçüncü taraf bulut hizmetlerinin kullanım sınırlarına ve kurallarına uymak.',
+          ],
+        },
+        {
+          id: 'garanti-reddi',
+          heading: '4. "Olduğu Gibi" Sunum ve Sorumluluğun Sınırlandırılması',
+          paragraphs: [
+            'Kloda, yürürlükteki kanunların izin verdiği azami ölçüde "olduğu gibi" (as-is) ve açık ya da zımni herhangi bir garanti verilmeksizin sunulmaktadır.',
+            'Donanım arızaları, ağ kesintileri, üçüncü taraf bulut hizmetlerinden kaynaklanan aksaklıklar veya yanlış klasör yapılandırmalarından doğabilecek veri kayıplarından Kloda geliştiricileri sorumlu tutulamaz.',
+          ],
+        },
+        {
+          id: 'guncellemeler',
+          heading: '5. Yazılım ve Koşul Güncellemeleri',
+          paragraphs: [
+            'Kloda zaman içinde yeni özellikler, güvenlik iyileştirmeleri veya platform güncellemeleri alabilir. Bu koşullarda yapılan değişiklikler bu sayfada yayımlandığı tarihten itibaren geçerli olur.',
+          ],
+        },
+      ],
+    },
+    en: {
+      title: 'Terms of Use',
+      subtitle:
+        'Below is the framework of terms, licensing, and responsibilities governing the use of Kloda desktop apps, mobile apps, and website.',
+      seoTitle: 'Terms of Use — Kloda',
+      seoDescription:
+        'Licensing, usage terms, and user responsibilities for the open-source Kloda local-first backup software.',
+      updatedDate: 'December 2, 2026',
+      sections: [
+        {
+          id: 'scope-acceptance',
+          heading: '1. Scope and Acceptance of Terms',
+          paragraphs: [
+            'By downloading, installing, or using Kloda or visiting our website, you agree to these Terms of Use. This text serves as a structured placeholder draft until finalized.',
+            'Kloda is distributed as local-first backup software for personal and permitted open-source use cases across your devices and storage destinations.',
+          ],
+        },
+        {
+          id: 'open-source-license',
+          heading: '2. Open-Source License and Intellectual Property',
+          paragraphs: [
+            'Kloda’s source code is published publicly on GitHub (github.com/ayhanblt/kloda) under its open-source license. Your rights to copy, modify, and redistribute the software are governed by the license file in the repository.',
+            'The Kloda name, logo, and visual brand marks remain the property of the project maintainers and may not be used to misrepresent unofficial builds.',
+          ],
+        },
+        {
+          id: 'user-responsibilities',
+          heading: '3. User Data and Backup Responsibilities',
+          paragraphs: [
+            'Because Kloda operates directly on your devices and storage without centralized Kloda hosting, you remain responsible for:',
+          ],
+          bullets: [
+            'Maintaining adequate storage space and permissions on your computer, NAS, external drive, or cloud account.',
+            'Periodically verifying critical archives to ensure backups meet your personal retention needs.',
+            'Complying with the terms and quotas of any third-party cloud providers you choose to connect.',
+          ],
+        },
+        {
+          id: 'disclaimer',
+          heading: '4. "As-Is" Provision and Limitation of Liability',
+          paragraphs: [
+            'To the maximum extent permitted by applicable law, Kloda is provided "as is" without warranties of any kind, whether express or implied.',
+            'The Kloda maintainers are not liable for data loss resulting from hardware failures, network interruptions, third-party cloud outages, or misconfigured local destinations.',
+          ],
+        },
+        {
+          id: 'changes',
+          heading: '5. Software and Terms Updates',
+          paragraphs: [
+            'Kloda may release periodic software updates, bug fixes, and feature enhancements. Revisions to these terms take effect upon publication on this page.',
+          ],
+        },
+      ],
+    },
+  },
+};

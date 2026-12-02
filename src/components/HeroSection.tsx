@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Lang, TranslationDict } from '../data/i18n';
-import { DestinationKey, IMAGES } from '../data/klodaData';
+import { DestinationKey, GITHUB_REPO_URL, IMAGES } from '../data/klodaData';
 import { KlodaLogo, SafeImage } from './KlodaPrimitives';
 
 type DesktopTab = 'home' | 'pair' | 'incoming' | 'backups';
@@ -58,7 +58,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, t, onSelectDesti
             </a>
 
             <a
-              href="#open-source"
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-dark-surface text-dark-on-surface border border-dark-border-strong font-label text-label-lg transition-colors duration-state-change hover:bg-dark-surface-secondary whitespace-nowrap"
             >
               <span className="material-symbols-outlined text-headline-sm" aria-hidden="true">

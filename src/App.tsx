@@ -1,23 +1,137 @@
 import { useEffect, useState } from 'react';
 import { i18n, Lang } from './data/i18n';
 import { DestinationKey } from './data/klodaData';
+import { LEGAL_DOCUMENTS, LegalDocType } from './data/legalContent';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { StorageSection } from './components/StorageSection';
 import { FeaturesSection } from './components/FeaturesSection';
 import { WorkflowAndTrustSections } from './components/WorkflowAndTrustSections';
+import { LegalPage } from './components/LegalPage';
+
+type AppRoute = 'home' | LegalDocType;
+
+function parseRouteFromLocation(): AppRoute {
+  const path = window.location.pathname.toLowerCase();
+  const hash = window.location.hash.toLowerCase();
+
+  if (
+    path.includes('/gizlilik-politikasi') ||
+    path.includes('/privacy-policy') ||
+    hash.includes('gizlilik-politikasi') ||
+    hash.includes('privacy-policy')
+  ) {
+    return 'privacy';
+  }
+  if (
+    path.includes('/kullanim-kosullari') ||
+    path.includes('/terms-of-use') ||
+    hash.includes('kullanim-kosullari') ||
+    hash.includes('terms-of-use')
+  ) {
+    return 'terms';
+  }
+  return 'home';
+}
+
+function getRoutePath(route: AppRoute): string {
+  if (route === 'privacy') return '/gizlilik-politikasi';
+  if (route === 'terms') return '/kullanim-kosullari';
+  return '/';
+}
+
+function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
+  let el = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+function upsertCanonical(url: string) {
+  let el = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', 'canonical');
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', url);
+}
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('tr');
   const [selectedDest, setSelectedDest] = useState<DestinationKey>('pc');
+  const [route, setRoute] = useState<AppRoute>(() => parseRouteFromLocation());
 
   useEffect(() => {
+    const handlePopState = () => {
+      setRoute(parseRouteFromLocation());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Synchronize complete SEO metadata (title, description, OpenGraph, Twitter, canonical)
+  useEffect(() => {
     document.documentElement.lang = lang;
-    document.title =
-      lang === 'tr'
-        ? 'Kloda — Anıların ve dosyaların güvende, kontrol sende.'
-        : 'Kloda — Your memories and files, safe and in your control.';
-  }, [lang]);
+
+    let title: string;
+    let description: string;
+
+    if (route === 'home') {
+      title =
+        lang === 'tr'
+          ? 'Kloda — Açık Kaynaklı, Yerel Öncelikli Yedekleme'
+          : 'Kloda — Open-Source, Local-First Backup';
+      description =
+        lang === 'tr'
+          ? 'Fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına veya seçtiğin buluta doğrudan yedekle. Açık kaynaklı ve yerel öncelikli Kloda ile kontrol sende.'
+          : 'Back up your photos and files directly to your computer, NAS device, or chosen cloud. Open-source, local-first backup where you keep full control.';
+    } else {
+      const legalDoc = LEGAL_DOCUMENTS[route][lang];
+      title = legalDoc.seoTitle;
+      description = legalDoc.seoDescription;
+    }
+
+    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+
+    document.title = title;
+    upsertMeta('name', 'description', description);
+    upsertMeta('property', 'og:title', title);
+    upsertMeta('property', 'og:description', description);
+    upsertMeta('property', 'og:url', canonicalUrl);
+    upsertMeta('property', 'og:locale', lang === 'tr' ? 'tr_TR' : 'en_US');
+    upsertMeta('name', 'twitter:title', title);
+    upsertMeta('name', 'twitter:description', description);
+    upsertCanonical(canonicalUrl);
+  }, [lang, route]);
+
+  const navigateToLegal = (doc: LegalDocType) => {
+    const nextPath = getRoutePath(doc);
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({ route: doc }, '', nextPath);
+    }
+    setRoute(doc);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  const navigateHome = (sectionId?: string) => {
+    const targetUrl = sectionId ? `/#${sectionId}` : '/';
+    if (window.location.pathname !== '/' || window.location.hash !== (sectionId ? `#${sectionId}` : '')) {
+      window.history.pushState({ route: 'home' }, '', targetUrl);
+    }
+    setRoute('home');
+    if (sectionId) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(sectionId);
+        el?.scrollIntoView({ behavior: 'smooth' });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   const t = i18n[lang];
 
@@ -51,14 +165,25 @@ export default function App() {
       </div>
 
       {/* Navigation */}
-      <Navbar lang={lang} setLang={setLang} t={t} />
+      <Navbar lang={lang} setLang={setLang} t={t} isHome={route === 'home'} onNavigateHome={navigateHome} />
 
-      <main id="top" className="relative z-10">
-        <HeroSection lang={lang} t={t} onSelectDestination={setSelectedDest} />
-        <StorageSection lang={lang} t={t} selectedDest={selectedDest} onSelectDest={setSelectedDest} />
-        <FeaturesSection lang={lang} t={t} />
-        <WorkflowAndTrustSections lang={lang} setLang={setLang} t={t} />
-      </main>
+      {route === 'home' ? (
+        <main id="top" className="relative z-10">
+          <HeroSection lang={lang} t={t} onSelectDestination={setSelectedDest} />
+          <StorageSection lang={lang} t={t} selectedDest={selectedDest} onSelectDest={setSelectedDest} />
+          <FeaturesSection lang={lang} t={t} />
+          <WorkflowAndTrustSections lang={lang} setLang={setLang} t={t} onOpenLegal={navigateToLegal} />
+        </main>
+      ) : (
+        <LegalPage
+          docType={route}
+          lang={lang}
+          setLang={setLang}
+          t={t}
+          onNavigateHome={navigateHome}
+          onSelectDoc={navigateToLegal}
+        />
+      )}
     </div>
   );
 }
