@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
 import { Lang, TranslationDict } from '../data/i18n';
 import { GITHUB_REPO_URL, RELEASE_ARTIFACTS, ReleaseArtifact, STORE_LINKS } from '../data/klodaData';
-import { LegalDocType } from '../data/legalContent';
+import { SubPageRoute } from '../data/legalContent';
 import { KlodaLogo } from './KlodaPrimitives';
 
 interface WorkflowAndTrustSectionsProps {
   lang: Lang;
   setLang: (lang: Lang) => void;
   t: TranslationDict;
-  onOpenLegal: (doc: LegalDocType) => void;
+  onOpenPage: (page: SubPageRoute) => void;
 }
-
-type InfoDocKey = 'docs' | 'support' | null;
 
 const GooglePlayIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4 shrink-0' }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -29,12 +27,11 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
   lang,
   setLang,
   t,
-  onOpenLegal,
+  onOpenPage,
 }) => {
   const [selectedRelease, setSelectedRelease] = useState<ReleaseArtifact | null>(null);
   const [copiedHash, setCopiedHash] = useState(false);
   const [downloadStarted, setDownloadStarted] = useState(false);
-  const [infoModal, setInfoModal] = useState<InfoDocKey>(null);
 
   const openRelease = (id: ReleaseArtifact['id']) => {
     setSelectedRelease(RELEASE_ARTIFACTS[id]);
@@ -60,35 +57,6 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
       a.click();
     }
     setDownloadStarted(true);
-  };
-
-  const getInfoContent = (key: Exclude<InfoDocKey, null>) => {
-    if (lang === 'tr') {
-      switch (key) {
-        case 'docs':
-          return {
-            title: 'Kloda Dokümantasyon',
-            body: 'Kloda Masaüstü uygulamasını bilgisayarınıza kurduktan sonra "Telefon eşleştir" sekmesinden QR kodu tarayarak yerel Wi-Fi köprüsünü başlatabilirsiniz. SMB, WebDAV, SFTP veya Nextcloud hedefleri için Hedefler menüsünden bağlantı bilgilerinizi girmeniz yeterlidir.',
-          };
-        case 'support':
-          return {
-            title: 'Topluluk ve Destek',
-            body: 'Hata bildirimleri, özellik önerileri ve kendi sunucunuza kurulum rehberleri için GitHub deposundaki (github.com/ayhanblt/kloda) Tartışmalar ve Sorunlar sayfalarını kullanabilirsiniz.',
-          };
-      }
-    }
-    switch (key) {
-      case 'docs':
-        return {
-          title: 'Kloda Documentation',
-          body: 'After installing Kloda Desktop on your computer, scan the QR code from the Pair Phone tab to establish your encrypted local Wi-Fi bridge. For SMB, WebDAV, SFTP, or Nextcloud targets, enter your endpoint credentials directly inside Kloda Mobile or Desktop.',
-        };
-      case 'support':
-        return {
-          title: 'Community & Support',
-          body: 'For bug reports, feature requests, and self-hosting guides, visit the Discussions and Issues tabs on the official Kloda GitHub repository (github.com/ayhanblt/kloda).',
-        };
-    }
   };
 
   return (
@@ -156,7 +124,7 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
       </section>
 
       {/* 5. Privacy Section (Architectural Illustration) */}
-      <section id="privacy" className="py-20 md:py-28 border-b border-dark-border">
+      <section className="py-20 md:py-28 border-b border-dark-border">
         <div className="max-w-[1200px] mx-auto px-5 md:px-gutter-lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
             <div className="lg:col-span-5 flex flex-col gap-gutter-md">
@@ -365,13 +333,16 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
               >
                 GitHub
               </a>
-              <button
-                type="button"
-                onClick={() => setInfoModal('docs')}
+              <a
+                href="/docs"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenPage('docs');
+                }}
                 className="font-body text-body-sm text-dark-on-surface-secondary hover:text-dark-on-background"
               >
                 {t.footer_docs}
-              </button>
+              </a>
               <a
                 href="#download"
                 className="font-body text-body-sm text-dark-on-surface-secondary hover:text-dark-on-background"
@@ -379,32 +350,35 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
                 {t.footer_downloads}
               </a>
               <a
-                href="/gizlilik-politikasi"
+                href="/privacy"
                 onClick={(e) => {
                   e.preventDefault();
-                  onOpenLegal('privacy');
+                  onOpenPage('privacy');
                 }}
                 className="font-body text-body-sm text-dark-on-surface-secondary hover:text-dark-on-background"
               >
                 {t.footer_privacy}
               </a>
               <a
-                href="/kullanim-kosullari"
+                href="/terms"
                 onClick={(e) => {
                   e.preventDefault();
-                  onOpenLegal('terms');
+                  onOpenPage('terms');
                 }}
                 className="font-body text-body-sm text-dark-on-surface-secondary hover:text-dark-on-background"
               >
                 {t.footer_terms}
               </a>
-              <button
-                type="button"
-                onClick={() => setInfoModal('support')}
+              <a
+                href="/support"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenPage('support');
+                }}
                 className="font-body text-body-sm text-dark-on-surface-secondary hover:text-dark-on-background"
               >
                 {t.footer_support}
-              </button>
+              </a>
             </nav>
           </div>
 
@@ -517,57 +491,6 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
                   download
                 </span>
                 <span>{t.dl_modal_start}</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Footer Info Modal (Docs & Support) */}
-      {infoModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setInfoModal(null)}
-        >
-          <div
-            className="w-full max-w-md rounded-xl bg-dark-surface border border-dark-border-strong p-6 flex flex-col gap-gutter-md"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between gap-4">
-              <h3 className="font-headline text-headline-sm text-dark-on-surface">
-                {getInfoContent(infoModal).title}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setInfoModal(null)}
-                aria-label={t.dl_modal_close}
-                className="w-8 h-8 rounded bg-dark-background border border-dark-border flex items-center justify-center text-dark-on-surface-secondary hover:text-dark-on-surface"
-              >
-                <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
-                  close
-                </span>
-              </button>
-            </div>
-            <p className="font-body text-body-md text-dark-on-surface-secondary leading-relaxed">
-              {getInfoContent(infoModal).body}
-            </p>
-            <div className="flex justify-end gap-gutter-sm pt-1">
-              <a
-                href={GITHUB_REPO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 rounded bg-dark-background border border-dark-border text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-secondary"
-              >
-                GitHub
-              </a>
-              <button
-                type="button"
-                onClick={() => setInfoModal(null)}
-                className="px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90"
-              >
-                {t.dl_modal_close}
               </button>
             </div>
           </div>

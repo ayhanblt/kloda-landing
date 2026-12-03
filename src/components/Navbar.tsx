@@ -59,13 +59,6 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, t, isHome, onNavi
             {t.nav_how}
           </a>
           <a
-            href="/#privacy"
-            onClick={(e) => handleSectionClick(e, 'privacy')}
-            className="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-on-background dark:hover:text-dark-on-background transition-colors duration-state-change whitespace-nowrap shrink-0"
-          >
-            {t.nav_privacy}
-          </a>
-          <a
             href={GITHUB_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -150,13 +143,6 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, t, isHome, onNavi
               className="font-label text-label-lg text-dark-on-surface"
             >
               {t.nav_how}
-            </a>
-            <a
-              href="/#privacy"
-              onClick={(e) => handleSectionClick(e, 'privacy')}
-              className="font-label text-label-lg text-dark-on-surface"
-            >
-              {t.nav_privacy}
             </a>
             <a
               href={GITHUB_REPO_URL}

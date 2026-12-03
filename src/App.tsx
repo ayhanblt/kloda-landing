@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { i18n, Lang } from './data/i18n';
 import { DestinationKey } from './data/klodaData';
-import { LEGAL_DOCUMENTS, LegalDocType } from './data/legalContent';
+import { SUBPAGE_DOCUMENTS, SubPageRoute } from './data/legalContent';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { StorageSection } from './components/StorageSection';
@@ -9,35 +9,46 @@ import { FeaturesSection } from './components/FeaturesSection';
 import { WorkflowAndTrustSections } from './components/WorkflowAndTrustSections';
 import { LegalPage } from './components/LegalPage';
 
-type AppRoute = 'home' | LegalDocType;
+type AppRoute = 'home' | SubPageRoute;
 
-function parseRouteFromLocation(): AppRoute {
-  const path = window.location.pathname.toLowerCase();
-  const hash = window.location.hash.toLowerCase();
-
-  if (
-    path.includes('/gizlilik-politikasi') ||
-    path.includes('/privacy-policy') ||
-    hash.includes('gizlilik-politikasi') ||
-    hash.includes('privacy-policy')
-  ) {
-    return 'privacy';
-  }
-  if (
-    path.includes('/kullanim-kosullari') ||
-    path.includes('/terms-of-use') ||
-    hash.includes('kullanim-kosullari') ||
-    hash.includes('terms-of-use')
-  ) {
-    return 'terms';
-  }
+function normalizeRoute(rawPath: string): AppRoute {
+  const clean = rawPath.replace(/\/+$/, '').toLowerCase();
+  if (clean === '/docs' || clean === '/documentation') return 'docs';
+  if (clean === '/support' || clean === '/destek') return 'support';
+  if (clean === '/privacy' || clean === '/privacy-policy' || clean === '/gizlilik-politikasi') return 'privacy';
+  if (clean === '/terms' || clean === '/terms-of-use' || clean === '/kullanim-kosullari') return 'terms';
   return 'home';
 }
 
 function getRoutePath(route: AppRoute): string {
-  if (route === 'privacy') return '/gizlilik-politikasi';
-  if (route === 'terms') return '/kullanim-kosullari';
+  if (route === 'docs') return '/docs';
+  if (route === 'support') return '/support';
+  if (route === 'privacy') return '/privacy';
+  if (route === 'terms') return '/terms';
   return '/';
+}
+
+function parseRouteFromLocation(): AppRoute {
+  // Handle GitHub Pages 404.html SPA redirect (?p=/support)
+  const params = new URLSearchParams(window.location.search);
+  const redirectedPath = params.get('p');
+  if (redirectedPath) {
+    const resolved = normalizeRoute(redirectedPath);
+    const canonicalPath = getRoutePath(resolved);
+    window.history.replaceState({ route: resolved }, '', canonicalPath);
+    return resolved;
+  }
+
+  const fromPath = normalizeRoute(window.location.pathname);
+  if (fromPath !== 'home') {
+    const canonicalPath = getRoutePath(fromPath);
+    if (window.location.pathname !== canonicalPath) {
+      window.history.replaceState({ route: fromPath }, '', canonicalPath);
+    }
+    return fromPath;
+  }
+
+  return 'home';
 }
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -90,12 +101,12 @@ export default function App() {
           ? 'Fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına veya seçtiğin buluta doğrudan yedekle. Açık kaynaklı ve yerel öncelikli Kloda ile kontrol sende.'
           : 'Back up your photos and files directly to your computer, NAS device, or chosen cloud. Open-source, local-first backup where you keep full control.';
     } else {
-      const legalDoc = LEGAL_DOCUMENTS[route][lang];
-      title = legalDoc.seoTitle;
-      description = legalDoc.seoDescription;
+      const pageDoc = SUBPAGE_DOCUMENTS[route][lang];
+      title = pageDoc.seoTitle;
+      description = pageDoc.seoDescription;
     }
 
-    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    const canonicalUrl = `${window.location.origin}${getRoutePath(route)}`;
 
     document.title = title;
     upsertMeta('name', 'description', description);
@@ -108,12 +119,12 @@ export default function App() {
     upsertCanonical(canonicalUrl);
   }, [lang, route]);
 
-  const navigateToLegal = (doc: LegalDocType) => {
-    const nextPath = getRoutePath(doc);
+  const navigateToPage = (page: SubPageRoute) => {
+    const nextPath = getRoutePath(page);
     if (window.location.pathname !== nextPath) {
-      window.history.pushState({ route: doc }, '', nextPath);
+      window.history.pushState({ route: page }, '', nextPath);
     }
-    setRoute(doc);
+    setRoute(page);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
@@ -172,7 +183,7 @@ export default function App() {
           <HeroSection lang={lang} t={t} onSelectDestination={setSelectedDest} />
           <StorageSection lang={lang} t={t} selectedDest={selectedDest} onSelectDest={setSelectedDest} />
           <FeaturesSection lang={lang} t={t} />
-          <WorkflowAndTrustSections lang={lang} setLang={setLang} t={t} onOpenLegal={navigateToLegal} />
+          <WorkflowAndTrustSections lang={lang} setLang={setLang} t={t} onOpenPage={navigateToPage} />
         </main>
       ) : (
         <LegalPage
@@ -181,7 +192,7 @@ export default function App() {
           setLang={setLang}
           t={t}
           onNavigateHome={navigateHome}
-          onSelectDoc={navigateToLegal}
+          onSelectDoc={navigateToPage}
         />
       )}
     </div>

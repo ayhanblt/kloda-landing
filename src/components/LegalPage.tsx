@@ -1,16 +1,16 @@
 import React from 'react';
 import { Lang, TranslationDict } from '../data/i18n';
 import { GITHUB_REPO_URL } from '../data/klodaData';
-import { LEGAL_DOCUMENTS, LegalDocType } from '../data/legalContent';
+import { SUBPAGE_DOCUMENTS, SubPageRoute } from '../data/legalContent';
 import { KlodaLogo } from './KlodaPrimitives';
 
 interface LegalPageProps {
-  docType: LegalDocType;
+  docType: SubPageRoute;
   lang: Lang;
   setLang: (lang: Lang) => void;
   t: TranslationDict;
   onNavigateHome: (sectionId?: string) => void;
-  onSelectDoc: (doc: LegalDocType) => void;
+  onSelectDoc: (doc: SubPageRoute) => void;
 }
 
 export const LegalPage: React.FC<LegalPageProps> = ({
@@ -21,18 +21,25 @@ export const LegalPage: React.FC<LegalPageProps> = ({
   onNavigateHome,
   onSelectDoc,
 }) => {
-  const doc = LEGAL_DOCUMENTS[docType][lang];
+  const doc = SUBPAGE_DOCUMENTS[docType][lang];
+
+  const tabs: { id: SubPageRoute; href: string; label: string }[] = [
+    { id: 'docs', href: '/docs', label: t.footer_docs },
+    { id: 'support', href: '/support', label: t.footer_support },
+    { id: 'privacy', href: '/privacy', label: t.footer_privacy },
+    { id: 'terms', href: '/terms', label: t.footer_terms },
+  ];
 
   return (
     <div className="relative z-10 flex flex-col min-h-[calc(100vh-4rem)]">
       <main className="flex-1 py-14 md:py-20">
         <div className="max-w-[1200px] mx-auto px-5 md:px-gutter-lg">
-          {/* Top Breadcrumb & Document Switcher */}
+          {/* Top Breadcrumb & Page Switcher */}
           <div className="flex flex-wrap items-center justify-between gap-gutter-md pb-8 mb-10 border-b border-dark-border">
             <button
               type="button"
               onClick={() => onNavigateHome()}
-              className="inline-flex items-center gap-2 font-label text-label-lg text-dark-on-surface-secondary hover:text-dark-on-background transition-colors"
+              className="inline-flex items-center gap-2 font-label text-label-lg text-dark-on-surface-secondary hover:text-dark-on-background transition-colors whitespace-nowrap"
             >
               <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
                 arrow_back
@@ -40,38 +47,32 @@ export const LegalPage: React.FC<LegalPageProps> = ({
               <span>{t.legal_back_home}</span>
             </button>
 
-            <div
-              className="inline-flex items-center rounded-md bg-dark-surface border border-dark-border p-1 gap-1"
-              role="tablist"
-              aria-label={lang === 'tr' ? 'Yasal belgeler' : 'Legal documents'}
+            <nav
+              className="inline-flex flex-wrap items-center rounded-md bg-dark-surface border border-dark-border p-1 gap-1"
+              aria-label={lang === 'tr' ? 'Sayfalar' : 'Pages'}
             >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={docType === 'privacy'}
-                onClick={() => onSelectDoc('privacy')}
-                className={`px-3 py-1.5 rounded font-label text-label-md transition-colors whitespace-nowrap ${
-                  docType === 'privacy'
-                    ? 'bg-dark-surface-secondary text-dark-on-surface'
-                    : 'text-dark-muted hover:text-dark-on-surface'
-                }`}
-              >
-                {t.footer_privacy}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={docType === 'terms'}
-                onClick={() => onSelectDoc('terms')}
-                className={`px-3 py-1.5 rounded font-label text-label-md transition-colors whitespace-nowrap ${
-                  docType === 'terms'
-                    ? 'bg-dark-surface-secondary text-dark-on-surface'
-                    : 'text-dark-muted hover:text-dark-on-surface'
-                }`}
-              >
-                {t.footer_terms}
-              </button>
-            </div>
+              {tabs.map((tab) => {
+                const active = docType === tab.id;
+                return (
+                  <a
+                    key={tab.id}
+                    href={tab.href}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectDoc(tab.id);
+                    }}
+                    className={`px-3 py-1.5 rounded font-label text-label-md transition-colors whitespace-nowrap ${
+                      active
+                        ? 'bg-dark-surface-secondary text-dark-on-surface'
+                        : 'text-dark-muted hover:text-dark-on-surface'
+                    }`}
+                  >
+                    {tab.label}
+                  </a>
+                );
+              })}
+            </nav>
           </div>
 
           {/* Editorial Two-Column Document Layout */}
@@ -137,7 +138,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
         </div>
       </main>
 
-      {/* Quiet Legal Page Footer */}
+      {/* Quiet Subpage Footer */}
       <footer className="border-t border-dark-border bg-dark-surface/50 py-10">
         <div className="max-w-[1200px] mx-auto px-5 md:px-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
           <div className="flex items-center gap-gutter-sm">

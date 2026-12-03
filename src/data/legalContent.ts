@@ -1,24 +1,192 @@
 import { Lang } from './i18n';
 
-export type LegalDocType = 'privacy' | 'terms';
+export type SubPageRoute = 'docs' | 'support' | 'privacy' | 'terms';
 
-export interface LegalSection {
+export interface PageSection {
   id: string;
   heading: string;
   paragraphs: string[];
   bullets?: string[];
 }
 
-export interface LegalDocument {
+export interface SubPageDocument {
   title: string;
   subtitle: string;
   seoTitle: string;
   seoDescription: string;
   updatedDate: string;
-  sections: LegalSection[];
+  sections: PageSection[];
 }
 
-export const LEGAL_DOCUMENTS: Record<LegalDocType, Record<Lang, LegalDocument>> = {
+export const SUBPAGE_DOCUMENTS: Record<SubPageRoute, Record<Lang, SubPageDocument>> = {
+  docs: {
+    tr: {
+      title: 'Dokümantasyon',
+      subtitle:
+        'Kloda kurulum rehberi, cihaz eşleştirme adımları, depolama protokolleri ve sorun giderme belgeleri bu sayfada yer alacaktır.',
+      seoTitle: 'Dokümantasyon — Kloda',
+      seoDescription:
+        'Kloda açık kaynaklı yerel öncelikli yedekleme uygulaması için kurulum, cihaz eşleştirme, depolama hedefleri ve kullanım dokümantasyonu.',
+      updatedDate: '3 Aralık 2026',
+      sections: [
+        {
+          id: 'baslangic',
+          heading: '1. Başlangıç ve Kurulum',
+          paragraphs: [
+            'Bu bölüm yakında macOS, Windows, Android ve iOS için adım adım kurulum yönergeleriyle doldurulacaktır.',
+          ],
+        },
+        {
+          id: 'cihaz-eslestirme',
+          heading: '2. Telefon ve Bilgisayar Eşleştirme',
+          paragraphs: [
+            'Yerel Wi-Fi ağı üzerinden QR kod ile güvenli eşleştirme ve yedek klasörü yetkilendirme adımları burada yer alacaktır.',
+          ],
+        },
+        {
+          id: 'depolama-hedefleri',
+          heading: '3. Depolama Hedefleri ve Protokoller',
+          paragraphs: [
+            'SMB, WebDAV, SFTP, FTPS, harici disk ve kendi bulut hedeflerinin yapılandırma ayrıntıları bu bölümde paylaşılacaktır.',
+          ],
+        },
+        {
+          id: 'sorun-giderme',
+          heading: '4. Hata Çözümleri ve Sık Sorulanlar',
+          paragraphs: [
+            'Eşleştirme, ağ erişimi, dosya doğrulama ve geri yükleme sırasında karşılaşılabilecek durumlar için çözüm rehberleri yakında eklenecektir.',
+          ],
+        },
+      ],
+    },
+    en: {
+      title: 'Documentation',
+      subtitle:
+        'Installation guides, device pairing walkthroughs, storage protocol references, and troubleshooting documentation for Kloda will live here.',
+      seoTitle: 'Documentation — Kloda',
+      seoDescription:
+        'Official documentation for Kloda open-source, local-first backup including setup, device pairing, storage targets, and troubleshooting.',
+      updatedDate: 'December 3, 2026',
+      sections: [
+        {
+          id: 'getting-started',
+          heading: '1. Getting Started & Installation',
+          paragraphs: [
+            'Step-by-step installation instructions for macOS, Windows, Android, and iOS will be published in this section soon.',
+          ],
+        },
+        {
+          id: 'device-pairing',
+          heading: '2. Phone & Computer Pairing',
+          paragraphs: [
+            'Details on secure local Wi-Fi QR pairing and backup folder approval on Kloda Desktop will be documented here.',
+          ],
+        },
+        {
+          id: 'storage-targets',
+          heading: '3. Storage Destinations & Protocols',
+          paragraphs: [
+            'Configuration guides for SMB, WebDAV, SFTP, FTPS, external drives, and self-hosted cloud targets will appear in this section.',
+          ],
+        },
+        {
+          id: 'troubleshooting',
+          heading: '4. Troubleshooting & FAQ',
+          paragraphs: [
+            'Grouped guidance for pairing, local network discovery, verification, and restore issues will be added here.',
+          ],
+        },
+      ],
+    },
+  },
+  support: {
+    tr: {
+      title: 'Destek ve Yardım',
+      subtitle:
+        'Kloda kurulumu, yedekleme hedefleri veya karşılaştığınız teknik sorunlar için yardım kanalları ve temel kontrol adımları aşağıda yer almaktadır.',
+      seoTitle: 'Destek ve Yardım — Kloda',
+      seoDescription:
+        'Kloda yedekleme uygulaması için destek kanalları, hata bildirimi, topluluk yardımı ve sık karşılaşılan sorular.',
+      updatedDate: '3 Aralık 2026',
+      sections: [
+        {
+          id: 'yardim-kanallari',
+          heading: '1. Yardım ve Topluluk Kanalları',
+          paragraphs: [
+            'Kloda açık kaynaklı bir projedir. Hata bildirimleri, özellik önerileri ve kurulum soruları için GitHub deposu üzerindeki Issues ve Discussions bölümlerini kullanabilirsiniz.',
+          ],
+          bullets: [
+            'GitHub Deposu: github.com/ayhanblt/kloda',
+            'Hata Bildirimi: İşletim sistemi sürümü ve hata mesajıyla birlikte yeni bir Issue açabilirsiniz.',
+            'Dokümantasyon: Kurulum ve protokol rehberleri için Dokümantasyon (/docs) sayfasını inceleyebilirsiniz.',
+          ],
+        },
+        {
+          id: 'hizli-kontroller',
+          heading: '2. Destek Talebi Öncesi Hızlı Kontroller',
+          paragraphs: [
+            'Bir sorunla karşılaştığınızda aşağıdaki temel kontroller çoğu bağlantı ve aktarım problemini hızla çözmenize yardımcı olur:',
+          ],
+          bullets: [
+            'Telefonunuz ve bilgisayarınızın aynı yerel Wi-Fi ağında olduğundan ve Kloda Masaüstü uygulamasının açık olduğundan emin olun.',
+            'Bilgisayarınızda ilgili eşleşmiş cihaz için yedek klasörü izninin onaylandığını kontrol edin.',
+            'QR kod süresi dolduysa masaüstü uygulamasından yeni bir eşleştirme kodu oluşturun.',
+            'NAS veya uzak sunucu bağlantılarında yerel IP, port, klasör yolu ve kullanıcı bilgilerini doğrulayın.',
+          ],
+        },
+        {
+          id: 'guvenlik-bildirimi',
+          heading: '3. Güvenlik Bildirimleri',
+          paragraphs: [
+            'Uygulamada bir güvenlik açığı tespit ederseniz, kullanıcıları korumak adına ayrıntıları herkese açık paylaşmadan önce GitHub deposundaki güvenlik bildirimi kanalı üzerinden iletmeniz önerilir.',
+          ],
+        },
+      ],
+    },
+    en: {
+      title: 'Support & Help',
+      subtitle:
+        'Find help channels, quick troubleshooting checks, and guidance for reporting issues with Kloda Desktop and Kloda Mobile.',
+      seoTitle: 'Support & Help — Kloda',
+      seoDescription:
+        'Support resources, troubleshooting steps, and GitHub issue reporting for the open-source Kloda backup app.',
+      updatedDate: 'December 3, 2026',
+      sections: [
+        {
+          id: 'support-channels',
+          heading: '1. Help & Community Channels',
+          paragraphs: [
+            'Kloda is developed in the open. For bug reports, feature suggestions, and setup questions, please use GitHub Issues and Discussions on our repository.',
+          ],
+          bullets: [
+            'GitHub Repository: github.com/ayhanblt/kloda',
+            'Bug Reports: Include your OS version, app version, and exact error details when opening an Issue.',
+            'Documentation: Visit the Documentation (/docs) page for setup and destination guides.',
+          ],
+        },
+        {
+          id: 'quick-checks',
+          heading: '2. Quick Checks Before Reporting',
+          paragraphs: [
+            'Running through these quick checks resolves most local network pairing and backup transfer interruptions:',
+          ],
+          bullets: [
+            'Confirm your phone and computer are on the same local Wi-Fi network and Kloda Desktop is running.',
+            'Verify that the backup destination folder has been explicitly approved for the paired device on Desktop.',
+            'Generate a fresh QR code on Desktop if the previous pairing code expired.',
+            'For NAS or remote targets, double-check the local IP, port, target path, and account credentials.',
+          ],
+        },
+        {
+          id: 'security-reports',
+          heading: '3. Security Reports',
+          paragraphs: [
+            'If you discover a security vulnerability, please report it responsibly via our GitHub repository security advisory channel before public disclosure.',
+          ],
+        },
+      ],
+    },
+  },
   privacy: {
     tr: {
       title: 'Gizlilik Politikası',
@@ -27,7 +195,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocType, Record<Lang, LegalDocument>> 
       seoTitle: 'Gizlilik Politikası — Kloda',
       seoDescription:
         'Kloda açık kaynaklı, yerel öncelikli yedekleme uygulamasının gizlilik ilkeleri, veri işleme yaklaşımı ve kullanıcı hakları.',
-      updatedDate: '2 Aralık 2026',
+      updatedDate: '3 Aralık 2026',
       sections: [
         {
           id: 'genel-bakis',
@@ -90,7 +258,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocType, Record<Lang, LegalDocument>> 
       seoTitle: 'Privacy Policy — Kloda',
       seoDescription:
         'Privacy principles, local-first data handling, and transparency practices for the open-source Kloda backup application.',
-      updatedDate: 'December 2, 2026',
+      updatedDate: 'December 3, 2026',
       sections: [
         {
           id: 'overview',
@@ -155,7 +323,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocType, Record<Lang, LegalDocument>> 
       seoTitle: 'Kullanım Koşulları — Kloda',
       seoDescription:
         'Kloda açık kaynaklı yerel yedekleme yazılımının lisans, kullanım şartları ve sorumluluk esasları.',
-      updatedDate: '2 Aralık 2026',
+      updatedDate: '3 Aralık 2026',
       sections: [
         {
           id: 'kapsam-kabul',
@@ -209,7 +377,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocType, Record<Lang, LegalDocument>> 
       seoTitle: 'Terms of Use — Kloda',
       seoDescription:
         'Licensing, usage terms, and user responsibilities for the open-source Kloda local-first backup software.',
-      updatedDate: 'December 2, 2026',
+      updatedDate: 'December 3, 2026',
       sections: [
         {
           id: 'scope-acceptance',
