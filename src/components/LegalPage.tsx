@@ -107,13 +107,37 @@ export const LegalPage: React.FC<LegalPageProps> = ({
                 <p className="font-body text-body-lg text-dark-on-surface-secondary text-pretty">
                   {doc.subtitle}
                 </p>
+
+                {doc.meta && doc.meta.length > 0 && (
+                  <dl className="pt-2 flex flex-col gap-2">
+                    {doc.meta.map((item) => (
+                      <div key={item.label} className="flex flex-wrap items-baseline gap-x-2 text-body-sm">
+                        <dt className="font-label text-dark-muted">{item.label}:</dt>
+                        <dd className="font-body text-dark-on-surface">
+                          {item.href ? (
+                            <a
+                              href={item.href}
+                              target={item.href.startsWith('http') ? '_blank' : undefined}
+                              rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                              className="text-dark-primary hover:underline"
+                            >
+                              {item.value}
+                            </a>
+                          ) : (
+                            item.value
+                          )}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
               </header>
 
               <div className="flex flex-col gap-10">
                 {doc.sections.map((section) => (
                   <section key={section.id} id={section.id} className="scroll-mt-24 flex flex-col gap-gutter-md">
                     <h2 className="font-headline text-headline-md text-dark-on-background">{section.heading}</h2>
-                    {section.paragraphs.map((paragraph, idx) => (
+                    {section.paragraphs?.map((paragraph, idx) => (
                       <p
                         key={idx}
                         className="font-body text-body-md text-dark-on-surface-secondary leading-7 text-pretty"
@@ -122,13 +146,45 @@ export const LegalPage: React.FC<LegalPageProps> = ({
                       </p>
                     ))}
                     {section.bullets && (
-                      <ul className="flex flex-col gap-2.5 pl-5 list-disc marker:text-dark-primary text-dark-on-surface-secondary">
+                      <ul className="flex flex-col gap-3 pl-5 list-disc marker:text-dark-primary text-dark-on-surface-secondary">
                         {section.bullets.map((item, idx) => (
                           <li key={idx} className="font-body text-body-md leading-7">
-                            {item}
+                            {item.label && (
+                              <strong className="font-medium text-dark-on-surface">{item.label} </strong>
+                            )}
+                            <span>{item.text}</span>
                           </li>
                         ))}
                       </ul>
+                    )}
+                    {section.links && section.links.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-gutter-sm pt-1">
+                        {section.links.map((link) =>
+                          link.internalRoute ? (
+                            <a
+                              key={link.label}
+                              href={link.href}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                onSelectDoc(link.internalRoute!);
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-dark-surface border border-dark-border-strong font-label text-label-md text-dark-primary hover:bg-dark-surface-secondary transition-colors whitespace-nowrap"
+                            >
+                              <span>{link.label}</span>
+                            </a>
+                          ) : (
+                            <a
+                              key={link.label}
+                              href={link.href}
+                              target={link.href.startsWith('http') ? '_blank' : undefined}
+                              rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-dark-surface border border-dark-border-strong font-label text-label-md text-dark-primary hover:bg-dark-surface-secondary transition-colors whitespace-nowrap"
+                            >
+                              <span>{link.label}</span>
+                            </a>
+                          ),
+                        )}
+                      </div>
                     )}
                   </section>
                 ))}
