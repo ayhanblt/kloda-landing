@@ -541,7 +541,7 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
                         {copiedCmd ? t.dl_modal_copied : t.dl_modal_copy}
                       </button>
                     </div>
-                    <code className="font-mono text-mono-sm text-dark-on-surface overflow-x-auto whitespace-nowrap pb-0.5 select-all">
+                    <code className="block font-mono text-mono-sm text-dark-on-surface overflow-x-auto whitespace-nowrap pb-2 select-all">
                       {selectedRelease.verifyCommand}
                     </code>
                   </div>
