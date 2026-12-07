@@ -8,6 +8,7 @@ import { StorageSection } from './components/StorageSection';
 import { FeaturesSection } from './components/FeaturesSection';
 import { WorkflowAndTrustSections } from './components/WorkflowAndTrustSections';
 import { LegalPage } from './components/LegalPage';
+import { DocsPage } from './components/DocsPage';
 
 type AppRoute = 'home' | SubPageRoute;
 
@@ -185,6 +186,14 @@ export default function App() {
           <FeaturesSection lang={lang} t={t} />
           <WorkflowAndTrustSections lang={lang} setLang={setLang} t={t} onOpenPage={navigateToPage} />
         </main>
+      ) : route === 'docs' ? (
+        <DocsPage
+          lang={lang}
+          setLang={setLang}
+          t={t}
+          onNavigateHome={navigateHome}
+          onSelectDoc={navigateToPage}
+        />
       ) : (
         <LegalPage
           docType={route}

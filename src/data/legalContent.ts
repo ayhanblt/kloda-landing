@@ -40,82 +40,24 @@ export interface SubPageDocument {
 export const SUBPAGE_DOCUMENTS: Record<SubPageRoute, Record<Lang, SubPageDocument>> = {
   docs: {
     tr: {
-      title: 'Dokümantasyon',
+      title: 'Kloda Dokümantasyonu',
       subtitle:
-        'Kloda kurulum rehberi, cihaz eşleştirme adımları, depolama protokolleri ve sorun giderme belgeleri bu sayfada yer alacaktır.',
+        'Kloda V1 (1.0.x) için mimari ve güvenlik modeli, macOS/Windows/mobil kurulum, hızlı başlangıç, 9 desteklenen hedef, arka plan davranışı ve sorun giderme rehberi.',
       seoTitle: 'Dokümantasyon — Kloda',
       seoDescription:
-        'Kloda açık kaynaklı yerel öncelikli yedekleme uygulaması için kurulum, cihaz eşleştirme, depolama hedefleri ve kullanım dokümantasyonu.',
+        'Kloda resmî dokümantasyonu: SPKI-pinned TLS 1.3 mTLS eşleştirme, macOS ve Windows 11 kurulumu, 9 V1 depolama hedefi, AfterFirstUnlock ve sorun giderme.',
       updatedDate: 'Aralık 2026',
-      sections: [
-        {
-          id: 'baslangic',
-          heading: '1. Başlangıç ve Kurulum',
-          paragraphs: [
-            'Bu bölüm yakında macOS, Windows, Android ve iOS için adım adım kurulum yönergeleriyle doldurulacaktır.',
-          ],
-        },
-        {
-          id: 'cihaz-eslestirme',
-          heading: '2. Telefon ve Bilgisayar Eşleştirme',
-          paragraphs: [
-            'Yerel Wi-Fi ağı üzerinden QR kod ile güvenli eşleştirme ve yedek klasörü yetkilendirme adımları burada yer alacaktır.',
-          ],
-        },
-        {
-          id: 'depolama-hedefleri',
-          heading: '3. Depolama Hedefleri ve Protokoller',
-          paragraphs: [
-            'SMB, WebDAV, SFTP, FTPS, harici disk ve kendi bulut hedeflerinin yapılandırma ayrıntıları bu bölümde paylaşılacaktır.',
-          ],
-        },
-        {
-          id: 'sorun-giderme',
-          heading: '4. Hata Çözümleri ve Sık Sorulanlar',
-          paragraphs: [
-            'Eşleştirme, ağ erişimi, dosya doğrulama ve geri yükleme sırasında karşılaşılabilecek durumlar için çözüm rehberleri yakında eklenecektir.',
-          ],
-        },
-      ],
+      sections: [],
     },
     en: {
-      title: 'Documentation',
+      title: 'Kloda Documentation',
       subtitle:
-        'Installation guides, device pairing walkthroughs, storage protocol references, and troubleshooting documentation for Kloda will live here.',
+        'Complete Kloda V1 (1.0.x) guide covering architecture and security model, macOS/Windows/mobile installation, quick start, 9 supported destinations, background behavior, and troubleshooting.',
       seoTitle: 'Documentation — Kloda',
       seoDescription:
-        'Official documentation for Kloda open-source, local-first backup including setup, device pairing, storage targets, and troubleshooting.',
+        'Official Kloda documentation: SPKI-pinned TLS 1.3 mTLS pairing, macOS & Windows 11 setup, 9 V1 storage destinations, AfterFirstUnlock backups, and troubleshooting.',
       updatedDate: 'December 2026',
-      sections: [
-        {
-          id: 'getting-started',
-          heading: '1. Getting Started & Installation',
-          paragraphs: [
-            'Step-by-step installation instructions for macOS, Windows, Android, and iOS will be published in this section soon.',
-          ],
-        },
-        {
-          id: 'device-pairing',
-          heading: '2. Phone & Computer Pairing',
-          paragraphs: [
-            'Details on secure local Wi-Fi QR pairing and backup folder approval on Kloda Desktop will be documented here.',
-          ],
-        },
-        {
-          id: 'storage-targets',
-          heading: '3. Storage Destinations & Protocols',
-          paragraphs: [
-            'Configuration guides for SMB, WebDAV, SFTP, FTPS, external drives, and self-hosted cloud targets will appear in this section.',
-          ],
-        },
-        {
-          id: 'troubleshooting',
-          heading: '4. Troubleshooting & FAQ',
-          paragraphs: [
-            'Grouped guidance for pairing, local network discovery, verification, and restore issues will be added here.',
-          ],
-        },
-      ],
+      sections: [],
     },
   },
   support: {
