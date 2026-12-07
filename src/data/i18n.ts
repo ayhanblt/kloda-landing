@@ -125,6 +125,9 @@ export interface TranslationDict {
   dl_modal_checksum: string;
   dl_modal_copied: string;
   dl_modal_copy: string;
+  dl_modal_verify_toggle: string;
+  dl_modal_verify_hint: string;
+  dl_modal_sums_link: string;
   dl_modal_start: string;
   dl_modal_started: string;
   dl_modal_close: string;
@@ -274,8 +277,11 @@ export const i18n: Record<Lang, TranslationDict> = {
     dl_modal_checksum: 'SHA-256 Doğrulama',
     dl_modal_copied: 'Kopyalandı',
     dl_modal_copy: 'Kopyala',
+    dl_modal_verify_toggle: 'Nasıl doğrulanır?',
+    dl_modal_verify_hint: 'İndirme tamamlandıktan sonra aşağıdaki komutu çalıştırın; çıktı yukarıdaki SHA-256 özetiyle eşleşmelidir.',
+    dl_modal_sums_link: 'Tüm özetler: SHA256SUMS.txt',
     dl_modal_start: 'Kurulum paketini indir',
-    dl_modal_started: 'Paket hazırlanıyor — SHA-256 özeti doğrulandı',
+    dl_modal_started: 'GitHub Release üzerinden indirme başlatıldı',
     dl_modal_close: 'Kapat',
     dl_modal_ios_note: 'iOS TestFlight önizlemesi yakında GitHub duyuruları üzerinden açılacak.',
     schedule_wifi_only: 'Yalnızca Wi-Fi bağlıyken',
@@ -415,11 +421,14 @@ export const i18n: Record<Lang, TranslationDict> = {
     desktop_incoming_sub: 'Live file transfers arriving from devices on your Wi-Fi network.',
     desktop_backups_sub: 'Organized photo albums and document archives in your local folder.',
     dl_modal_version: 'Version',
-    dl_modal_checksum: 'SHA-256 Checksum',
+    dl_modal_checksum: 'SHA-256 Verification',
     dl_modal_copied: 'Copied',
     dl_modal_copy: 'Copy',
+    dl_modal_verify_toggle: 'How to verify?',
+    dl_modal_verify_hint: 'After downloading, run the command below and confirm the output matches the SHA-256 checksum above.',
+    dl_modal_sums_link: 'All checksums: SHA256SUMS.txt',
     dl_modal_start: 'Download installer',
-    dl_modal_started: 'Package ready — SHA-256 signature verified',
+    dl_modal_started: 'Download started from GitHub Releases',
     dl_modal_close: 'Close',
     dl_modal_ios_note: 'iOS TestFlight preview will open soon via GitHub releases.',
     schedule_wifi_only: 'Wi-Fi only',

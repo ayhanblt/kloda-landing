@@ -110,39 +110,55 @@ export const destData: Record<DestinationKey, DestinationInfo> = {
   },
 };
 
+export const RELEASE_VERSION = 'v1.0.0';
+export const RELEASE_SHA256SUMS_URL =
+  'https://github.com/ayhanblt/kloda/releases/download/v1.0.0/SHA256SUMS.txt';
+
 export interface ReleaseArtifact {
   id: 'macos' | 'windows';
   label: string;
   platform: Record<Lang, string>;
   filename: string;
-  size: string;
   version: string;
   sha256: string;
   downloadUrl: string;
   requirements: Record<Lang, string>;
+  verifyShell: string;
+  verifyCommand: string;
 }
 
 export const RELEASE_ARTIFACTS: Record<ReleaseArtifact['id'], ReleaseArtifact> = {
   macos: {
     id: 'macos',
-    label: 'macOS',
-    platform: { tr: 'macOS (Apple Silicon & Intel)', en: 'macOS (Apple Silicon & Intel)' },
-    filename: 'Kloda-0.4.2-universal.dmg',
-    size: '42.8 MB',
-    version: 'v0.4.2',
-    sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
-    downloadUrl: '',
-    requirements: { tr: 'macOS 13 Ventura veya üzeri', en: 'macOS 13 Ventura or later' },
+    label: 'macOS (Apple Silicon)',
+    platform: { tr: 'macOS (Apple Silicon)', en: 'macOS (Apple Silicon)' },
+    filename: 'Kloda-1.0.0-macos-arm64.dmg',
+    version: RELEASE_VERSION,
+    sha256: '493f8b8fe74462ecb6cd24acb1237a9bcd12f068238f758f26b430029f88ba08',
+    downloadUrl:
+      'https://github.com/ayhanblt/kloda/releases/download/v1.0.0/Kloda-1.0.0-macos-arm64.dmg',
+    requirements: {
+      tr: 'macOS 13 Ventura veya üzeri · Noter onaylı (Developer ID)',
+      en: 'macOS 13 Ventura or later · Notarized (Developer ID)',
+    },
+    verifyShell: 'Terminal',
+    verifyCommand: 'shasum -a 256 ~/Downloads/Kloda-1.0.0-macos-arm64.dmg',
   },
   windows: {
     id: 'windows',
-    label: 'Windows',
-    platform: { tr: 'Windows 10 / 11 (x64)', en: 'Windows 10 / 11 (x64)' },
-    filename: 'Kloda-Setup-0.4.2-x64.exe',
-    size: '38.4 MB',
-    version: 'v0.4.2',
-    sha256: '8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4',
-    downloadUrl: '',
-    requirements: { tr: 'Windows 10 (64-bit) veya üzeri', en: 'Windows 10 (64-bit) or later' },
+    label: 'Windows 11 (64-bit)',
+    platform: { tr: 'Windows 11 (64-bit)', en: 'Windows 11 (64-bit)' },
+    filename: 'Kloda-1.0.0-windows-x64-setup.exe',
+    version: RELEASE_VERSION,
+    sha256: 'd4717e17cb6371cfb26c36fa4e59812df2d14819fe40b0eed89672c83f27a59e',
+    downloadUrl:
+      'https://github.com/ayhanblt/kloda/releases/download/v1.0.0/Kloda-1.0.0-windows-x64-setup.exe',
+    requirements: {
+      tr: 'Windows 11 · TPM 2.0 donanım güvenliği',
+      en: 'Windows 11 · TPM 2.0 hardware security',
+    },
+    verifyShell: 'PowerShell',
+    verifyCommand:
+      'Get-FileHash "$env:USERPROFILE\\Downloads\\Kloda-1.0.0-windows-x64-setup.exe" -Algorithm SHA256',
   },
 };

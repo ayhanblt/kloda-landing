@@ -201,7 +201,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, t, onSelectDesti
                     <span className="w-2.5 h-2.5 rounded-full bg-dark-border-strong" />
                   </div>
                   <span className="font-label text-label-md text-dark-muted">{t.mock_desktop_title}</span>
-                  <span className="font-mono text-mono-sm text-dark-muted">v0.4</span>
+                  <span className="font-mono text-mono-sm text-dark-muted">v1.0.0</span>
                 </div>
 
                 {/* Desktop App Interior */}

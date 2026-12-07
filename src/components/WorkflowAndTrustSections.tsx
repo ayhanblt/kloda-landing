@@ -1,6 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Lang, TranslationDict } from '../data/i18n';
-import { GITHUB_REPO_URL, RELEASE_ARTIFACTS, ReleaseArtifact, STORE_LINKS } from '../data/klodaData';
+import {
+  GITHUB_REPO_URL,
+  RELEASE_ARTIFACTS,
+  RELEASE_SHA256SUMS_URL,
+  RELEASE_VERSION,
+  ReleaseArtifact,
+  STORE_LINKS,
+} from '../data/klodaData';
 import { SubPageRoute } from '../data/legalContent';
 import { KlodaLogo } from './KlodaPrimitives';
 
@@ -31,32 +38,57 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
 }) => {
   const [selectedRelease, setSelectedRelease] = useState<ReleaseArtifact | null>(null);
   const [copiedHash, setCopiedHash] = useState(false);
+  const [copiedCmd, setCopiedCmd] = useState(false);
+  const [showVerifyHelp, setShowVerifyHelp] = useState(false);
   const [downloadStarted, setDownloadStarted] = useState(false);
+  const hashTimerRef = useRef<number | null>(null);
+  const cmdTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!selectedRelease) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedRelease(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedRelease]);
+
+  useEffect(() => {
+    return () => {
+      if (hashTimerRef.current) window.clearTimeout(hashTimerRef.current);
+      if (cmdTimerRef.current) window.clearTimeout(cmdTimerRef.current);
+    };
+  }, []);
 
   const openRelease = (id: ReleaseArtifact['id']) => {
     setSelectedRelease(RELEASE_ARTIFACTS[id]);
     setCopiedHash(false);
+    setCopiedCmd(false);
+    setShowVerifyHelp(false);
     setDownloadStarted(false);
   };
 
-  const handleCopyChecksum = async (hash: string) => {
+  const copyText = async (
+    value: string,
+    setFlag: (val: boolean) => void,
+    timerRef: React.MutableRefObject<number | null>,
+  ) => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
     try {
-      await navigator.clipboard.writeText(hash);
-      setCopiedHash(true);
-      setTimeout(() => setCopiedHash(false), 2000);
+      await navigator.clipboard.writeText(value);
     } catch {
-      setCopiedHash(true);
+      // Fallback for restricted clipboard contexts
+      const textarea = document.createElement('textarea');
+      textarea.value = value;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
     }
-  };
-
-  const handleTriggerDownload = () => {
-    if (selectedRelease?.downloadUrl) {
-      const a = document.createElement('a');
-      a.href = selectedRelease.downloadUrl;
-      a.download = selectedRelease.filename;
-      a.click();
-    }
-    setDownloadStarted(true);
+    setFlag(true);
+    timerRef.current = window.setTimeout(() => setFlag(false), 2000);
   };
 
   return (
@@ -230,15 +262,15 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
 
           {/* Platform Download Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg max-w-4xl mx-auto">
-            {/* Desktop Downloads (macOS & Windows) */}
+            {/* Desktop Downloads (macOS & Windows v1.0.0) */}
             <article className="rounded-lg bg-dark-surface border border-dark-border p-6 flex flex-col justify-between gap-gutter-lg">
               <div className="flex flex-col gap-gutter-sm">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <span className="material-symbols-outlined text-headline-md text-dark-primary" aria-hidden="true">
                     desktop_windows
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-dark-background border border-dark-border font-label text-label-md text-synced">
-                    {t.dl_available}
+                  <span className="font-label text-label-md text-synced tabular-nums">
+                    {RELEASE_VERSION} · {t.dl_available}
                   </span>
                 </div>
                 <h3 className="font-headline text-headline-md text-dark-on-surface">{t.dl_desktop_title}</h3>
@@ -250,14 +282,14 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
                   onClick={() => openRelease('macos')}
                   className="px-4 py-2 rounded bg-dark-background text-dark-on-surface border border-dark-border-strong font-label text-label-lg hover:bg-dark-surface-secondary transition-colors duration-state-change whitespace-nowrap"
                 >
-                  macOS
+                  {RELEASE_ARTIFACTS.macos.label}
                 </button>
                 <button
                   type="button"
                   onClick={() => openRelease('windows')}
                   className="px-4 py-2 rounded bg-dark-background text-dark-on-surface border border-dark-border-strong font-label text-label-lg hover:bg-dark-surface-secondary transition-colors duration-state-change whitespace-nowrap"
                 >
-                  Windows
+                  {RELEASE_ARTIFACTS.windows.label}
                 </button>
               </div>
             </article>
@@ -413,21 +445,28 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
       {/* Release Download Modal */}
       {selectedRelease && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="release-modal-title"
           onClick={() => setSelectedRelease(null)}
         >
           <div
-            className="w-full max-w-lg rounded-xl bg-dark-surface border border-dark-border-strong p-6 flex flex-col gap-gutter-md"
+            className="w-full max-w-lg rounded-xl bg-dark-surface border border-dark-border-strong p-6 flex flex-col gap-gutter-md max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
+            {/* 1. Version & Platform Requirement Header */}
             <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="font-label text-label-md text-dark-primary">
-                  {t.dl_modal_version} {selectedRelease.version} · {selectedRelease.size}
-                </p>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-label text-label-md text-dark-primary">
+                  <span className="tabular-nums">
+                    {t.dl_modal_version} {selectedRelease.version}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono text-mono-sm text-dark-muted break-all">
+                    {selectedRelease.filename}
+                  </span>
+                </div>
                 <h3 id="release-modal-title" className="font-headline text-headline-md text-dark-on-surface mt-1">
                   {selectedRelease.platform[lang]}
                 </h3>
@@ -439,7 +478,7 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
                 type="button"
                 onClick={() => setSelectedRelease(null)}
                 aria-label={t.dl_modal_close}
-                className="w-8 h-8 rounded bg-dark-background border border-dark-border flex items-center justify-center text-dark-on-surface-secondary hover:text-dark-on-surface"
+                className="w-8 h-8 rounded bg-dark-background border border-dark-border flex items-center justify-center text-dark-on-surface-secondary hover:text-dark-on-surface shrink-0"
               >
                 <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
                   close
@@ -447,51 +486,114 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
               </button>
             </div>
 
-            <div className="rounded-md bg-dark-background border border-dark-border p-3.5 flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-dark-muted">{t.dl_modal_checksum}</span>
+            {/* 2. SHA-256 Verification Box */}
+            <div className="rounded-md bg-dark-background border border-dark-border p-3.5 flex flex-col gap-2">
               <div className="flex items-center justify-between gap-2">
-                <code className="font-mono text-mono-sm text-dark-on-surface-secondary truncate">
-                  {selectedRelease.sha256}
-                </code>
+                <span className="font-label text-label-md text-dark-muted">{t.dl_modal_checksum}</span>
                 <button
                   type="button"
-                  onClick={() => handleCopyChecksum(selectedRelease.sha256)}
-                  className="px-2.5 py-1 rounded bg-dark-surface border border-dark-border font-label text-label-md text-dark-primary hover:bg-dark-surface-secondary shrink-0"
+                  onClick={() => copyText(selectedRelease.sha256, setCopiedHash, hashTimerRef)}
+                  className="px-2.5 py-1 rounded bg-dark-surface border border-dark-border font-label text-label-md text-dark-primary hover:bg-dark-surface-secondary transition-colors whitespace-nowrap shrink-0"
                 >
                   {copiedHash ? t.dl_modal_copied : t.dl_modal_copy}
                 </button>
               </div>
+              <code className="font-mono text-mono-sm text-dark-on-surface-secondary break-all select-all leading-5">
+                {selectedRelease.sha256}
+              </code>
+            </div>
+
+            {/* 3. Collapsible "How to verify?" Section + SHA256SUMS.txt Link */}
+            <div className="rounded-md bg-dark-background/70 border border-dark-border overflow-hidden">
+              <button
+                type="button"
+                aria-expanded={showVerifyHelp}
+                onClick={() => setShowVerifyHelp((prev) => !prev)}
+                className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-dark-surface-secondary/40 transition-colors"
+              >
+                <span className="font-label text-label-md text-dark-on-surface-secondary">
+                  {t.dl_modal_verify_toggle}
+                </span>
+                <span
+                  className={`material-symbols-outlined text-body-lg text-dark-muted transition-transform ${
+                    showVerifyHelp ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                >
+                  expand_more
+                </span>
+              </button>
+
+              {showVerifyHelp && (
+                <div className="px-3.5 pb-3.5 pt-2 border-t border-dark-border flex flex-col gap-2.5">
+                  <p className="font-body text-body-sm text-dark-on-surface-secondary leading-5">
+                    {t.dl_modal_verify_hint}
+                  </p>
+
+                  <div className="rounded bg-dark-surface border border-dark-border p-2.5 flex flex-col gap-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] text-dark-muted">{selectedRelease.verifyShell}</span>
+                      <button
+                        type="button"
+                        onClick={() => copyText(selectedRelease.verifyCommand, setCopiedCmd, cmdTimerRef)}
+                        className="px-2 py-0.5 rounded bg-dark-background border border-dark-border font-label text-label-sm text-dark-primary hover:bg-dark-surface-secondary transition-colors whitespace-nowrap shrink-0"
+                      >
+                        {copiedCmd ? t.dl_modal_copied : t.dl_modal_copy}
+                      </button>
+                    </div>
+                    <code className="font-mono text-mono-sm text-dark-on-surface overflow-x-auto whitespace-nowrap pb-0.5 select-all">
+                      {selectedRelease.verifyCommand}
+                    </code>
+                  </div>
+
+                  <a
+                    href={RELEASE_SHA256SUMS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 self-start font-label text-label-md text-dark-primary hover:underline"
+                  >
+                    <span>{t.dl_modal_sums_link}</span>
+                    <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
+                      open_in_new
+                    </span>
+                  </a>
+                </div>
+              )}
             </div>
 
             {downloadStarted && (
               <div className="rounded-md bg-dark-background border border-synced/50 px-3.5 py-2.5 flex items-center gap-2 text-synced">
-                <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
+                <span className="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">
                   check_circle
                 </span>
-                <span className="font-body text-body-sm">
+                <span className="font-body text-body-sm break-words">
                   {selectedRelease.filename} — {t.dl_modal_started}
                 </span>
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-gutter-sm pt-2">
+            {/* 4. Primary Direct GitHub Release Download Link */}
+            <div className="flex flex-wrap items-center justify-end gap-gutter-sm pt-2">
               <button
                 type="button"
                 onClick={() => setSelectedRelease(null)}
-                className="px-4 py-2 rounded bg-dark-background border border-dark-border text-dark-on-surface-secondary hover:text-dark-on-surface font-label text-label-lg"
+                className="px-4 py-2 rounded bg-dark-background border border-dark-border text-dark-on-surface-secondary hover:text-dark-on-surface font-label text-label-lg whitespace-nowrap"
               >
                 {t.dl_modal_close}
               </button>
-              <button
-                type="button"
-                onClick={handleTriggerDownload}
-                className="inline-flex items-center gap-2 px-5 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90"
+              <a
+                href={selectedRelease.downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                download={selectedRelease.filename}
+                onClick={() => setDownloadStarted(true)}
+                className="inline-flex items-center gap-2 px-5 py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
                   download
                 </span>
                 <span>{t.dl_modal_start}</span>
-              </button>
+              </a>
             </div>
           </div>
         </div>
