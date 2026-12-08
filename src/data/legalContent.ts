@@ -117,7 +117,7 @@ export const SUBPAGE_DOCUMENTS: Record<SubPageRoute, Record<Lang, SubPageDocumen
           heading: '3. Destek Kapsamı',
           bullets: [
             {
-              text: 'Resmî mağaza sürümleri (Google Play, Apple App Store ve imzalı macOS / Windows kurulum paketleri) öncelikli hata düzeltmesi ve güvenlik güncellemeleri alır.',
+              text: 'Resmî mağaza sürümleri (Google Play, Apple App Store, Mac App Store, Microsoft Store ve imzalı macOS / Windows kurucuları) öncelikli hata düzeltmesi ve güvenlik güncellemeleri alır.',
             },
             {
               text: 'Değiştirilmiş üçüncü taraf çatallamalar (fork) veya kaynak koddan kendi derlediğiniz sürümler topluluk düzeyinde en iyi çaba (best-effort) esasına göre desteklenir.',
@@ -182,7 +182,7 @@ export const SUBPAGE_DOCUMENTS: Record<SubPageRoute, Record<Lang, SubPageDocumen
           heading: '3. Scope of Support',
           bullets: [
             {
-              text: 'Official store releases (Google Play, Apple App Store, signed macOS/Windows installers) receive priority bugfix and security updates.',
+              text: 'Official store releases (Google Play, Apple App Store, Mac App Store, Microsoft Store, and signed macOS/Windows installers) receive priority bugfix and security updates.',
             },
             {
               text: 'Modified third-party forks or self-compiled builds are supported on a best-effort community basis.',
@@ -265,6 +265,10 @@ export const SUBPAGE_DOCUMENTS: Record<SubPageRoute, Record<Lang, SubPageDocumen
             {
               label: 'Kaynak Koddan Derlenen Sürümler:',
               text: 'Mağaza AdMob kimlikleri olmadan kaynak koddan derlenen açık kaynak sürümler canlı reklam göstermez.',
+            },
+            {
+              label: 'Kloda Masaüstü (macOS ve Windows):',
+              text: "Resmi Mac App Store, Microsoft Store ve doğrudan masaüstü kurucuları hiçbir reklam SDK'sı, analitik veya üçüncü taraf izleme aracı içermez.",
             },
           ],
         },
@@ -363,6 +367,10 @@ export const SUBPAGE_DOCUMENTS: Record<SubPageRoute, Record<Lang, SubPageDocumen
               label: 'Self-Built / Source Distributions:',
               text: 'Open-source builds compiled from source without store AdMob IDs do not serve live ads.',
             },
+            {
+              label: 'Kloda Desktop (macOS & Windows):',
+              text: 'Official Mac App Store, Microsoft Store, and direct desktop installers contain no advertising SDKs, analytics, or third-party tracking.',
+            },
           ],
         },
         {
@@ -412,6 +420,9 @@ export const SUBPAGE_DOCUMENTS: Record<SubPageRoute, Record<Lang, SubPageDocumen
             },
             {
               text: 'Resmî mobil mağaza sürümleri (Google Play ve Apple App Store) ücretsiz olarak kullanılabilir ve sürekli bakım ile altyapı maliyetlerini (TURN sinyalleşmesi gibi) desteklemek amacıyla Google AdMob geçiş reklamları içerir.',
+            },
+            {
+              text: 'Resmi masaüstü sürümleri (Mac App Store, Microsoft Store ve doğrudan kurucular) ücretsizdir ve reklam içermez.',
             },
           ],
           links: [{ label: 'LICENSE (AGPL-3.0)', href: 'https://github.com/ayhanblt/kloda/blob/main/LICENSE' }],
@@ -478,6 +489,9 @@ export const SUBPAGE_DOCUMENTS: Record<SubPageRoute, Record<Lang, SubPageDocumen
             },
             {
               text: 'Official mobile store releases (Google Play and Apple App Store) are free to use and include Google AdMob interstitial advertising to support ongoing maintenance and infrastructure costs (such as TURN signaling).',
+            },
+            {
+              text: 'Official desktop releases (Mac App Store, Microsoft Store, and direct installers) are free to use and contain no advertising.',
             },
           ],
           links: [{ label: 'LICENSE (AGPL-3.0)', href: 'https://github.com/ayhanblt/kloda/blob/main/LICENSE' }],

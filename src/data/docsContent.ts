@@ -264,35 +264,47 @@ export const DOCS_CONTENT: Record<Lang, DocsContent> = {
       heroImageCaption: 'Cihazlarınız arasında doğrudan, merkezi sunucusuz yerel öncelikli aktarım mimarisi.',
     },
     installation: {
-      lead: 'Kloda’yı hedef cihazlarınıza kurmak için platformunuzu seçin. Masaüstü alıcı uygulaması macOS ve Windows 11 için imzalı kurulum paketleri sunar.',
+      lead: 'Kloda’yı hedef cihazlarınıza kurmak için platformunuzu seçin. Masaüstü alıcı uygulaması macOS (Mac App Store veya doğrudan .dmg) ve Windows 11 (Microsoft Store veya doğrudan .exe) üzerinden kurulabilir.',
       platforms: [
         {
           key: 'macos',
           label: 'macOS',
-          artifact: 'Kloda-1.0.0-macos-arm64.dmg',
-          subtitle: 'Apple Silicon / Universal macOS paketi',
+          artifact: 'Mac App Store · Kloda-1.0.0-macos-arm64.dmg',
+          subtitle: 'Mac App Store veya Apple Silicon / Universal doğrudan DMG kurulumu',
           steps: [
-            { title: 'DMG paketini açın', detail: 'İndirdiğiniz Kloda-1.0.0-macos-arm64.dmg dosyasına çift tıklayın.' },
-            { title: 'Applications klasörüne sürükleyin', detail: 'Açılan DMG penceresindeki Kloda.app simgesini Applications kısayolunun üzerine bırakın.' },
-            { title: 'Kloda’yı başlatın', detail: 'Uygulamalar (Applications) klasöründen Kloda’yı çalıştırın.' },
+            {
+              title: 'Mac App Store veya DMG ile kurun',
+              detail:
+                'Kloda’yı Mac App Store üzerinden tek tıkla yükleyin ya da indirdiğiniz Kloda-1.0.0-macos-arm64.dmg dosyasına çift tıklayıp Kloda.app simgesini Applications kısayolunun üzerine sürükleyin.',
+            },
+            { title: 'Kloda’yı başlatın', detail: 'Uygulamalar (Applications) klasöründen veya Launchpad üzerinden Kloda’yı çalıştırın.' },
             {
               title: 'Oturum açılışında başlatma (İsteğe bağlı)',
               detail: 'Mac’inizin arka planda yedek almaya her zaman hazır kalması için Ayarlar altından "Oturum açılışında Kloda’yı başlat" seçeneğini açın.',
             },
           ],
-          callout: 'Pencereyi kapattığınızda alıcı servisi menü çubuğu (menu bar tray) üzerinde sessizce çalışmaya devam eder.',
+          callout:
+            'Resmi Mac App Store ve doğrudan DMG kurucuları ücretsizdir ve reklam içermez. Pencereyi kapattığınızda alıcı servisi menü çubuğu (menu bar tray) üzerinde sessizce çalışmaya devam eder.',
         },
         {
           key: 'windows',
           label: 'Windows 11',
-          artifact: 'Kloda-1.0.0-windows-x64-setup.exe',
-          subtitle: 'Windows 11 64-bit kurulum sihirbazı',
+          artifact: 'Microsoft Store · Kloda-1.0.0-windows-x64-setup.exe',
+          subtitle: 'Microsoft Store veya Windows 11 64-bit doğrudan kurulum sihirbazı',
           steps: [
-            { title: 'Kurulum dosyasını çalıştırın', detail: 'Kloda-1.0.0-windows-x64-setup.exe dosyasını başlatın ve Kullanım Koşulları ile Lisans metnini onaylayın.' },
-            { title: 'Kısayol tercihini seçip kurulumu tamamlayın', detail: 'Masaüstü kısayolu oluşturulup oluşturulmayacağını seçin ve kurulumu bitirin.' },
+            {
+              title: 'Microsoft Store veya kurulum sihirbazı ile yükleyin',
+              detail:
+                'Kloda’yı doğrudan Microsoft Store üzerinden tek tıkla kurun ya da Kloda-1.0.0-windows-x64-setup.exe dosyasını başlatıp Kullanım Koşulları ile Lisans metnini onaylayın.',
+            },
+            {
+              title: 'Kurulumu tamamlayın',
+              detail: 'Doğrudan kurucu kullanıyorsanız masaüstü kısayolu oluşturulup oluşturulmayacağını seçin ve kurulumu bitirin.',
+            },
             { title: 'Kloda’yı başlatın', detail: 'Başlat Menüsü veya masaüstü kısayolu üzerinden Kloda Masaüstü’nü açın.' },
           ],
-          callout: 'Kurulum sonrasında Kloda sistem tepsisinde (system tray) çalışarak eşleşmiş mobil cihazlarınızdan gelen yedekleri kabul eder.',
+          callout:
+            'Resmi Microsoft Store ve doğrudan EXE kurucuları ücretsizdir ve reklam içermez. Kurulum sonrasında Kloda sistem tepsisinde (system tray) çalışarak eşleşmiş mobil cihazlarınızdan gelen yedekleri kabul eder.',
         },
         {
           key: 'mobile',
@@ -651,35 +663,47 @@ export const DOCS_CONTENT: Record<Lang, DocsContent> = {
       heroImageCaption: 'Local-first, zero-central-server architecture moving files directly between your own devices.',
     },
     installation: {
-      lead: 'Select your platform to install Kloda Mobile or the signed Kloda Desktop receiver for macOS and Windows 11.',
+      lead: 'Select your platform to install Kloda Mobile or Kloda Desktop via the Mac App Store, Microsoft Store, or signed direct installers.',
       platforms: [
         {
           key: 'macos',
           label: 'macOS',
-          artifact: 'Kloda-1.0.0-macos-arm64.dmg',
-          subtitle: 'Apple Silicon / Universal macOS installer',
+          artifact: 'Mac App Store · Kloda-1.0.0-macos-arm64.dmg',
+          subtitle: 'Mac App Store or Apple Silicon / Universal direct DMG installer',
           steps: [
-            { title: 'Open the DMG package', detail: 'Double-click the downloaded Kloda-1.0.0-macos-arm64.dmg file.' },
-            { title: 'Drag into Applications', detail: 'Drag Kloda.app onto the Applications shortcut inside the DMG window.' },
-            { title: 'Launch Kloda', detail: 'Open Kloda from your Applications folder.' },
+            {
+              title: 'Install from the Mac App Store or DMG',
+              detail:
+                'Install Kloda with one click from the Mac App Store, or open Kloda-1.0.0-macos-arm64.dmg and drag Kloda.app onto the Applications shortcut inside the DMG window.',
+            },
+            { title: 'Launch Kloda', detail: 'Open Kloda from your Applications folder or Launchpad.' },
             {
               title: 'Start at login (Optional)',
               detail: 'Enable "Start Kloda at login" in Settings so your Mac stays ready to receive backups in the background.',
             },
           ],
-          callout: 'Closing the window keeps the receiver active quietly in the macOS menu bar tray.',
+          callout:
+            'Official Mac App Store and direct DMG installers are free and contain no advertising. Closing the window keeps the receiver active quietly in the macOS menu bar tray.',
         },
         {
           key: 'windows',
           label: 'Windows 11',
-          artifact: 'Kloda-1.0.0-windows-x64-setup.exe',
-          subtitle: 'Windows 11 64-bit setup installer',
+          artifact: 'Microsoft Store · Kloda-1.0.0-windows-x64-setup.exe',
+          subtitle: 'Microsoft Store or Windows 11 64-bit direct setup installer',
           steps: [
-            { title: 'Run the installer', detail: 'Launch Kloda-1.0.0-windows-x64-setup.exe and accept the Terms of Use & License.' },
-            { title: 'Configure shortcut & finish', detail: 'Choose whether to create a Desktop shortcut and complete installation.' },
+            {
+              title: 'Install from the Microsoft Store or Setup EXE',
+              detail:
+                'Install Kloda directly from the Microsoft Store, or run Kloda-1.0.0-windows-x64-setup.exe and accept the Terms of Use & License.',
+            },
+            {
+              title: 'Complete installation',
+              detail: 'If using the direct installer, choose whether to create a Desktop shortcut and complete installation.',
+            },
             { title: 'Launch Kloda', detail: 'Start Kloda from the Start Menu or your Desktop shortcut.' },
           ],
-          callout: 'Kloda runs in the Windows system tray to stay reachable whenever paired devices connect.',
+          callout:
+            'Official Microsoft Store and direct EXE installers are free and contain no advertising. Kloda runs in the Windows system tray to stay reachable whenever paired devices connect.',
         },
         {
           key: 'mobile',
