@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Lang, TranslationDict } from '../data/i18n';
 import { DestinationKey, GITHUB_REPO_URL, IMAGES } from '../data/klodaData';
+import { useLatestRelease } from '../hooks/useLatestRelease';
 import { KlodaLogo, SafeImage } from './KlodaPrimitives';
 
 type DesktopTab = 'home' | 'pair' | 'incoming' | 'backups';
@@ -12,6 +13,7 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ lang, t, onSelectDestination }) => {
+  const { version: latestVersion } = useLatestRelease();
   const [desktopTab, setDesktopTab] = useState<DesktopTab>('home');
   const [mobileTarget, setMobileTarget] = useState<'mac' | 'nas'>('mac');
   const [pairSeed, setPairSeed] = useState('KLD-849-20A');
@@ -201,7 +203,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, t, onSelectDesti
                     <span className="w-2.5 h-2.5 rounded-full bg-dark-border-strong" />
                   </div>
                   <span className="font-label text-label-md text-dark-muted">{t.mock_desktop_title}</span>
-                  <span className="font-mono text-mono-sm text-dark-muted">v1.0.0</span>
+                  <span className="font-mono text-mono-sm text-dark-muted">{latestVersion}</span>
                 </div>
 
                 {/* Desktop App Interior */}

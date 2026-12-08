@@ -1,14 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Lang, TranslationDict } from '../data/i18n';
-import {
-  GITHUB_REPO_URL,
-  RELEASE_ARTIFACTS,
-  RELEASE_SHA256SUMS_URL,
-  RELEASE_VERSION,
-  ReleaseArtifact,
-  STORE_LINKS,
-} from '../data/klodaData';
+import { GITHUB_REPO_URL, ReleaseArtifact, STORE_LINKS } from '../data/klodaData';
 import { SubPageRoute } from '../data/legalContent';
+import { useLatestRelease } from '../hooks/useLatestRelease';
 import { KlodaLogo } from './KlodaPrimitives';
 
 interface WorkflowAndTrustSectionsProps {
@@ -36,7 +30,8 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
   t,
   onOpenPage,
 }) => {
-  const [selectedRelease, setSelectedRelease] = useState<ReleaseArtifact | null>(null);
+  const release = useLatestRelease();
+  const [selectedReleaseId, setSelectedReleaseId] = useState<ReleaseArtifact['id'] | null>(null);
   const [copiedHash, setCopiedHash] = useState(false);
   const [copiedCmd, setCopiedCmd] = useState(false);
   const [showVerifyHelp, setShowVerifyHelp] = useState(false);
@@ -44,14 +39,16 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
   const hashTimerRef = useRef<number | null>(null);
   const cmdTimerRef = useRef<number | null>(null);
 
+  const selectedRelease = selectedReleaseId ? release.artifacts[selectedReleaseId] : null;
+
   useEffect(() => {
-    if (!selectedRelease) return;
+    if (!selectedReleaseId) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedRelease(null);
+      if (e.key === 'Escape') setSelectedReleaseId(null);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedRelease]);
+  }, [selectedReleaseId]);
 
   useEffect(() => {
     return () => {
@@ -61,7 +58,7 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
   }, []);
 
   const openRelease = (id: ReleaseArtifact['id']) => {
-    setSelectedRelease(RELEASE_ARTIFACTS[id]);
+    setSelectedReleaseId(id);
     setCopiedHash(false);
     setCopiedCmd(false);
     setShowVerifyHelp(false);
@@ -270,7 +267,7 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
                     desktop_windows
                   </span>
                   <span className="font-label text-label-md text-synced tabular-nums">
-                    {RELEASE_VERSION} · {t.dl_available}
+                    {release.version} · {t.dl_available}
                   </span>
                 </div>
                 <h3 className="font-headline text-headline-md text-dark-on-surface">{t.dl_desktop_title}</h3>
@@ -282,14 +279,14 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
                   onClick={() => openRelease('macos')}
                   className="px-4 py-2 rounded bg-dark-background text-dark-on-surface border border-dark-border-strong font-label text-label-lg hover:bg-dark-surface-secondary transition-colors duration-state-change whitespace-nowrap"
                 >
-                  {RELEASE_ARTIFACTS.macos.label}
+                  {release.artifacts.macos.label}
                 </button>
                 <button
                   type="button"
                   onClick={() => openRelease('windows')}
                   className="px-4 py-2 rounded bg-dark-background text-dark-on-surface border border-dark-border-strong font-label text-label-lg hover:bg-dark-surface-secondary transition-colors duration-state-change whitespace-nowrap"
                 >
-                  {RELEASE_ARTIFACTS.windows.label}
+                  {release.artifacts.windows.label}
                 </button>
               </div>
             </article>
@@ -449,7 +446,7 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
           role="dialog"
           aria-modal="true"
           aria-labelledby="release-modal-title"
-          onClick={() => setSelectedRelease(null)}
+          onClick={() => setSelectedReleaseId(null)}
         >
           <div
             className="w-full max-w-lg rounded-xl bg-dark-surface border border-dark-border-strong p-6 flex flex-col gap-gutter-md max-h-[90vh] overflow-y-auto"
@@ -476,7 +473,7 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
               </div>
               <button
                 type="button"
-                onClick={() => setSelectedRelease(null)}
+                onClick={() => setSelectedReleaseId(null)}
                 aria-label={t.dl_modal_close}
                 className="w-8 h-8 rounded bg-dark-background border border-dark-border flex items-center justify-center text-dark-on-surface-secondary hover:text-dark-on-surface shrink-0"
               >
@@ -547,7 +544,7 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
                   </div>
 
                   <a
-                    href={RELEASE_SHA256SUMS_URL}
+                    href={release.sha256SumsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 self-start font-label text-label-md text-dark-primary hover:underline"
@@ -576,7 +573,7 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
             <div className="flex flex-wrap items-center justify-end gap-gutter-sm pt-2">
               <button
                 type="button"
-                onClick={() => setSelectedRelease(null)}
+                onClick={() => setSelectedReleaseId(null)}
                 className="px-4 py-2 rounded bg-dark-background border border-dark-border text-dark-on-surface-secondary hover:text-dark-on-surface font-label text-label-lg whitespace-nowrap"
               >
                 {t.dl_modal_close}
