@@ -6,90 +6,216 @@
     <title>Kloda — Açık Kaynaklı, Yerel Öncelikli Yedekleme</title>
     <meta
       name="description"
-      content="Fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına veya seçtiğin buluta doğrudan yedekle. Açık kaynaklı ve yerel öncelikli Kloda ile kontrol sende."
+      content="Kloda; fotoğraflarını ve dosyalarını kendi bilgisayarına (macOS, Windows 11), NAS cihazına (SMB, WebDAV, SFTP, FTP), harici SSD'ye veya seçtiğin buluta doğrudan yedekleyen açık kaynaklı (AGPL-3.0) ve yerel öncelikli yedekleme uygulamasıdır."
     />
     <meta
       name="keywords"
-      content="Kloda, yerel yedekleme, açık kaynak yedekleme, fotoğraf yedekleme, NAS yedekleme, SMB, WebDAV, Nextcloud, gizlilik odaklı bulut, local-first backup"
+      content="Kloda, Kloda uygulaması, kloda.app, açık kaynak yedekleme, yerel öncelikli yedekleme, fotoğraf yedekleme, NAS yedekleme, SMB, WebDAV, SFTP, Nextcloud, S3 yedekleme, local-first backup, open source photo backup"
     />
-    <meta name="author" content="Kloda" />
-    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Ayhan Bulut" />
+    <meta name="application-name" content="Kloda" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#121110" />
+    <meta name="thumbnail" content="https://kloda.app/kloda-logo-512.png" />
 
-    <!-- Favicon -->
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23121110'/%3E%3Ccircle cx='60' cy='60' r='26' fill='none' stroke='%23F2EDE7' stroke-width='10' stroke-linecap='round' stroke-dasharray='122 41' transform='rotate(-90 60 60)'/%3E%3Ccircle cx='60' cy='60' r='7' fill='%23E8C3A1'/%3E%3C/svg%3E"
-    />
+    <!-- Canonical & AI Discovery -->
+    <link rel="canonical" href="https://kloda.app/" />
+    <link rel="alternate" type="text/plain" title="Kloda LLMs.txt" href="https://kloda.app/llms.txt" />
 
-    <!-- OpenGraph Social Card -->
+    <!-- Crawlable Favicons & App Icons (Google Search, iOS, Android, PWA) -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- OpenGraph Social Card & Search Thumbnail -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kloda" />
+    <meta property="og:url" content="https://kloda.app/" />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:title" content="Kloda — Açık Kaynaklı, Yerel Öncelikli Yedekleme" />
     <meta
       property="og:description"
-      content="Fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına veya seçtiğin buluta doğrudan yedekle. Açık kaynaklı ve yerel öncelikli Kloda ile kontrol sende."
+      content="Kloda; fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına, harici SSD'ye veya seçtiğin buluta doğrudan yedekleyen açık kaynaklı (AGPL-3.0) ve yerel öncelikli yedekleme uygulamasıdır."
     />
-    <meta
-      property="og:image"
-      content="https://lh3.googleusercontent.com/aida/ALJJyrC4V7VPtXzLulQEvhMkAmk6LYaX1SOSRrsZ13bs_YoBCnU2deyDKbCNAnnHCDnumor1BwZeROKydmLH6ErI8B9iEP6IopL1QtJ1MJ7CHJasewLPdRSh6OzvNR8BLhH3vEaCg4vw9GtKLrE7HaSupKPz6_V2fZO--GGJ3BPrNYg1-f35hfA_p6VpvMPORzemT8LN5sJIvyGPjDdyOs0NldTf_O3VM7wqSghXPUNPEt-p9gsGF29o"
-    />
-    <meta property="og:image:alt" content="Kloda açık kaynaklı yerel öncelikli fotoğraf ve dosya yedekleme uygulaması" />
+    <meta property="og:image" content="https://kloda.app/og-kloda.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kloda — Açık Kaynaklı, Yerel Öncelikli Fotoğraf ve Dosya Yedekleme Uygulaması" />
+    <meta property="og:logo" content="https://kloda.app/kloda-logo-512.png" />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Kloda — Açık Kaynaklı, Yerel Öncelikli Yedekleme" />
     <meta
       name="twitter:description"
-      content="Fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına veya seçtiğin buluta doğrudan yedekle. Açık kaynaklı ve yerel öncelikli Kloda ile kontrol sende."
+      content="Kloda; fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına, harici SSD'ye veya seçtiğin buluta doğrudan yedekleyen açık kaynaklı ve yerel öncelikli yedekleme uygulamasıdır."
     />
-    <meta
-      name="twitter:image"
-      content="https://lh3.googleusercontent.com/aida/ALJJyrC4V7VPtXzLulQEvhMkAmk6LYaX1SOSRrsZ13bs_YoBCnU2deyDKbCNAnnHCDnumor1BwZeROKydmLH6ErI8B9iEP6IopL1QtJ1MJ7CHJasewLPdRSh6OzvNR8BLhH3vEaCg4vw9GtKLrE7HaSupKPz6_V2fZO--GGJ3BPrNYg1-f35hfA_p6VpvMPORzemT8LN5sJIvyGPjDdyOs0NldTf_O3VM7wqSghXPUNPEt-p9gsGF29o"
-    />
+    <meta name="twitter:image" content="https://kloda.app/og-kloda.png" />
+    <meta name="twitter:image:alt" content="Kloda açık kaynaklı yerel öncelikli yedekleme uygulaması" />
 
-    <!-- Structured Data: SoftwareApplication -->
+    <!-- KLODA_STRUCTURED_DATA_START -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Kloda",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "macOS, Windows, Android, iOS",
-        "description": "Fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına veya seçtiğin buluta doğrudan yedekleyen açık kaynaklı, yerel öncelikli yedekleme uygulaması.",
-        "isAccessibleForFree": true,
-        "softwareVersion": "1.0.0",
-        "codeRepository": "https://github.com/ayhanblt/kloda",
-        "sameAs": ["https://github.com/ayhanblt/kloda"],
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "featureList": [
-          "Yerel Wi-Fi üzerinden doğrudan telefon-bilgisayar yedeklemesi",
-          "SMB, WebDAV, SFTP ve FTP ile NAS desteği",
-          "Harici SSD ve USB sürücülere çevrimdışı arşivleme",
-          "Nextcloud ve S3 uyumlu kendi bulut entegrasyonu",
-          "Merkezi sunucu ve zorunlu hesap olmadan açık kaynak mimari"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://kloda.app/#organization",
+            "name": "Kloda",
+            "alternateName": ["kloda.app", "Kloda Backup", "Kloda Yedekleme"],
+            "url": "https://kloda.app/",
+            "email": "ayhanbulut91@gmail.com",
+            "founder": {
+              "@type": "Person",
+              "name": "Ayhan Bulut",
+              "url": "https://github.com/ayhanblt"
+            },
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://kloda.app/#logo",
+              "url": "https://kloda.app/kloda-logo-512.png",
+              "contentUrl": "https://kloda.app/kloda-logo-512.png",
+              "width": 512,
+              "height": 512,
+              "caption": "Kloda Logo"
+            },
+            "image": {
+              "@id": "https://kloda.app/#logo"
+            },
+            "sameAs": [
+              "https://github.com/ayhanblt/kloda",
+              "https://github.com/ayhanblt/kloda/releases"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://kloda.app/#website",
+            "name": "Kloda",
+            "alternateName": ["kloda.app", "Kloda Yedekleme", "Kloda Backup"],
+            "url": "https://kloda.app/",
+            "inLanguage": ["tr", "en"],
+            "description": "Kloda açık kaynaklı, yerel öncelikli fotoğraf ve dosya yedekleme uygulamasının resmi web sitesi.",
+            "publisher": {
+              "@id": "https://kloda.app/#organization"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://kloda.app/#webpage",
+            "url": "https://kloda.app/",
+            "name": "Kloda — Açık Kaynaklı, Yerel Öncelikli Yedekleme",
+            "isPartOf": {
+              "@id": "https://kloda.app/#website"
+            },
+            "about": {
+              "@id": "https://kloda.app/#software"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://kloda.app/kloda-logo-512.png",
+              "width": 512,
+              "height": 512
+            },
+            "inLanguage": "tr"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://kloda.app/#software",
+            "name": "Kloda",
+            "alternateName": ["Kloda Backup", "Kloda Desktop", "Kloda Yedekleme"],
+            "url": "https://kloda.app/",
+            "image": "https://kloda.app/kloda-logo-512.png",
+            "screenshot": "https://kloda.app/og-kloda.png",
+            "applicationCategory": "UtilitiesApplication",
+            "applicationSubCategory": "Backup Software",
+            "operatingSystem": "macOS 13+, Windows 11 (64-bit), Android, iOS",
+            "softwareVersion": "1.0.0",
+            "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+            "isAccessibleForFree": true,
+            "codeRepository": "https://github.com/ayhanblt/kloda",
+            "downloadUrl": "https://github.com/ayhanblt/kloda/releases/latest",
+            "softwareHelp": "https://kloda.app/docs/",
+            "description": "Fotoğraflarını, videolarını ve dosyalarını merkezi bir bulut aboneliğine kilitlenmeden doğrudan kendi bilgisayarına (macOS, Windows 11), NAS cihazına (SMB, WebDAV, SFTP, FTP), harici SSD'ye veya seçtiğin buluta yedekleyen AGPL-3.0 lisanslı, açık kaynaklı ve yerel öncelikli yedekleme uygulaması.",
+            "author": {
+              "@type": "Person",
+              "name": "Ayhan Bulut",
+              "url": "https://github.com/ayhanblt"
+            },
+            "publisher": {
+              "@id": "https://kloda.app/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Yerel Wi-Fi üzerinden doğrudan telefon-bilgisayar yedeklemesi (SPKI-pinned TLS 1.3 mTLS)",
+              "İsteğe bağlı Cloudflare TURN ile ev dışından güvenli bilgisayar yedeklemesi",
+              "SMB, WebDAV, SFTP ve FTP ile NAS cihazlarına doğrudan yedekleme",
+              "Harici SSD ve USB sürücülere çevrimdışı arşivleme",
+              "Nextcloud, S3 uyumlu depolama, Google Drive ve OneDrive entegrasyonu",
+              "Reklamsız ve izlemesiz ücretsiz macOS ve Windows 11 masaüstü sürümleri",
+              "Merkezi sunucu ve zorunlu hesap olmadan AGPL-3.0 açık kaynak mimari"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://kloda.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Kloda nedir?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Kloda (kloda.app), Ayhan Bulut tarafından geliştirilen AGPL-3.0 lisanslı, açık kaynaklı ve yerel öncelikli bir fotoğraf, video ve dosya yedekleme uygulamasıdır. Android ve iOS cihazlardaki verileri tek bir bulut aboneliğine kilitlenmeden doğrudan kendi macOS/Windows 11 bilgisayarına, NAS cihazına, harici SSD'ye veya kendi bulutuna yedekler."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Kloda fotoğraflarımı kendi sunucularına yükler mi?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hayır. Kloda'nın merkezi bir dosya depolama sunucusu yoktur. Dosyalar telefonundan doğrudan kendi bilgisayarına, NAS cihazına, harici diskine veya seçtiğin kişisel bulut hesabına aktarılır."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Kloda ücretsiz mi ve masaüstü uygulamasında reklam var mı?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Kloda açık kaynaklı (AGPL-3.0) ve ücretsizdir. Resmi macOS ve Windows 11 masaüstü sürümleri (Mac App Store, Microsoft Store ve doğrudan kurucular) hiçbir reklam SDK'sı, analitik veya üçüncü taraf izleme içermez."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Kloda hangi yedekleme hedeflerini destekler?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Kloda; kendi bilgisayarın (yerel Wi-Fi ve isteğe bağlı uzak TURN erişimi), harici SSD/USB sürücü, SMB/Samba NAS, WebDAV/Nextcloud, SFTP, FTP/FTPS, S3 uyumlu depolama (Cloudflare R2, MinIO, Backblaze B2, AWS S3), Google Drive ve OneDrive olmak üzere 9 farklı hedefi destekler."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is Kloda?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Kloda (kloda.app) is a free, open-source (AGPL-3.0), local-first photo and file backup app for Android, iOS, macOS, and Windows 11. It backs up your photos and files directly to your own computer over SPKI-pinned TLS 1.3 mTLS, NAS (SMB/WebDAV/SFTP/FTP), external USB/SSD drive, or your chosen cloud with zero central Kloda storage servers."
+                }
+              }
+            ]
+          }
         ]
       }
     </script>
-
-    <!-- Structured Data: WebSite -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Kloda",
-        "inLanguage": ["tr", "en"],
-        "description": "Açık kaynaklı, yerel öncelikli fotoğraf ve dosya yedekleme uygulaması.",
-        "sameAs": ["https://github.com/ayhanblt/kloda"]
-      }
-    </script>
+    <!-- KLODA_STRUCTURED_DATA_END -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -97,7 +223,59 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   </head>
   <body class="min-h-screen bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary relative">
-    <div id="root"></div>
+    <div id="root">
+      <!-- KLODA_PRERENDER_START -->
+      <header style="max-width:960px;margin:0 auto;padding:32px 24px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+        <a href="https://kloda.app/" style="display:inline-flex;align-items:center;gap:12px;color:#F2EDE7;text-decoration:none;font-weight:700;font-size:20px">
+          <img src="https://kloda.app/kloda-logo-512.png" alt="Kloda Logo" width="40" height="40" />
+          <span>Kloda</span>
+        </a>
+        <nav aria-label="Ana menü" style="display:flex;gap:16px;flex-wrap:wrap">
+          <a href="/docs/" style="color:#E8C3A1">Dokümantasyon</a>
+          <a href="/support/" style="color:#E8C3A1">Destek</a>
+          <a href="/privacy/" style="color:#E8C3A1">Gizlilik Politikası</a>
+          <a href="/terms/" style="color:#E8C3A1">Kullanım Koşulları</a>
+          <a href="https://github.com/ayhanblt/kloda" style="color:#E8C3A1">GitHub</a>
+        </nav>
+      </header>
+      <main style="max-width:960px;margin:0 auto;padding:24px;color:#F2EDE7;line-height:1.65">
+        <section>
+          <h1>Kloda — Açık Kaynaklı, Yerel Öncelikli Fotoğraf ve Dosya Yedekleme</h1>
+          <p>
+            <strong>Kloda</strong> (<code>kloda.app</code>), Ayhan Bulut tarafından geliştirilen <strong>AGPL-3.0</strong> lisanslı, açık kaynaklı ve yerel öncelikli bir fotoğraf, video ve dosya yedekleme uygulamasıdır. Seni tek bir bulut aboneliğine kilitlemez: Android ve iOS cihazlarındaki fotoğrafları ve dosyaları doğrudan kendi <strong>macOS</strong> veya <strong>Windows 11</strong> bilgisayarına, NAS cihazına, harici SSD/USB diskine veya seçtiğin kişisel buluta yedekler.
+          </p>
+          <p>
+            <em>English summary:</em> Kloda is an open-source (AGPL-3.0), local-first backup application for Android, iOS, macOS (Apple Silicon), and Windows 11 (64-bit). Back up photos, videos, and files directly to your own computer, NAS, external drive, or chosen cloud with zero central Kloda storage servers.
+          </p>
+        </section>
+        <section>
+          <h2>Desteklenen 9 Yedekleme Hedefi</h2>
+          <ul>
+            <li>Kendi Bilgisayarın (Yerel Wi-Fi / LAN — QR kod eşleştirmeli SPKI-pinned TLS 1.3 mTLS)</li>
+            <li>Kendi Bilgisayarın (Uzak Erişim — isteğe bağlı Cloudflare TURN ile uçtan uca şifreli aktarım)</li>
+            <li>Harici SSD ve USB Sürücüler (Çevrimdışı doğrudan arşivleme)</li>
+            <li>SMB / Samba NAS paylaşımları (Synology, QNAP, TrueNAS, Windows ve macOS paylaşımları)</li>
+            <li>WebDAV ve Nextcloud sunucuları</li>
+            <li>SFTP (SSH Dosya Aktarım Protokolü)</li>
+            <li>FTP / FTPS sunucuları</li>
+            <li>S3 Uyumlu Nesne Depolama (Cloudflare R2, MinIO, Backblaze B2, AWS S3, Wasabi)</li>
+            <li>Google Drive ve Microsoft OneDrive (Kendi kişisel bulut hesabına doğrudan bağlantı)</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Güvenlik, Gizlilik ve Masaüstü Sürümleri</h2>
+          <p>
+            Kloda merkezi bir depolama sunucusu işletmez; yedeklenen dosyalar özel bir veritabanına hapsedilmeden okunabilir standart klasör yapısında saklanır. Resmi masaüstü sürümleri (Mac App Store, Microsoft Store ve doğrudan imzalı macOS / Windows 11 kurucuları) ücretsizdir; hiçbir reklam SDK'sı, analitik veya üçüncü taraf izleme aracı içermez.
+          </p>
+          <p>
+            <a href="https://github.com/ayhanblt/kloda/releases/latest" style="color:#E8C3A1">Kloda v1.0.0 Masaüstü Kurucularını İndir (macOS Apple Silicon &amp; Windows 11)</a> ·
+            <a href="/docs/" style="color:#E8C3A1">Kurulum ve Güvenlik Dokümantasyonu</a> ·
+            <a href="/support/" style="color:#E8C3A1">Destek ve İletişim</a>
+          </p>
+        </section>
+      </main>
+      <!-- KLODA_PRERENDER_END -->
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

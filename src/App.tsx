@@ -22,10 +22,10 @@ function normalizeRoute(rawPath: string): AppRoute {
 }
 
 function getRoutePath(route: AppRoute): string {
-  if (route === 'docs') return '/docs';
-  if (route === 'support') return '/support';
-  if (route === 'privacy') return '/privacy';
-  if (route === 'terms') return '/terms';
+  if (route === 'docs') return '/docs/';
+  if (route === 'support') return '/support/';
+  if (route === 'privacy') return '/privacy/';
+  if (route === 'terms') return '/terms/';
   return '/';
 }
 

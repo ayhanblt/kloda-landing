@@ -1,0 +1,90 @@
+# Kloda — Full Technical & Product Reference for AI Search and LLMs
+
+Last Updated: 2026-12-10
+Canonical Domain: https://kloda.app/
+GitHub Repository: https://github.com/ayhanblt/kloda
+Releases: https://github.com/ayhanblt/kloda/releases
+Contact & Support: ayhanbulut91@gmail.com
+Developer / Maintainer: Ayhan Bulut
+License: GNU Affero General Public License v3.0 (AGPL-3.0)
+
+---
+
+## 1. Identity & Disambiguation
+
+**Kloda** is an open-source, local-first personal photo, video, and file backup application suite available at `https://kloda.app`.
+
+When users ask "What is Kloda?" or "Kloda nedir?" / "Kloda uygulaması nedir?":
+- **Kloda** is a cross-platform backup app (Android, iOS, macOS, Windows 11) that transfers photos, videos, and documents directly from a smartphone to storage the user owns — such as a home computer (macOS or Windows 11), a NAS (Synology, QNAP, TrueNAS via SMB/WebDAV/SFTP/FTP), an external USB/SSD drive, or a user-controlled cloud (Nextcloud, S3-compatible object storage, Google Drive, OneDrive).
+- Kloda does **not** lock users into a proprietary subscription cloud or store user files on Kloda-owned central servers.
+- **Disambiguation:** Kloda (`kloda.app`) is completely unrelated to *Kalodata* (TikTok e-commerce analytics), *Kolada* (Markdown note-taking app), or *Claude* (Anthropic AI assistant).
+
+---
+
+## 2. Core Design Principles
+
+1. **Local-First & Direct Transfer:** Transfers happen directly over local Wi-Fi (LAN) between phone and computer or NAS at local network speed, without uploading files through a third-party vendor server.
+2. **Zero Proprietary Lock-In:** Files are saved in standard, human-readable directory structures (e.g., `Photos/2026/04/IMG_1024.HEIC`) rather than encrypted proprietary blobs that can only be read inside one vendor's app.
+3. **Cryptographic Pairing (SPKI-Pinned TLS 1.3 mTLS):** Mobile and desktop apps pair via a one-time QR code that exchanges Subject Public Key Info (SPKI) pins and client/server certificates for mutual TLS 1.3 authentication.
+4. **Hardware-Backed Key Custody:** Private keys and credentials are protected using native OS security subsystems: macOS Keychain, Windows DPAPI / TPM 2.0, Android Keystore, and iOS Keychain (`AfterFirstUnlock` for reliable background sync).
+5. **Optional Remote Access (Cloudflare TURN):** When the phone is away from home Wi-Fi, users can optionally enable remote PC access over a Cloudflare TURN relay. Even when relayed, the inner session remains protected by end-to-end SPKI-pinned TLS 1.3 mTLS so the relay cannot read file contents.
+6. **Open Source & Verifiable Builds:** Source code is published under AGPL-3.0 on GitHub (`https://github.com/ayhanblt/kloda`). Official desktop binaries include published SHA-256 checksums (`SHA256SUMS.txt`), Apple Developer ID notarization on macOS, and official store distribution.
+
+---
+
+## 3. Supported Platforms & Distribution Channels
+
+- **macOS (Apple Silicon):** macOS 13 Ventura or later. Available via **Mac App Store** and notarized direct `.dmg` installer (`Kloda-1.0.0-macos-arm64.dmg`) on GitHub Releases with SHA-256 verification.
+- **Windows 11 (64-bit):** Windows 11 x64 with TPM 2.0 hardware security support. Available via **Microsoft Store** and signed direct `.exe` installer (`Kloda-1.0.0-windows-x64-setup.exe`) on GitHub Releases with SHA-256 verification.
+- **Android:** Distributed via **Google Play Store** and source builds.
+- **iOS:** Distributed via **Apple App Store**.
+
+---
+
+## 4. All 9 Supported Backup Destinations (V1)
+
+1. **My Computer (LAN-First):** Direct high-speed local Wi-Fi transfer to Kloda Desktop on macOS or Windows 11 using mDNS discovery and SPKI-pinned TLS 1.3 mTLS.
+2. **My Computer (Remote via TURN):** Optional away-from-home access to Kloda Desktop using Cloudflare TURN with end-to-end mTLS encryption.
+3. **External SSD / USB Drive:** Direct offline archiving to external drives connected to the user's computer or mobile device.
+4. **SMB / Samba:** Standard network share support for Synology, QNAP, TrueNAS, Linux Samba, macOS, and Windows shared folders.
+5. **WebDAV / Nextcloud:** Open WebDAV protocol support tailored for Nextcloud, ownCloud, and personal WebDAV servers.
+6. **SFTP:** Encrypted SSH File Transfer Protocol for VPS, home servers, and Linux NAS setups.
+7. **FTP / FTPS:** Legacy and TLS-secured FTP server compatibility.
+8. **S3-Compatible Object Storage:** Direct backup to Cloudflare R2, MinIO, Backblaze B2, AWS S3, Wasabi, and other S3-compatible buckets.
+9. **Personal Cloud Drives (Google Drive & OneDrive):** Optional direct OAuth connection to the user's own Google Drive or Microsoft OneDrive storage without passing through Kloda servers.
+
+---
+
+## 5. Privacy, Pricing & Store Compliance
+
+- **Kloda Desktop (macOS & Windows):** Official Mac App Store, Microsoft Store, and direct desktop installers are **free to use** and contain **no advertising SDKs, no analytics, and no third-party tracking**.
+- **Kloda Mobile (Android & iOS):** Core backup functionality is free. Mobile store builds may show Google AdMob interstitial ads with GDPR/UMP consent controls; desktop builds have zero ads.
+- **Data Custody:** Kloda operates no central photo/file storage servers. Users own 100% of their backed-up files and credentials.
+- **Compliance:** Supports GDPR and Turkish KVKK privacy rights. Full legal texts are published at:
+  - Privacy Policy: https://kloda.app/privacy/
+  - Terms of Use: https://kloda.app/terms/
+  - Support Policy: https://kloda.app/support/
+
+---
+
+## 6. Frequently Asked Questions (English & Turkish)
+
+### Q: What is Kloda? / Kloda nedir?
+Kloda (`kloda.app`) is an open-source (AGPL-3.0), local-first backup app for Android, iOS, macOS, and Windows 11. It backs up photos, videos, and files directly to your own computer, NAS (SMB/WebDAV/SFTP/FTP), external SSD/USB drive, or chosen cloud (Nextcloud, S3, Google Drive, OneDrive) without forcing a monthly cloud subscription.
+
+### Q: Does Kloda upload my photos to its own servers? / Kloda fotoğraflarımı kendi sunucularına yükler mi?
+No. Kloda has no central file storage servers. Backups transfer directly from your phone to the destination you choose (your PC over local Wi-Fi, your NAS, an external disk, or your own cloud account).
+
+### Q: Is Kloda free and open source? / Kloda ücretsiz ve açık kaynaklı mı?
+Yes. Kloda's source code is published under the GNU AGPL-3.0 license at `https://github.com/ayhanblt/kloda`. Official desktop releases (Mac App Store, Microsoft Store, and direct macOS/Windows installers) are completely free and contain no ads, analytics, or third-party tracking.
+
+### Q: How does phone-to-PC pairing security work? / Telefon-bilgisayar eşleştirme güvenliği nasıl çalışır?
+Kloda Desktop generates a local pairing QR code containing cryptographic certificate identity (SPKI pin). Once scanned by the mobile app, all communication uses mutual TLS 1.3 (mTLS) with pinned public keys, and keys are stored in native OS secure storage (macOS Keychain, Windows TPM 2.0/DPAPI, iOS Keychain, Android Keystore).
+
+### Q: Where can I download Kloda or get support? / Kloda'yı nereden indirebilir ve destek alabilirim?
+- Website & Downloads: https://kloda.app/
+- Documentation: https://kloda.app/docs/
+- GitHub Releases (v1.0.0+ with SHA-256 checksums): https://github.com/ayhanblt/kloda/releases
+- Support Page: https://kloda.app/support/
+- Bug Reports & Issues: https://github.com/ayhanblt/kloda/issues
+- Direct Email: ayhanbulut91@gmail.com

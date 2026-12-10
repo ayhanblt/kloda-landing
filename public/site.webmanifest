@@ -1,0 +1,25 @@
+{
+  "name": "Kloda — Açık Kaynaklı, Yerel Öncelikli Yedekleme",
+  "short_name": "Kloda",
+  "description": "Fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına veya seçtiğin buluta doğrudan yedekleyen açık kaynaklı, yerel öncelikli yedekleme uygulaması.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#121110",
+  "theme_color": "#121110",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/kloda-logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

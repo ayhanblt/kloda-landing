@@ -363,7 +363,7 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
                 GitHub
               </a>
               <a
-                href="/docs"
+                href="/docs/"
                 onClick={(e) => {
                   e.preventDefault();
                   onOpenPage('docs');
@@ -379,7 +379,7 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
                 {t.footer_downloads}
               </a>
               <a
-                href="/privacy"
+                href="/privacy/"
                 onClick={(e) => {
                   e.preventDefault();
                   onOpenPage('privacy');
@@ -389,7 +389,7 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
                 {t.footer_privacy}
               </a>
               <a
-                href="/terms"
+                href="/terms/"
                 onClick={(e) => {
                   e.preventDefault();
                   onOpenPage('terms');
@@ -399,7 +399,7 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
                 {t.footer_terms}
               </a>
               <a
-                href="/support"
+                href="/support/"
                 onClick={(e) => {
                   e.preventDefault();
                   onOpenPage('support');

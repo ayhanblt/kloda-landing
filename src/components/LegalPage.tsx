@@ -24,10 +24,10 @@ export const LegalPage: React.FC<LegalPageProps> = ({
   const doc = SUBPAGE_DOCUMENTS[docType][lang];
 
   const tabs: { id: SubPageRoute; href: string; label: string }[] = [
-    { id: 'docs', href: '/docs', label: t.footer_docs },
-    { id: 'support', href: '/support', label: t.footer_support },
-    { id: 'privacy', href: '/privacy', label: t.footer_privacy },
-    { id: 'terms', href: '/terms', label: t.footer_terms },
+    { id: 'docs', href: '/docs/', label: t.footer_docs },
+    { id: 'support', href: '/support/', label: t.footer_support },
+    { id: 'privacy', href: '/privacy/', label: t.footer_privacy },
+    { id: 'terms', href: '/terms/', label: t.footer_terms },
   ];
 
   return (

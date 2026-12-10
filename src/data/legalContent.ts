@@ -461,7 +461,7 @@ export const SUBPAGE_DOCUMENTS: Record<SubPageRoute, Record<Lang, SubPageDocumen
           ],
           links: [
             { label: 'TRADEMARK.md', href: 'https://github.com/ayhanblt/kloda/blob/main/TRADEMARK.md' },
-            { label: 'Gizlilik Politikası', href: '/privacy', internalRoute: 'privacy' },
+            { label: 'Gizlilik Politikası', href: '/privacy/', internalRoute: 'privacy' },
             { label: 'TERMS_OF_USE.md (GitHub)', href: 'https://github.com/ayhanblt/kloda/blob/main/TERMS_OF_USE.md' },
           ],
         },
@@ -530,7 +530,7 @@ export const SUBPAGE_DOCUMENTS: Record<SubPageRoute, Record<Lang, SubPageDocumen
           ],
           links: [
             { label: 'TRADEMARK.md', href: 'https://github.com/ayhanblt/kloda/blob/main/TRADEMARK.md' },
-            { label: 'Privacy Policy', href: '/privacy', internalRoute: 'privacy' },
+            { label: 'Privacy Policy', href: '/privacy/', internalRoute: 'privacy' },
             { label: 'TERMS_OF_USE.md (GitHub)', href: 'https://github.com/ayhanblt/kloda/blob/main/TERMS_OF_USE.md' },
           ],
         },

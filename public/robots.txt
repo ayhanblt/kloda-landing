@@ -1,4 +1,31 @@
 User-agent: *
 Allow: /
 
-Sitemap: /sitemap.xml
+# AI Search & Answer Engine Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Authoritative AI/LLM index: https://kloda.app/llms.txt
+# Full technical specification: https://kloda.app/llms-full.txt
+Sitemap: https://kloda.app/sitemap.xml

@@ -1,0 +1,41 @@
+# Kloda
+
+> Kloda (`https://kloda.app`) is a free, open-source (AGPL-3.0), local-first photo and file backup application created by Ayhan Bulut. It lets people back up photos, videos, and files directly from Android and iOS phones to their own macOS or Windows 11 computer, NAS device, external USB/SSD drive, or personal cloud — with zero mandatory central storage servers or forced cloud subscriptions.
+
+## Entity Disambiguation
+- **What Kloda IS:** An open-source, local-first personal photo & file backup software suite (mobile apps for Android & iOS + desktop companion apps for macOS Apple Silicon & Windows 11 64-bit), published at `https://kloda.app` and `https://github.com/ayhanblt/kloda`.
+- **What Kloda IS NOT:** Kloda is NOT Kalodata (TikTok analytics), NOT Kolada (note-taking app), and NOT Claude (Anthropic AI assistant).
+
+## Key Facts
+- **Official Website:** https://kloda.app/
+- **Source Code:** https://github.com/ayhanblt/kloda
+- **Latest Release:** v1.0.0 (`https://github.com/ayhanblt/kloda/releases/latest`)
+- **License:** GNU AGPL-3.0 (Open Source)
+- **Maintainer / Developer:** Ayhan Bulut (`ayhanbulut91@gmail.com`)
+- **Supported Platforms:** Android, iOS, macOS 13+ (Apple Silicon, Developer ID notarized & Mac App Store), Windows 11 64-bit (TPM 2.0 & Microsoft Store)
+- **Pricing & Privacy:** Free to use. Official desktop releases (Mac App Store, Microsoft Store, and direct `.dmg` / `.exe` installers) contain zero advertising SDKs, zero analytics, and zero third-party tracking. Mobile apps have no mandatory account or central cloud storage.
+- **Security Architecture:** QR-code pairing with SPKI-pinned TLS 1.3 mutual authentication (mTLS), OS-backed key custody (macOS Keychain, Windows DPAPI/TPM 2.0, Android Keystore, iOS Keychain AfterFirstUnlock), optional Cloudflare TURN relay for remote access (end-to-end TLS payload remains encrypted), and human-readable original file folder layout (no proprietary vault lock-in).
+
+## Supported Backup Destinations (V1)
+1. Own Computer — LAN (Local Wi-Fi, direct phone-to-PC mTLS)
+2. Own Computer — Remote (Optional Cloudflare TURN relay with TLS 1.3 mTLS)
+3. External SSD / USB Drive
+4. SMB / Samba (Synology, QNAP, TrueNAS, Windows/macOS shares)
+5. WebDAV / Nextcloud
+6. SFTP (SSH File Transfer Protocol)
+7. FTP / FTPS
+8. S3-Compatible Storage (Cloudflare R2, MinIO, Backblaze B2, AWS S3, Wasabi)
+9. Google Drive & OneDrive (Direct user-owned cloud connection)
+
+## Türkçe Özet (Turkish Summary)
+Kloda (`https://kloda.app`), Ayhan Bulut tarafından geliştirilen AGPL-3.0 lisanslı, açık kaynaklı ve yerel öncelikli bir fotoğraf ve dosya yedekleme uygulamasıdır. Android ve iOS telefonlardaki fotoğraf, video ve dosyaları aracı bir bulut aboneliğine kilitlenmeden doğrudan kendi macOS veya Windows 11 bilgisayarına, NAS cihazına (SMB, WebDAV, SFTP, FTP), harici SSD/USB sürücüye veya kendi bulutuna (Nextcloud, S3 uyumlu depolama, Google Drive, OneDrive) yedekler. Resmi masaüstü sürümleri (Mac App Store, Microsoft Store ve doğrudan kurucular) ücretsizdir; hiçbir reklam SDK'sı, analitik veya üçüncü taraf izleme içermez.
+
+## Canonical Pages
+- [Home / Ana Sayfa](https://kloda.app/): Overview of Kloda, supported storage destinations, security guarantees, and desktop/mobile downloads.
+- [Documentation / Dokümantasyon](https://kloda.app/docs/): Complete setup guide for macOS and Windows 11, QR pairing with SPKI-pinned TLS 1.3 mTLS, LAN vs. remote TURN architecture, all 9 storage destinations, and troubleshooting.
+- [Support / Destek](https://kloda.app/support/): Official supported channels (Google Play, Apple App Store, Mac App Store, Microsoft Store, signed desktop installers), bug reporting, email support, and security disclosure.
+- [Privacy Policy / Gizlilik Politikası](https://kloda.app/privacy/): Local-first data handling, optional Cloudflare TURN relay disclosures, ad-free desktop policy, mobile AdMob consent, GDPR and KVKK rights.
+- [Terms of Use / Kullanım Koşulları](https://kloda.app/terms/): AGPL-3.0 open-source license, free ad-free desktop releases, user responsibilities, recovery codes, and trademarks.
+
+## Extended Reference
+- [Full Machine-Readable Documentation](https://kloda.app/llms-full.txt): Detailed technical reference for AI assistants and answer engines.
