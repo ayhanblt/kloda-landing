@@ -99,8 +99,8 @@ export default function App() {
           : 'Kloda — Open-Source, Local-First Backup';
       description =
         lang === 'tr'
-          ? 'Fotoğraflarını ve dosyalarını kendi bilgisayarına, NAS cihazına veya seçtiğin buluta doğrudan yedekle. Açık kaynaklı ve yerel öncelikli Kloda ile kontrol sende.'
-          : 'Back up your photos and files directly to your computer, NAS device, or chosen cloud. Open-source, local-first backup where you keep full control.';
+          ? "Kloda; fotoğraflarını ve dosyalarını kendi bilgisayarına (macOS, Windows 11), NAS cihazına (SMB, WebDAV, SFTP, FTP), harici SSD'ye veya seçtiğin buluta doğrudan yedekleyen açık kaynaklı (AGPL-3.0) ve yerel öncelikli yedekleme uygulamasıdır."
+          : 'Kloda is an open-source (AGPL-3.0), local-first photo and file backup app that transfers directly to your macOS or Windows 11 computer, NAS (SMB, WebDAV, SFTP, FTP), external SSD, or chosen cloud.';
     } else {
       const pageDoc = SUBPAGE_DOCUMENTS[route][lang];
       title = pageDoc.seoTitle;

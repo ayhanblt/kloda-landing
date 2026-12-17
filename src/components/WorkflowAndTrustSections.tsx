@@ -3,7 +3,6 @@ import { Lang, TranslationDict } from '../data/i18n';
 import { GITHUB_REPO_URL, ReleaseArtifact, STORE_LINKS } from '../data/klodaData';
 import { SubPageRoute } from '../data/legalContent';
 import { useLatestRelease } from '../hooks/useLatestRelease';
-import { KlodaLogo } from './KlodaPrimitives';
 
 interface WorkflowAndTrustSectionsProps {
   lang: Lang;
@@ -344,7 +343,13 @@ export const WorkflowAndTrustSections: React.FC<WorkflowAndTrustSectionsProps> =
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
             {/* Brand */}
             <div className="flex items-center gap-gutter-sm">
-              <KlodaLogo className="w-6 h-6" />
+              <img
+                src="/kloda-logo-512.png"
+                alt="Kloda"
+                width={32}
+                height={32}
+                className="w-7 h-7 rounded border border-dark-border shrink-0"
+              />
               <span className="font-headline text-headline-sm text-dark-on-background">Kloda</span>
               <span className="font-mono text-mono-sm text-dark-muted ml-2">kloda.app</span>
             </div>

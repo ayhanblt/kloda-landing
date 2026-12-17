@@ -1222,7 +1222,13 @@ export const DocsPage: React.FC<DocsPageProps> = ({
       <footer className="border-t border-dark-border bg-dark-surface/50 py-10">
         <div className="max-w-[1200px] mx-auto px-5 md:px-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
           <div className="flex items-center gap-gutter-sm">
-            <KlodaLogo className="w-5 h-5" />
+            <img
+              src="/kloda-logo-512.png"
+              alt="Kloda"
+              width={24}
+              height={24}
+              className="w-6 h-6 rounded border border-dark-border shrink-0"
+            />
             <span className="font-body text-body-sm text-dark-muted">{t.footer_copy}</span>
           </div>
           <div className="flex flex-wrap items-center gap-gutter-md">

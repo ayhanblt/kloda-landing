@@ -554,13 +554,13 @@ export const DOCS_CONTENT: Record<Lang, DocsContent> = {
         {
           label: 'Gizlilik Politikası',
           description: 'Veri işleme, Cloudflare TURN, AdMob onayı ve GDPR/KVKK hakları.',
-          href: '/privacy',
+          href: '/privacy/',
           internalRoute: 'privacy',
         },
         {
           label: 'Kullanım Koşulları',
           description: 'Kullanıcı sorumlulukları, Kurtarma Kodu ve garanti reddi.',
-          href: '/terms',
+          href: '/terms/',
           internalRoute: 'terms',
         },
         {
@@ -571,7 +571,7 @@ export const DOCS_CONTENT: Record<Lang, DocsContent> = {
         {
           label: 'Destek ve GitHub Issues',
           description: 'Desteklenen V1 platformları, hata kaydı ve ayhanbulut91@gmail.com iletişimi.',
-          href: '/support',
+          href: '/support/',
           internalRoute: 'support',
         },
       ],
@@ -953,13 +953,13 @@ export const DOCS_CONTENT: Record<Lang, DocsContent> = {
         {
           label: 'Privacy Policy',
           description: 'Local transfers, Cloudflare TURN disclosures, AdMob consent, and GDPR/KVKK rights.',
-          href: '/privacy',
+          href: '/privacy/',
           internalRoute: 'privacy',
         },
         {
           label: 'Terms of Use',
           description: 'User responsibilities, Recovery Code custody, and warranty disclaimer.',
-          href: '/terms',
+          href: '/terms/',
           internalRoute: 'terms',
         },
         {
@@ -970,7 +970,7 @@ export const DOCS_CONTENT: Record<Lang, DocsContent> = {
         {
           label: 'Support & GitHub Issues',
           description: 'Supported V1 platforms, issue reporting, and ayhanbulut91@gmail.com.',
-          href: '/support',
+          href: '/support/',
           internalRoute: 'support',
         },
       ],
